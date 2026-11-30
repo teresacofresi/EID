@@ -5,136 +5,215 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Canvas Ledger">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#2340d4">
-<meta name="description" content="Document collaborative paintings layer by layer, vote when they're finished, and split sales fairly.">
+<meta name="apple-mobile-web-app-title" content="Collab Arts">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Find collaborative artworks, log creative sessions with photos, browse version history, and share proceeds.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<title>Canvas Ledger</title>
+<title>Collaborative Arts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm and practical; quiet about people, loud about paint
-IDEA: a painter's logbook clipped beside the canvas, where every layer is a dated page
-PICTURE: the canvas itself, with the latest layer photo large and the layers stacked under it
-COLOUR and TYPE: white ground, cobalt field, marigold and vermilion paint accents; Archivo
-LAYOUT: cobalt top bar with tabs (bottom tab bar on phones), one working column, card grid */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f121a);--ink:light-dark(#14161c,#eef0f5);--mute:light-dark(#596070,#a3a9b8);--card:light-dark(#f4f5f9,#181d2a);--line:light-dark(#e1e4ed,#2a3246);--co:light-dark(#2340d4,#7b90ff);--bar:light-dark(#2340d4,#18267f);--sun:#ffc43d;--red:light-dark(#d63a22,#ff6a4f);--ok:light-dark(#127a4a,#4fd08f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-header{background:var(--bar);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap}
-nav{display:flex;gap:4px}
-nav a{color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
-nav a[aria-current]{background:#fff;color:#2340d4}
-nav svg{width:20px;height:20px}
-#who{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
-@media(max-width:700px){nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 8px calc(4px + env(safe-area-inset-bottom));z-index:6}nav a{color:var(--mute);flex-direction:column;gap:0;font-size:12px;padding:6px 18px}nav a[aria-current]{background:none;color:var(--co)}#who span.al{display:none}}
-@media(min-width:701px){body{padding-bottom:0}nav svg{display:none}}
-main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 48px}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
-h2{font-size:22px;margin:32px 0 12px;font-weight:800}
-.sub{color:var(--mute);margin:0 0 20px;max-width:62ch}
-.note{font-size:14px;color:var(--mute)}
-.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid transparent;background:var(--co);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
-.btn.sun{background:var(--sun);color:#1a1405}
-.btn.red{background:var(--red);color:#fff}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn svg{width:20px;height:20px}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-input,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-label.f{display:block;font-weight:700;margin:16px 0 6px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* VOICE: warm, friendly, community studio; matches the team's Lovable prototype
+IDEA: a pocket logbook for a shared wall: find it, paint a session, photograph it, share the proceeds
+PICTURE: each screen's working content (map, artwork photo, camera viewfinder, version carousel)
+COLOUR and TYPE: cream ground, white cards, terracotta primary, soft peach chips; Poppins
+LAYOUT: one phone-width column (centred on laptops), sticky header, bottom tabs with a centre QR button */
+:root{color-scheme:light;--bg:#f6f3ef;--fg:#2a201b;--sf:#fff;--sub:#f4f1ec;--sec:#f2eee8;--mut:#7a6e66;--bd:#e6e1da;--pri:#e0603a;--prp:#c24a28;--prs:#fdebe3;--acc:#8e3b1f;--ok:#2f9a5e;--oks:#e3f5e8;--land:#f5efe2;--park:#d8ead0;--water:#cfe6f0;--road:#fdfcf9;--r:14px;--sh:0 2px 10px -2px rgb(42 32 27/.07)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Poppins,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+#app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--sf);position:relative;padding:calc(8px + env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom))}
+@media(min-width:520px){body{padding:24px 0}#app{border-radius:28px;box-shadow:0 24px 60px -16px rgb(42 32 27/.18);min-height:calc(100vh - 48px)}}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 0 14px;position:sticky;top:0;background:var(--sf);z-index:4}
+.hd.line{border-bottom:1px solid var(--bd);margin:0 -18px 16px;padding:10px 18px 12px}
+.hd .grow{flex:1}
+.t1{font-size:21px;font-weight:700;line-height:1.2;margin:0}
+.t2{font-size:16px;font-weight:600;margin:0;line-height:1.3}
+.muted{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:var(--sec);display:inline-grid;place-items:center;cursor:pointer;position:relative;flex:none}
+.ib svg{width:19px;height:19px}.ib.pri{background:var(--pri);color:#fff;width:46px;height:46px}
+.bdot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--pri);border:2px solid var(--sec)}
+.back{width:36px;height:36px;border:0;background:none;display:grid;place-items:center;cursor:pointer;margin-left:-8px;flex:none}.back svg{width:20px;height:20px}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:600;flex:none;border:2px solid var(--sf)}
+.av.lg{width:40px;height:40px;font-size:13px}
+.avs{display:flex}.avs .av{margin-left:-8px}.avs .av:first-child{margin-left:0}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:999px;padding:0 16px;min-height:46px;background:var(--sf);flex:1;margin-bottom:10px}
+.search svg{width:17px;height:17px;color:var(--mut);flex:none}.search input{border:0;outline:0;background:none;flex:1;font-size:16px;min-height:44px}
+.search .lbl{font-weight:500;font-size:14px}.search .pinc{color:var(--pri)}
+.srow{display:flex;gap:10px;align-items:flex-start}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mut);text-transform:uppercase}
+.lnk{border:0;background:none;color:var(--pri);font-weight:600;font-size:13px;cursor:pointer;padding:6px 0;display:inline-flex;gap:5px;align-items:center;text-transform:none;letter-spacing:0;text-decoration:none}
+.lnk svg{width:15px;height:15px}.lnk:disabled{color:var(--mut);cursor:default}
+.list{display:grid;gap:10px}
+.wrow{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:18px;background:var(--sf);box-shadow:var(--sh);cursor:pointer;text-align:left;width:100%}
+.wrow b{display:block;font-weight:600;font-size:15px}.wrow small{color:var(--mut);font-size:12px}
+.th{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;background:var(--sub);display:block}
+.newrow{border:1.5px dashed var(--bd);background:none;border-radius:18px;padding:14px;color:var(--pri);font-weight:600;cursor:pointer}
+.chatbox{background:var(--sec);border:1px solid var(--bd);border-radius:18px;padding:12px;display:grid;gap:10px}
+.mini{display:flex;gap:10px;align-items:flex-start}.mini .tx{flex:1;overflow:hidden}.mini .tx div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--mut)}
+.mini b{font-size:14px;font-weight:600}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);background:var(--sf);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 24px calc(8px + env(safe-area-inset-bottom));z-index:8}
+@media(min-width:520px){.tabbar{bottom:24px;border-radius:0 0 28px 28px}}
+.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:500;color:var(--mut);cursor:pointer;min-height:48px;align-content:center}
+.tabbar button svg{width:22px;height:22px}.tabbar button[aria-current]{color:var(--pri)}
+.tabbar .qrb{width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;margin-top:-26px;box-shadow:0 6px 14px -3px rgb(194 74 40/.45),0 0 0 5px var(--sf);display:grid;place-items:center}
+.foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);background:var(--sf);border-top:1px solid var(--bd);padding:12px 18px calc(12px + env(safe-area-inset-bottom));z-index:8;text-align:center}
+@media(min-width:520px){.foot{bottom:24px;border-radius:0 0 28px 28px}}
+.foot.tabs{bottom:calc(70px + env(safe-area-inset-bottom))}@media(min-width:520px){.foot.tabs{bottom:94px;border-radius:0}}
+.btn{border:0;border-radius:999px;background:var(--pri);color:#fff;font-weight:600;min-height:50px;padding:12px 22px;width:100%;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{background:var(--prp)}.btn:disabled{background:var(--sec);color:var(--mut);cursor:not-allowed}
+.btn.out{background:var(--sf);color:var(--fg);border:1px solid var(--bd)}.btn.soft{background:var(--prs);color:var(--acc)}
+.btn.sm{min-height:40px;font-size:14px;padding:8px 16px;width:auto}
+.btn svg{width:18px;height:18px}
+.cap{font-size:12px;color:var(--mut);margin:6px 0 0}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;background:var(--prs);color:var(--acc);white-space:nowrap}
+.pill.g{background:var(--oks);color:var(--ok)}.pill.n{background:var(--sec);color:var(--mut)}
+button.pill{border:0;cursor:pointer}
+.hero{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px;display:block;background:var(--sub)}
+.collab{display:flex;justify-content:space-between;align-items:center;background:var(--sec);border:1px solid var(--bd);border-radius:999px;padding:7px 18px 7px 8px;margin:12px 0}
+.lab{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mut);text-transform:uppercase;margin:18px 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:var(--prs);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
+.loc{display:flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:999px;padding:12px 16px;color:var(--pri);text-decoration:none;font-weight:500;margin:12px 0}
+.loc svg{width:18px;height:18px;flex:none}.loc .grow{flex:1}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:var(--sh);margin:12px 0}
+.card.sub{background:var(--sub)}
+.big{font-size:40px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+textarea,.inp{width:100%;border:1px solid var(--bd);border-radius:var(--r);background:var(--sub);padding:12px 14px;font-size:16px;outline:0;resize:vertical;min-height:48px}
+textarea:focus,.inp:focus{border-color:var(--pri);background:var(--sf)}
+:focus-visible{outline:3px solid #f3b49c;outline-offset:2px}
+.msgs{display:grid;gap:12px}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:end}
+.msg .bub{background:var(--sec);border-radius:18px 18px 18px 6px;padding:10px 14px}
+.msg.me{grid-template-columns:minmax(0,1fr) 34px}.msg.me .bub{background:var(--prs);border-radius:18px 18px 6px 18px}.msg.me .av{order:2}
+.bub small{display:block;color:var(--mut);font-size:12px}.bub p{margin:2px 0;overflow-wrap:anywhere}
+.sys{text-align:center;font-size:12px;color:var(--mut)}
+.send{display:flex;gap:8px;align-items:center;margin-top:12px}
+.send input{flex:1;border:1px solid var(--bd);border-radius:999px;padding:0 16px;min-height:44px;font-size:16px;background:var(--sf);outline:0}
+.send .ib{background:var(--pri);color:#fff}
+.vote{background:var(--prs);border:1px solid #f6cdbd;border-radius:20px;padding:14px;display:grid;gap:10px}
+.vote .row{gap:12px}.vote .ic{width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}.vote .ic svg{width:20px;height:20px}
+.vote .vb{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px}.vote .vb:disabled{opacity:.55;cursor:default}
+.vote .open{background:var(--sf);border:0;border-radius:999px;padding:9px;color:var(--pri);font-weight:600;font-size:13px;cursor:pointer}.vote .open:disabled{color:var(--mut);cursor:default}
+.map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--bd);height:min(62vh,520px);background:var(--land)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.pinb{position:absolute;transform:translate(-50%,-100%);border:0;background:none;cursor:pointer;padding:0;width:44px;height:52px}
+.pinb svg{width:44px;height:52px;filter:drop-shadow(0 6px 8px rgb(194 74 40/.35))}
+.pinb span{position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:15px}
+.tip{position:absolute;transform:translate(-50%,calc(-100% - 58px));background:var(--sf);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;box-shadow:var(--sh);white-space:nowrap;pointer-events:none;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.hint{position:absolute;left:12px;bottom:12px;background:var(--sf);border-radius:999px;padding:6px 12px;font-size:12px;box-shadow:var(--sh)}
+.selc{position:absolute;left:10px;right:10px;bottom:10px}
+.selc .wrow{box-shadow:0 10px 30px -10px rgb(42 32 27/.3)}
+.okc{width:76px;height:76px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center;margin:18px auto 10px}.okc svg{width:36px;height:36px}
+.vf{position:relative;background:#120d0a;border-radius:22px;aspect-ratio:3/4;overflow:hidden;display:grid;place-items:center;color:#fff;cursor:pointer;border:0;width:100%;padding:0}
+.vf img,.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf .cr{position:absolute;width:34px;height:34px;border:3px solid #fff;opacity:.85;z-index:2}
+.vf .c1{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:10px 0 0}.vf .c2{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}.vf .c3{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 10px}.vf .c4{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 10px}
+.vf .ct{display:grid;justify-items:center;gap:8px;font-weight:500;font-size:14px}.vf .ct svg{width:26px;height:26px}
+.shut{width:74px;height:74px;border-radius:50%;border:4px solid var(--pri);background:var(--sf);display:grid;place-items:center;margin:18px auto 6px;cursor:pointer;padding:0}
+.shut i{display:block;width:56px;height:56px;border-radius:50%;background:var(--pri)}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;margin:12px 0}.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.vtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.vtabs button{border:0;border-radius:999px;padding:6px 12px;background:var(--sec);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;flex:none}
+.vtabs button[aria-pressed=true]{background:var(--prs);color:var(--acc);font-weight:600}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;border-radius:20px}
+.car::-webkit-scrollbar,.vtabs::-webkit-scrollbar,.thumbs::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative}
+.slide img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:var(--sub)}
+.zoomb{position:absolute;right:12px;bottom:12px;background:rgb(22 16 12/.72);color:#fff;border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center;cursor:pointer}.zoomb svg{width:14px;height:14px}
+.dots{display:flex;gap:5px;justify-content:center;margin:10px 0}.dots i{width:6px;height:6px;border-radius:9px;background:var(--bd)}.dots i.on{width:18px;background:var(--pri)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.thumbs button{border:2px solid transparent;border-radius:12px;padding:0;background:none;cursor:pointer;flex:none}.thumbs button[aria-current]{border-color:var(--pri)}
+.thumbs img{width:48px;height:48px;border-radius:10px;object-fit:cover;display:block}
+.okbar{display:flex;gap:8px;align-items:center;background:var(--oks);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}.okbar svg{width:18px;height:18px}
+.ctr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.ctr i{width:10px;height:10px;border-radius:50%;display:block}
+.money{display:flex;align-items:center;border:1px solid var(--bd);border-radius:var(--r);background:var(--sub);padding:0 14px}.money input{border:0;background:none;outline:0;min-height:48px;flex:1;font-size:16px;padding-left:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sec);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:999px;min-height:40px;font-weight:500;cursor:pointer;font-size:14px}.seg button[aria-pressed=true]{background:var(--sf);font-weight:600;box-shadow:var(--sh)}
+.mrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px;border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);align-items:center}
+.mrow .th{width:72px;height:72px}.mrow b{font-weight:600;display:block}
+.mrow .lnk{font-size:12px;padding:0;text-decoration:underline}
+.price{font-weight:700;font-size:17px}
+.party{display:block;margin:4px auto 0;width:150px;height:120px}
+.payo{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.payo:first-child{border-top:0}
+.tot{background:var(--prs);border-radius:16px;padding:16px;text-align:center;margin-bottom:8px}.tot b{display:block;font-size:30px;font-weight:700;color:var(--acc);line-height:1.1}
+.qrbox{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;display:inline-block;line-height:0}.qrbox img,.qrbox canvas{width:180px;height:180px}
+.qrbox:empty{display:none}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;display:flex;flex-direction:column}
-.card .b{padding:12px 14px 14px;display:grid;gap:4px}
-.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--line) 10px 11px)}
-.big{border-radius:18px;cursor:zoom-in}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--line)}
-.pill.open{background:color-mix(in srgb,var(--co) 16%,transparent);color:var(--co)}
-.pill.finished{background:var(--sun);color:#1a1405}
-.pill.listed{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-.price{font-weight:800;font-size:18px}
-.dots{display:flex;padding-left:6px;margin-top:4px}
-.dot{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;color:#fff;border:2px solid var(--bg);margin-left:-6px;flex:none;vertical-align:middle}
-.inl .dot{margin-left:0}
-.live{background:var(--sun);color:#1a1405;border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
-.live .btn.ghost{background:#fff;color:#1a1405;border-color:#0000}
-.pulse{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
-.qr{background:#fff;padding:8px;border-radius:10px;line-height:0;flex:none}.qr:empty{display:none}.qr img,.qr canvas{width:88px;height:88px}
-.layers{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.layers li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
-.layers img,.layers .lph{width:104px;height:78px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in;background:var(--line)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
-td{padding:8px 4px;border-bottom:1px solid var(--line)}
-.n{text-align:right;white-space:nowrap}
-.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--co)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
-.people{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-.people button{justify-content:flex-start}
-.people button[aria-pressed=true]{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
-.chk{display:flex;gap:10px;align-items:center;margin:16px 0;font-weight:700}.chk input{width:22px;height:22px;min-height:0;flex:none}
-ul.rules{padding-left:20px;max-width:62ch}ul.rules li{margin:6px 0}
-#sheet{position:fixed;inset:0;background:rgb(8 10 20/.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.empty{text-align:center;padding:30px 10px;color:var(--mut)}
+#sheet{position:fixed;inset:0;background:rgb(22 16 12/.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #sheet.on{display:flex}
-#sheet .box{background:var(--bg);border-radius:20px;max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:20px 20px 24px}
-#sheet h2{margin-top:0}
-@media(max-width:600px){#sheet{align-items:flex-end;padding:0}#sheet .box{border-radius:20px 20px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
-#pv img,#pv video{width:100%;border-radius:12px;display:block;margin-bottom:10px;background:#000}
-.zoom{width:100%;border-radius:12px;display:block}
-.sugs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sugs .btn{min-height:40px;padding:6px 12px;font-weight:600}
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:30;max-width:min(92vw,460px);display:none;pointer-events:none}
+#sheet .box{background:var(--sf);border-radius:24px 24px 0 0;width:min(100%,440px);max-height:92vh;overflow:auto;padding:10px 20px calc(22px + env(safe-area-inset-bottom))}
+#sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--bd);margin:0 auto 12px}
+@media(min-width:520px){#sheet{align-items:center}#sheet .box{border-radius:24px}}
+.ntf{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--bd);align-items:start}
+.people{display:grid;gap:8px}
+.people button{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:14px;padding:8px 12px;background:var(--sf);cursor:pointer;text-align:left;font-weight:500}
+.people button[aria-pressed=true]{border-color:var(--pri);background:var(--prs)}
+.zoomimg{width:100%;border-radius:16px;display:block}
+#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:500;z-index:30;max-width:min(92vw,400px);display:none;pointer-events:none;text-align:center}
 #toast.on{display:block}
-@media(min-width:701px){#toast{bottom:28px}}
-@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}.pulse{animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}}
+ul.rules{padding-left:18px;margin:6px 0;font-size:14px}ul.rules li{margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.wrow,.mrow,.btn{transition:transform .12s}.wrow:active,.btn:active{transform:scale(.98)}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="9" width="17" height="17" rx="3" fill="#ffc43d"/><rect x="7" y="5" width="17" height="17" rx="3" fill="#ef4b2f" opacity=".9"/><rect x="11" y="1" width="17" height="17" rx="3" fill="#fff" opacity=".9"/></svg>Canvas Ledger</div>
-  <nav aria-label="Sections">
-    <a href="#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 21l4-5 4 5"/></svg>Studio</a>
-    <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Gallery</a>
-    <a href="#me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</a>
-  </nav>
-  <a id="who" href="#me" aria-label="Current painter"></a>
-</header>
-<main id="main"><p class="note">Loading…</p></main>
+<div id="app"><p class="muted">Loading…</p></div>
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <button data-act="tab" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg>Map</button>
+  <button class="qrb" data-act="scan" aria-label="Scan or enter an artwork code"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></button>
+  <button data-act="tab" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14"/></svg>Book</button>
+</nav>
 <div id="sheet" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div id="toast" role="status"></div>
 <script>
 {
+/* ================= helpers ================= */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const COLORS=['#2340d4','#c98a00','#d63a22','#127a4a','#7a3fc2','#0f7f8f','#b5397a','#5b6170'];
-const ADJ=['Quiet','Bright','Blue','Golden','Swift','Gentle','Bold','Silver','Morning','Wild','Steady','Open'];
-const NOUN=['Heron','Lantern','River','Sparrow','Comet','Cedar','Harbor','Kite','Ember','Willow','Meadow','Compass'];
-const STAT={open:'In progress',finished:'Finished',listed:'For sale',sold:'Sold out'};
-const EDITIONS=10;
+const sv=(d,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={
+ bell:sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+ search:sv('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>'),
+ pin:sv('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ back:sv('<path d="M19 12H5m6-6-6 6 6 6"/>',2),
+ ext:sv('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+ chat:sv('<path d="M4 5h16v11H9l-5 4V5Z"/>'),
+ send:sv('<path d="M4 12 20 4l-6 16-3-7-7-1Z"/>',2),
+ cam:sv('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+ check:sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.4),
+ checkc:sv('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>'),
+ zoom:sv('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4M11 8v6M8 11h6"/>'),
+ mail:sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
+ qr:sv('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/>'),
+ hist:sv('<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/>'),
+};
+const PAL=[['#fdebe3','#8e3b1f','#e0603a'],['#f6ecd2','#7a5a12','#e0a43a'],['#dff0e6','#24704a','#2f9a5e'],['#ece9e4','#4f4741','#8a7f77'],['#e5ecfb','#2f4f9a','#5b6fb0'],['#f6e3ef','#8a2f66','#b5397a'],['#dff1f0','#1f6662','#2f8f83']];
+const r2=v=>Math.round(v*100)/100;
+const money=(v,c)=>{v=r2(v);return'$'+v.toLocaleString('en-US',{minimumFractionDigits:c||!Number.isInteger(v)?2:0,maximumFractionDigits:2})};
+const fmtMin=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m}m`;
+const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000));return[t/3600|0,(t%3600)/60|0,t%60].map(n=>String(n).padStart(2,'0')).join(':')};
+const ord=d=>d+(d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th');
+const fmtDay=t=>{const d=new Date(t);return d.toLocaleDateString('en-US',{month:'short'})+' '+ord(d.getDate())};
+const fmtTime=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const initials=n=>n.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 let framed=true;try{framed=window.top!==window}catch(e){}
 const hosted=/^https?:$/.test(location.protocol)&&!framed;
-const canvasLink=code=>hosted?location.origin+location.pathname+'?canvas='+encodeURIComponent(code):code;
 
-/* ---------- local storage (IndexedDB, with in-memory fallback) ---------- */
-const STORES=['users','artworks','sessions','photos','meta'];
+/* ================= storage: IndexedDB with memory fallback ================= */
+const STORES=['users','artworks','sessions','photos','messages','meta'];
 const mem={};STORES.forEach(s=>mem[s]=new Map());
 let idb=null,warned=false;
-const warnStore=()=>{if(!warned){warned=true;setTimeout(()=>toast("This browser won't let the app save, so changes last only until you close the page."),600)}};
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('canvas-ledger',1);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
+const warnStore=()=>{if(!warned){warned=true;setTimeout(()=>toast("This browser won't let the app save, so changes last only until you close it."),700)}};
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('collab-arts',1);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
 const rq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const txDone=t=>new Promise((res,rej)=>{t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
 async function all(s){if(idb)try{return await rq(idb.transaction(s).objectStore(s).getAll())}catch(e){}return[...mem[s].values()]}
@@ -143,176 +222,305 @@ async function put(s,v){mem[s].set(v.id,v);if(idb)try{const t=idb.transaction(s,
 async function del(s,id){mem[s].delete(id);if(idb)try{const t=idb.transaction(s,'readwrite');t.objectStore(s).delete(id);await txDone(t)}catch(e){}}
 async function wipe(){for(const s of STORES){mem[s].clear();if(idb)try{const t=idb.transaction(s,'readwrite');t.objectStore(s).clear();await txDone(t)}catch(e){}}}
 
-/* ---------- state ---------- */
-const S={me:null,users:[],arts:[],sess:[],open:null,gal:null};
-async function load(){[S.users,S.arts,S.sess]=await Promise.all(['users','artworks','sessions'].map(all));const m=await get('meta','me');S.me=m&&S.users.some(u=>u.id===m.value)?m.value:null}
-const U=id=>S.users.find(u=>u.id===id)||{alias:'Unknown painter',color:'#888'};
+/* ================= state ================= */
+const S={me:null,users:[],arts:[],sess:[],msgs:[]};
+async function load(){[S.users,S.arts,S.sess,S.msgs]=await Promise.all(['users','artworks','sessions','messages'].map(all));const m=await get('meta','me');S.me=m&&S.users.some(u=>u.id===m.value)?m.value:null}
+const U=id=>S.users.find(u=>u.id===id)||{name:'Unknown',ci:3};
 const A=id=>S.arts.find(a=>a.id===id);
-const mins=s=>s.mins??Math.max(1,Math.round(((s.end||Date.now())-s.start)/60000));
+const sorted=()=>[...S.arts].sort((a,b)=>a.createdAt-b.createdAt);
+const letter=a=>{const i=sorted().indexOf(a);return i<26?String.fromCharCode(65+i):String(i+1)};
+const mins=s=>s.mins??Math.max(1,Math.round(((s.end||s.stopAt||Date.now())-s.start)/60000));
 const active=()=>S.sess.find(s=>s.userId===S.me&&!s.end);
 const layersOf=id=>S.sess.filter(s=>s.artworkId===id&&s.end).sort((a,b)=>a.end-b.end);
 const cover=a=>{const l=layersOf(a.id).filter(s=>s.photoId);return l.length?l[l.length-1].photoId:(a.startPhoto||'')};
-function shares(a){const m={};for(const s of layersOf(a.id))m[s.userId]=(m[s.userId]||0)+mins(s);return{m,sum:Object.values(m).reduce((x,y)=>x+y,0)}}
-function earned(u){let t=0;for(const a of S.arts){const{m,sum}=shares(a);if(!sum||!m[u])continue;for(const s of a.sales)t+=s.price*(100-a.fund)/100*m[u]/sum}return t}
-const r2=v=>Math.round(v*100)/100;
-const money=v=>{v=r2(v);return'$'+v.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})};
-const fmtMin=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m} min`;
-const fmtDur=ms=>fmtMin(Math.max(0,Math.floor(ms/60000)));
-const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-const initials=a=>a.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
-const dot=id=>{const u=U(id);return`<span class="dot" style="background:${esc(u.color)}" title="${esc(u.alias)}">${esc(initials(u.alias))}</span>`};
-const img=(id,cls='ph',alt='')=>id?`<img class="${cls}" src="${BLANK}" data-p="${esc(id)}" alt="${esc(alt)}">`:`<span class="${cls}" role="img" aria-label="No photo yet"></span>`;
+const isMember=a=>a.collaborators.includes(S.me);
+function shares(a){const m={};a.collaborators.forEach(u=>m[u]=0);for(const s of layersOf(a.id))m[s.userId]=(m[s.userId]||0)+mins(s);const sum=Object.values(m).reduce((x,y)=>x+y,0);return{rows:Object.entries(m).map(([u,t])=>({u,t,p:sum?t/sum:0})).sort((x,y)=>y.t-x.t),sum}}
+function earned(u){let t=0;for(const a of S.arts)if(a.sale)for(const p of a.sale.payouts)if(p.u===u)t+=p.amt;return t}
+const av=(id,cls='')=>{const u=U(id),p=PAL[u.ci%PAL.length];return`<span class="av ${cls}" style="background:${p[0]};color:${p[1]}" title="${esc(u.name)}">${esc(initials(u.name))}</span>`};
+const avs=ids=>`<span class="avs">${ids.slice(0,5).map(i=>av(i)).join('')}</span>`;
+const pic=(id,cls,alt='')=>id?`<img class="${cls}" src="${BLANK}" data-p="${esc(id)}" alt="${esc(alt)}">`:`<span class="${cls}" role="img" aria-label="No photo yet"></span>`;
+const canvasLink=code=>hosted?location.origin+location.pathname+'?canvas='+encodeURIComponent(code):code;
 
-/* ---------- photos ---------- */
+/* ================= photos ================= */
 const urls=new Map();
 async function photoURL(id){if(urls.has(id))return urls.get(id);const p=await get('photos',id);if(!p)return'';const u=typeof p.blob==='string'?p.blob:URL.createObjectURL(p.blob);urls.set(id,u);return u}
-function hydrate(root=document){root.querySelectorAll('img[data-p]').forEach(async im=>{const u=await photoURL(im.dataset.p);if(u)im.src=u})}
+function hydrate(root=document){root.querySelectorAll('img[data-p]').forEach(async im=>{const u=await photoURL(im.dataset.p);if(u&&im.src!==u)im.src=u})}
 // Redrawing through a canvas shrinks the photo and drops its metadata (GPS location, camera, time).
-async function shrink(file){const u=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});return await toJpeg(im,im.naturalWidth,im.naturalHeight)}finally{URL.revokeObjectURL(u)}}
+function toJpeg(src,w,h){const k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
 async function savePhoto(blob){const id='p'+uid();await put('photos',{id,blob,at:Date.now()});return id}
 
-/* ---------- sample data ---------- */
-function paint(layers,variant){const c=document.createElement('canvas');c.width=960;c.height=720;const x=c.getContext('2d');
-x.fillStyle='#eceee6';x.fillRect(0,0,960,720);
-if(layers>=1){let g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,variant?'#9fc1ff':'#ffd59a');g.addColorStop(1,variant?'#ffe2b0':'#ff8a5c');x.fillStyle=g;x.fillRect(40,40,880,380);g=x.createLinearGradient(0,400,0,680);g.addColorStop(0,'#2340d4');g.addColorStop(1,'#16206b');x.fillStyle=g;x.fillRect(40,420,880,260)}
-if(layers>=2){x.fillStyle='#ffc43d';x.beginPath();x.arc(variant?250:700,variant?330:250,variant?80:105,0,7);x.fill();x.fillStyle=variant?'#2b3a55':'#3b2a55';x.beginPath();x.moveTo(40,420);[[160,300],[260,380],[380,260],[520,400],[620,330],[760,410],[920,320],[920,420]].forEach(p=>x.lineTo(...p));x.fill()}
-if(layers>=3){x.strokeStyle='#fff';x.lineWidth=8;x.setLineDash([18,16]);x.beginPath();x.moveTo(90,620);x.bezierCurveTo(300,470,520,690,860,500);x.stroke();x.setLineDash([]);x.fillStyle='#ef4b2f';[[90,620],[290,540],[470,600],[650,580],[860,500]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,16,0,7);x.fill()})}
-if(layers>=4){x.fillStyle='#fff';[[220,470],[560,500],[760,455]].forEach(([a,b])=>{x.beginPath();x.moveTo(a-40,b);x.lineTo(a+40,b);x.lineTo(a+26,b+18);x.lineTo(a-26,b+18);x.fill();x.fillRect(a-2,b-50,4,50);x.beginPath();x.moveTo(a+2,b-50);x.lineTo(a+30,b-8);x.lineTo(a+2,b-8);x.fill()})}
-return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+/* ================= sample data ================= */
+function mural(v,L){const c=document.createElement('canvas');c.width=900;c.height=700;const x=c.getContext('2d');let r=11+v*37;const R=()=>(r=(r*9301+49297)%233280)/233280;
+ if(v===0){let g=x.createLinearGradient(0,0,900,700);g.addColorStop(0,'#f8d3a6');g.addColorStop(1,'#f2a27a');x.fillStyle=g;x.fillRect(0,0,900,700);
+  const leaves=Array.from({length:16},()=>({x:R()*900,y:R()*700,l:90+R()*130,a:R()*6.3,c:['#1f6f6a','#3f8f5a','#2a7f7a','#5a9e4b'][R()*4|0]}));
+  if(L>=1)leaves.forEach(f=>{x.save();x.translate(f.x,f.y);x.rotate(f.a);x.fillStyle=f.c;x.beginPath();x.ellipse(0,0,f.l,f.l*.34,0,0,7);x.fill();x.restore()});
+  if(L>=2){for(let i=0;i<9;i++){const cx=R()*900,cy=R()*700,rad=26+R()*26,col=['#e0603a','#e8a33d','#f3c26b','#c24a28'][i%4];x.fillStyle=col;for(let p=0;p<6;p++){x.beginPath();x.ellipse(cx+Math.cos(p)*rad,cy+Math.sin(p)*rad,rad*.75,rad*.45,p,0,7);x.fill()}x.fillStyle='#fff3d6';x.beginPath();x.arc(cx,cy,rad*.45,0,7);x.fill()}
+   x.strokeStyle='#8e3b1f';x.lineWidth=26;x.lineCap='round';x.beginPath();x.moveTo(120,640);x.bezierCurveTo(300,420,420,520,560,300);x.stroke()}
+  if(L>=3){x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=3;leaves.forEach(f=>{x.save();x.translate(f.x,f.y);x.rotate(f.a);x.beginPath();x.moveTo(-f.l*.9,0);x.lineTo(f.l*.9,0);x.stroke();x.restore()});x.fillStyle='rgba(255,236,190,.35)';x.fillRect(0,0,900,700)}}
+ else if(v===1){x.fillStyle='#efe6d6';x.fillRect(0,0,900,700);const P=['#e0603a','#e8a33d','#2f8f83','#f3d4b0','#c24a28','#6fa36b','#f6e3c4'];const s=34;
+  for(let i=0;i<27;i++)for(let j=0;j<21;j++){if(Math.hypot(i*s-450,j*s-350)>L*150+60)continue;x.fillStyle=P[(i*7+j*3+(R()*3|0))%P.length];x.fillRect(i*s+2,j*s+2,s-4,s-4)}
+  if(L>=3){x.fillStyle='#ffd66b';x.beginPath();x.arc(450,350,96,0,7);x.fill();x.strokeStyle='#e0603a';x.lineWidth=10;for(let k=0;k<12;k++){x.beginPath();x.moveTo(450+Math.cos(k/1.9)*115,350+Math.sin(k/1.9)*115);x.lineTo(450+Math.cos(k/1.9)*160,350+Math.sin(k/1.9)*160);x.stroke()}}}
+ else{x.fillStyle='#d9d6d0';x.fillRect(0,0,900,700);x.lineCap='round';for(let l=0;l<L;l++)for(let i=0;i<34;i++){x.strokeStyle=['#f6b8a8','#a8d8e8','#f7e39c','#bfe3b4','#ffffff'][(i+l)%5];x.globalAlpha=.85;x.lineWidth=6+R()*16;x.beginPath();const a=R()*900,b=R()*700;x.moveTo(a,b);x.quadraticCurveTo(a+R()*240-120,b+R()*240-120,a+R()*320-160,b+R()*320-160);x.stroke()}x.globalAlpha=1}
+ return new Promise(res=>c.toBlob(res,'image/jpeg',.82))}
 async function seed(){
-  const us=[['u1','Blue Heron',0],['u2','Marigold',1],['u3','North Star',2],['u4','Quiet River',3]].map(([id,alias,i])=>({id,alias,color:COLORS[i]}));
-  for(const u of us)await put('users',u);
-  const D=864e5,now=Date.now();
-  const arts=[
-    {id:'a1',code:'CA-7K3Q',title:'The Long Road',story:'Six stops on one journey, painted section by section across the Thursday classes.',creatorId:'u1',createdAt:now-20*D,status:'open',collaborators:['u1','u2','u3'],requests:['u4'],votes:['u2'],fund:50,price:0,sales:[],startPhoto:''},
-    {id:'a2',code:'CA-M2PX',title:'Harbor at First Light',story:'Boats leaving at dawn, built up in four layers by three painters.',creatorId:'u3',createdAt:now-40*D,status:'listed',collaborators:['u3','u1','u4'],requests:[],votes:['u3','u1','u4'],fund:50,price:240,sales:[{id:'s1',at:now-3*D,price:240}],startPhoto:''}];
-  const plan=[['a1','u1',95,18,'Laid in the sky and water'],['a1','u2',60,11,'Sun and hills, left wet'],['a1','u3',45,4,'Route and the six stops'],['a2','u3',120,37,''],['a2','u1',80,30,'Mountains'],['a2','u4',70,22,'Path along the shore'],['a2','u3',40,15,'Boats']];
-  const count={};
-  for(const [aid,u,m,ago,note] of plan){count[aid]=(count[aid]||0)+1;const photoId=await savePhoto(await paint(count[aid],aid==='a2'));const end=now-ago*D;await put('sessions',{id:'s'+uid(),artworkId:aid,userId:u,start:end-m*6e4,end,mins:m,note,photoId})}
-  for(const a of arts)await put('artworks',a);
+ const us=[['u1','John D.',0],['u2','Emily C.',1],['u3','Maya L.',2],['u4','Liam K.',3]].map(([id,name,ci])=>({id,name,ci}));
+ for(const u of us)await put('users',u);
+ const D=864e5,now=Date.now();
+ const arts=[
+  {id:'a1',code:'CA-7K3Q',title:'Garden of Shared Hands',desc:'Community botanical mural celebrating neighborhood gardens and shared hands. Open to local painters for base layers, leaf detailing, and weather sealing.',tags:['mural','community','streetart'],place:'412 Maple Alley, Arts District',pin:[32,40],creatorId:'u1',createdAt:now-30*D,collaborators:['u1','u2','u3','u4'],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:''},
+  {id:'a2',code:'CA-M2PX',title:'Sunlit Courtyard Mosaic',desc:'Tile mosaic of a rising sun, laid ring by ring from the center out.',tags:['mosaic','courtyard'],place:'88 Cedar Plaza, Eastside',pin:[64,27],creatorId:'u2',createdAt:now-28*D,collaborators:['u2','u3'],requests:[],approvedNew:[],votes:['u2','u3'],sellReq:true,status:'listed',price:280,fund:0,sale:null,startPhoto:''},
+  {id:'a3',code:'CA-R8WD',title:'Riverwalk Chalk Pavilion',desc:'Pastel chalk drawing across the pavilion floor, redrawn after every rain.',tags:['chalk','riverside'],place:'19 Harbor Walk, Riverside',pin:[56,72],creatorId:'u3',createdAt:now-26*D,collaborators:['u3','u4','u1'],requests:[],approvedNew:[],votes:['u3','u4','u1'],sellReq:true,status:'sold',price:300,fund:0,sale:null,startPhoto:''}];
+ const plan=[['a1','u1',95,20,'Base layer: wall prep and the big leaf shapes.'],['a1','u2',70,12,'Flowers and the reaching arm, left the petals to dry.'],['a1','u4',40,6,'Weather seal on the lower half.'],['a1','u3',81,1,'Completed fine leaf veining, warm highlights on the hands, and two coats of matte UV protective seal across the full wall. Ready for final team review.'],
+  ['a2','u2',110,25,'Center tiles.'],['a2','u3',60,22,'Second ring.'],['a2','u2',45,18,'Sun and rays.'],['a3','u3',50,24,'First pass.'],['a3','u4',40,23,'Blues and greens.'],['a3','u1',30,22,'Highlights.']];
+ const n={};const sess=[];
+ for(const [aid,u,m,ago,note] of plan){n[aid]=(n[aid]||0)+1;const photoId=await savePhoto(await mural(+aid[1]-1,n[aid]));const end=now-ago*D-3600e3;const s={id:'s'+uid(),artworkId:aid,userId:u,start:end-m*6e4,end,mins:m,note,photoId};sess.push(s);await put('sessions',s)}
+ S.sess=sess;
+ const a3=arts[2];const sh=shares(a3);a3.sale={at:now-20*D,price:300,fundAmt:0,payouts:sh.rows.map(r=>({u:r.u,p:r.p,amt:r2(300*r.p)}))};
+ for(const a of arts)await put('artworks',a);
+ const ms=[['a1','u1','Left extra warm coral and teal rollers by the side gate!',now-2*36e5],['a1','u2','Awesome, heading over now to finish the upper leaf outlines.',now-2*36e5+36e4],['a2','u2','Listed it at $280. Thanks everyone!',now-17*D]];
+ for(const [aid,u,t,at] of ms)await put('messages',{id:'m'+uid(),artworkId:aid,userId:u,text:t,at,kind:'msg'});
+ const v2={id:'m'+uid(),artworkId:'a2',userId:'u2',text:'',at:now-18*D,kind:'vote'};await put('messages',v2);
 }
 
-/* ---------- views ---------- */
-const route=()=>{const h=location.hash.slice(1);return['studio','gallery','me'].includes(h)?h:'studio'};
-function render(){
-  const v=route();
-  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#who').innerHTML=S.me?`<span class="inl">${dot(S.me)}</span><span class="al">${esc(U(S.me).alias)}</span>`:'';
-  const a=v==='studio'&&S.open?A(S.open):v==='gallery'&&S.gal?A(S.gal):null;
-  $('#main').innerHTML=v==='me'?meView():v==='gallery'?(a?buyView(a):gallery()):(a?artView(a):studio());
-  hydrate();drawQR();
-}
-function card(a,act){const n=layersOf(a.id).length;return`<button class="card" data-act="${act}" data-id="${esc(a.id)}">${img(cover(a),'ph','Latest photo of '+a.title)}<span class="b"><span class="row" style="justify-content:space-between"><strong>${esc(a.title)}</strong><span class="pill ${a.status}">${STAT[a.status]}</span></span><span class="note">${esc(a.code)} · ${n} layer${n===1?'':'s'}</span>${a.price&&act==='buy'?`<span class="price">${money(a.price)}</span>`:''}<span class="dots">${a.collaborators.map(dot).join('')}</span></span></button>`}
-function liveBanner(s){return`<div class="live"><span class="pulse" aria-hidden="true"></span><span style="flex:1 1 200px"><strong>Painting on ${esc(A(s.artworkId)?.title)}</strong><br><span data-timer="${s.start}">${fmtDur(Date.now()-s.start)}</span> so far</span><button class="btn" data-act="finish" data-id="${s.id}">${CAM}Finish and photograph</button><button class="btn ghost" data-act="cancel" data-id="${s.id}">Cancel session</button></div>`}
-function studio(){const s=active();const list=[...S.arts].sort((a,b)=>(a.status==='open'?0:1)-(b.status==='open'?0:1)||b.createdAt-a.createdAt);
-  return`<h1>Studio</h1><p class="sub">Check in to a canvas, paint, then photograph it to log your layer. Photograph the canvas only, never people.</p>${s?liveBanner(s):''}
-  <div class="row"><form id="join" class="row" style="flex:1 1 300px"><input id="code" placeholder="Canvas code, like CA-7K3Q" autocomplete="off" autocapitalize="characters" aria-label="Canvas code" style="flex:1 1 170px"><button class="btn">Open canvas</button></form><button class="btn sun" data-act="new">New canvas</button></div>
-  <h2>Canvases on this device</h2><div class="grid">${list.map(a=>card(a,'art')).join('')||'<p class="note">No canvases yet. Start one with New canvas.</p>'}</div>
-  <p class="note" style="margin-top:20px">The first time you open the app it loads two sample canvases so you can try every step.</p>`}
-function layersList(L){return L.length?`<ol class="layers">${L.map((s,i)=>`<li>${s.photoId?`<img class="lph" src="${BLANK}" data-p="${esc(s.photoId)}" data-act="zoom" alt="Layer ${i+1}">`:'<span class="lph"></span>'}<span><strong>Layer ${i+1}</strong> <span class="inl">${dot(s.userId)}</span> ${esc(U(s.userId).alias)}<br><span class="note">${fmtDate(s.end)} · ${fmtMin(mins(s))}${s.note?' · '+esc(s.note):''}</span></span></li>`).join('')}</ol>`:'<p class="note">No layers yet. Start a session, paint, then photograph the canvas to add the first one.</p>'}
-function splitTable(a,total,fund,example){const{m,sum}=shares(a);const pool=total*(100-fund)/100;
-  return`<p class="note">${example?'Example: ':''}on a ${money(total)} sale, ${fund}% (${money(total*fund/100)}) goes back to the art program fund. The other ${money(pool)} is shared by time spent painting.</p><table><thead><tr><th>Painter</th><th class="n">Time</th><th class="n">Share</th><th class="n">Amount</th></tr></thead><tbody>${Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([u,t])=>`<tr><td><span class="inl">${dot(u)}</span> ${esc(U(u).alias)}</td><td class="n">${fmtMin(t)}</td><td class="n">${Math.round(t/sum*100)}%</td><td class="n">${money(pool*t/sum)}</td></tr>`).join('')||'<tr><td colspan="4">No layers yet.</td></tr>'}</tbody></table>`}
-function artView(a){
-  const me=S.me,isC=a.collaborators.includes(me),asked=a.requests.includes(me),act=active(),n=a.collaborators.length,need=Math.floor(n/2)+1,voted=a.votes.includes(me),maker=esc(U(a.creatorId).alias);
-  let x='';
-  if(a.status==='open'){
-    if(!isC&&!asked)x=`<button class="btn" data-act="request" data-id="${a.id}">Ask to paint on this canvas</button><p class="note">${maker} started this canvas and approves new painters.</p>`;
-    else if(asked)x=`<p><span class="pill">Request sent</span> Waiting for ${maker} to approve. On a shared tablet, ${maker} can switch to their name under Me.</p>`;
-    else{x=act?(act.artworkId===a.id?`<button class="btn sun" data-act="finish" data-id="${act.id}">${CAM}Finish and photograph</button>`:`<p class="note">You have a session open on ${esc(A(act.artworkId)?.title)}. Finish that one first.</p>`):`<button class="btn" data-act="start" data-id="${a.id}">Start painting session</button>`;
-      x+=`<div class="panel"><strong>Is the piece finished?</strong><p class="note" style="margin:2px 0">${a.votes.length} of ${n} painters say yes. A majority (${need}) locks it.</p><div class="meter"><i style="width:${Math.min(100,a.votes.length/need*100)}%"></i></div><button class="btn ghost" data-act="vote" data-id="${a.id}">${voted?'Take back my vote':'Vote: it’s finished'}</button></div>`}
-    if(a.creatorId===me&&a.requests.length)x+=`<div class="panel"><strong>Asking to paint</strong>${a.requests.map(u=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span><span class="inl">${dot(u)}</span> ${esc(U(u).alias)}</span><span class="row"><button class="btn" data-act="approve" data-id="${a.id}" data-u="${esc(u)}">Approve</button><button class="btn ghost" data-act="decline" data-id="${a.id}" data-u="${esc(u)}">Decline</button></span></div>`).join('')}</div>`;
-  }else if(a.status==='finished'){
-    x=isC?`<form id="flist" class="panel" data-id="${a.id}"><strong>List it for sale</strong><p class="note" style="margin:2px 0">Agree the price and fund share together, then list.</p><label class="f" for="lp">Price per edition (USD)</label><input id="lp" type="number" min="1" step="1" inputmode="numeric" value="200"><label class="f" for="lf">Share kept for the art program fund (%)</label><input id="lf" type="number" min="0" max="100" step="5" inputmode="numeric" value="${a.fund}"><button class="btn" style="margin-top:14px">List in gallery</button></form>`:'<p>The painters voted it finished. It will appear in the gallery once they list it.</p>';
-  }else x=`<p>${a.sales.length} of ${EDITIONS} editions sold at ${money(a.price)}.</p><button class="btn ghost" data-act="buy" data-id="${a.id}">See it in the gallery</button>`;
-  return`<button class="btn ghost" data-act="back">← All canvases</button>
-  <div class="hero"><div>${cover(a)?`<img class="ph big" src="${BLANK}" data-p="${esc(cover(a))}" data-act="zoom" alt="Latest photo of ${esc(a.title)}">`:'<span class="ph big"></span>'}</div>
-  <div><span class="pill ${a.status}">${STAT[a.status]}</span><h1 style="margin-top:10px">${esc(a.title)}</h1><p class="sub">${esc(a.story)||'No description.'}</p>
-  <div class="row" style="margin-bottom:16px;flex-wrap:nowrap"><span class="qr" data-qr="${esc(canvasLink(a.code))}"></span><span><span class="note">Canvas code</span><br><strong style="font-size:22px">${esc(a.code)}</strong><br><span class="note">Print it and tape it beside the canvas.${hosted?' Scanning it with a phone camera opens this canvas.':''}</span></span></div>${x}</div></div>
-  <h2>Layers</h2>${layersList(layersOf(a.id))}
-  <h2>How a sale is split</h2><div class="panel" id="split">${splitTable(a,a.price||200,a.fund,!a.price)}</div>`}
-function gallery(){const items=S.arts.filter(a=>a.status==='listed'||a.status==='sold');
-  return`<h1>Gallery</h1><p class="sub">Collaborative paintings from the shelter art program. Each purchase is a hand-repainted edition, made from the documented layers. Painters appear only under the names they chose.</p><div class="grid">${items.map(a=>card(a,'buy')).join('')||'<p class="note">Nothing is for sale yet. When painters vote a canvas finished, they can list it here.</p>'}</div>`}
-function buyView(a){const L=layersOf(a.id),left=EDITIONS-a.sales.length;
-  return`<button class="btn ghost" data-act="gback">← Gallery</button>
-  <div class="hero"><div>${img(cover(a),'ph big','Photo of '+a.title)}</div><div><span class="pill ${a.status}">${STAT[a.status]}</span><h1 style="margin-top:10px">${esc(a.title)}</h1><p class="sub">${esc(a.story)}</p>
-  <p>Painted by ${a.collaborators.length} people over ${L.length} sessions${L.length?`, ${fmtDate(L[0].end)} to ${fmtDate(L[L.length-1].end)}`:''}.</p>
-  <p class="price" style="font-size:32px;margin:8px 0">${money(a.price)}</p><p class="note">${a.sales.length} of ${EDITIONS} editions sold. Each buyer receives a physical repainting of the piece.</p>
-  <button class="btn" data-act="purchase" data-id="${a.id}" ${left>0?'':'disabled'}>${left>0?'Buy an edition':'Sold out'}</button><p class="note">Prototype: no payment is taken.</p></div></div>
-  <h2>How it was made</h2>${layersList(L)}<h2>Where your money goes</h2><div class="panel">${splitTable(a,a.price,a.fund,false)}</div>`}
-function meView(){if(!S.me)return'<h1>Me</h1><p class="sub">Pick a painter name to start.</p><button class="btn" data-act="newuser">Pick a painter name</button>';
-  const my=S.sess.filter(s=>s.userId===S.me&&s.end),t=my.reduce((x,s)=>x+mins(s),0),cv=new Set(my.map(s=>s.artworkId)).size;
-  return`<h1><span class="inl">${dot(S.me)}</span> ${esc(U(S.me).alias)}</h1><p class="sub">Your painter name on this device. Never use your real name.</p>
-  <div class="stats"><div><b>${my.length}</b><span class="note">sessions logged</span></div><div><b>${fmtMin(t)}</b><span class="note">time painting</span></div><div><b>${cv}</b><span class="note">canvases</span></div><div><b>${money(earned(S.me))}</b><span class="note">earned from sales</span></div></div>
-  <h2>Who is painting?</h2><p class="note">Shelter tablets are shared. Switch to your painter name before you start a session.</p>
-  <div class="people">${S.users.map(u=>`<button class="btn ghost" data-act="switch" data-id="${esc(u.id)}" aria-pressed="${u.id===S.me}"><span class="inl">${dot(u.id)}</span>${esc(u.alias)}</button>`).join('')}<button class="btn ghost" data-act="newuser">+ Add a painter name</button></div>
-  <h2>Privacy</h2><ul class="rules"><li>Photos are re-saved inside the app, which strips location, camera and time data.</li><li>Photograph the canvas only: no faces, no name tags, no windows or signs that show where you are.</li><li>Painters are known only by the names they choose.</li><li>Everything stays in this browser on this device. Nothing is uploaded.</li></ul>
-  <h2>Demo data</h2><button class="btn red" data-act="reset">Erase everything and reload samples</button>`}
+/* ================= navigation ================= */
+let cur={v:'home'};const stack=[];
+const TAB={home:'home',map:'map',details:'map',approved:'map',market:'home'};
+function show(v,p={}){stack.push(cur);cur={v,...p};stopCam();render();scrollTo(0,0)}
+function back(){cur=stack.pop()||{v:'home'};stopCam();render()}
+function tab(v){stack.length=0;cur={v};stopCam();render();scrollTo(0,0)}
 
-/* ---------- sheets ---------- */
-let pend=null,pendURL='',stream=null;
-function sheet(html){$('#sheet .box').innerHTML=html;$('#sheet').classList.add('on');hydrate($('#sheet'));const f=$('#sheet input:not([type=file]):not([type=checkbox])');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
-function closeSheet(){$('#sheet').classList.remove('on');stopCam();pend=null;if(pendURL)URL.revokeObjectURL(pendURL);pendURL=''}
+/* ================= shared pieces ================= */
+const bellAv=()=>`<button class="ib" data-act="notifs" aria-label="Notifications">${I.bell}${notifs().length?'<i class="bdot"></i>':''}</button><button class="ib" data-act="profile" aria-label="Your profile" style="background:none;padding:0">${S.me?av(S.me,'lg'):''}</button>`;
+const hdBack=(title,right='',sub='')=>`<div class="hd line"><button class="back" data-act="back" aria-label="Back">${I.back}</button><div class="grow"><h1 class="t2">${title}</h1>${sub?`<div class="xs muted">${sub}</div>`:''}</div>${right}</div>`;
+const wrow=(a,act='details')=>`<button class="wrow" data-act="${act}" data-id="${esc(a.id)}">${pic(cover(a),'th')}<span><b>${letter(a)}: ${esc(a.title)}</b><small>${esc(a.place||'No location')}</small></span></button>`;
+function msgHTML(m){const a=A(m.artworkId);
+ if(m.kind==='vote'){const n=a.collaborators.length,v=a.votes.length,all=v>=n,voted=a.votes.includes(S.me);
+  if(a.status!=='open')return`<div class="vote"><div class="row"><span class="ic">${I.check}</span><div><b>Approved by all ${n}</b><div class="xs muted">${a.status==='sold'?'Sold for '+money(a.sale.price):'Listed for '+money(a.price)}</div></div></div></div>`;
+  return`<div class="vote"><div class="row"><span class="ic">${I.mail}</span><div class="grow" style="flex:1"><b>Vote <span style="color:var(--pri)">(${v}/${n})</span></b><div class="xs muted">Approve selling this finished artwork</div></div>${isMember(a)?`<button class="vb" data-act="vote" data-id="${a.id}" ${voted?'disabled':''}>${voted?'Voted':'+1 Vote'}</button>`:''}</div><button class="open" data-act="sell" data-id="${a.id}" ${all&&isMember(a)?'':'disabled'}>${all?'All approved! Open Sell Artwork →':'All approved? Open Sell Artwork →'}</button></div>`}
+ if(m.kind==='sys')return`<div class="sys">${esc(m.text)} · ${fmtTime(m.at)}</div>`;
+ const me=m.userId===S.me;return`<div class="msg${me?' me':''}">${av(m.userId)}<div class="bub"><small>${esc(U(m.userId).name)}</small><p>${esc(m.text)}</p><small>${fmtTime(m.at)}</small></div></div>`}
+const chatOf=id=>S.msgs.filter(m=>m.artworkId===id).sort((a,b)=>a.at-b.at);
+const sendForm=id=>`<form class="send" data-form="msg" data-id="${esc(id)}"><input name="t" placeholder="Send message" aria-label="Message" autocomplete="off" maxlength="500"><button class="ib" aria-label="Send">${I.send}</button></form>`;
+function notifs(){const me=S.me,out=[];if(!me)return out;for(const a of S.arts){if(a.creatorId===me)a.requests.forEach(u=>out.push({k:'req',a,u}));if((a.approvedNew||[]).includes(me))out.push({k:'ok',a});if(a.sellReq&&a.status==='open'&&isMember(a)&&!a.votes.includes(me))out.push({k:'vote',a})}return out}
+
+/* ================= screens ================= */
+const V={};
+V.home=()=>{const mine=sorted().filter(isMember);const ids=new Set(mine.map(a=>a.id));const msgs=S.msgs.filter(m=>m.kind==='msg'&&ids.has(m.artworkId)).sort((a,b)=>b.at-a.at);const last=msgs.slice(0,2).reverse();
+ return`<div class="hd"><h1 class="t1 grow">Collaborate with others!</h1>${bellAv()}</div>
+ <form class="srow" data-form="search"><label class="search">${I.search}<input name="q" placeholder="Search artworks or teams" aria-label="Search artworks or teams"></label><button class="ib pri" aria-label="Search">${I.search}</button></form>
+ ${active()?`<button class="wrow" style="background:var(--prs);border-color:#f6cdbd;margin-bottom:6px" data-act="session" data-id="${active().artworkId}">${pic(cover(A(active().artworkId)),'th')}<span><b>Session in progress</b><small>${esc(A(active().artworkId)?.title)} · <span data-timer="${active().start}">${hms(Date.now()-active().start)}</span></small></span></button>`:''}
+ <div class="sec"><span>My works</span><button class="lnk" data-act="market" data-v="listed">Listed artwork →</button></div>
+ <div class="list">${mine.map(a=>wrow(a)).join('')}<button class="newrow" data-act="newart">+ Start a new artwork</button></div>
+ ${mine.length?'':'<p class="muted sm">You haven’t joined an artwork yet. Find one on the Map, or start your own.</p>'}
+ <div class="sec"><span>Chat</span>${msgs[0]?`<button class="lnk" data-act="chat" data-id="${msgs[0].artworkId}">${I.chat}Open team chat</button>`:''}</div>
+ <div class="chatbox">${last.map(m=>`<div class="mini">${av(m.userId)}<div class="tx"><div class="row" style="justify-content:space-between"><b>${esc(U(m.userId).name)}</b><span class="xs muted">${fmtTime(m.at)}</span></div><div>${esc(m.text)}</div></div></div>`).join('')||'<p class="muted sm" style="margin:0">Messages from your teams show up here.</p>'}</div>`};
+function pinsHTML(){const q=(cur.q||'').toLowerCase(),l=(cur.l||'').toLowerCase();const list=sorted().filter(a=>(!q||(a.title+' '+a.desc+' '+a.tags.join(' ')).toLowerCase().includes(q))&&(!l||(a.place||'').toLowerCase().includes(l)));
+ const sel=list.find(a=>a.id===cur.sel);
+ return list.map(a=>`<button class="pinb" style="left:${a.pin[0]}%;top:${a.pin[1]}%" data-act="pin" data-id="${a.id}" aria-label="${esc(letter(a)+': '+a.title)}"><svg viewBox="0 0 44 52"><path d="M22 51C22 51 3 33 3 21a19 19 0 0 1 38 0c0 12-19 30-19 30Z" fill="${a.id===cur.sel?'#8e3b1f':a.status==='open'?'#e0603a':'#b98d7a'}" stroke="#fff" stroke-width="2"/></svg><span>${letter(a)}</span></button>`).join('')
+ +(sel?`<span class="tip" style="left:${sel.pin[0]}%;top:${sel.pin[1]}%">${esc(sel.title)}</span><div class="selc">${wrow(sel)}</div>`:`<span class="hint">${list.length?'Tap a pin to view details':'No artworks match your search'}</span>`)}
+V.map=()=>`<div class="hd"><div class="grow"><div class="xs muted">Collaborative Arts</div><h1 class="t1">Explore Nearby</h1></div>${bellAv()}</div>
+ <label class="search">${I.search}<input id="mq" placeholder="Search keywords" value="${esc(cur.q||'')}" aria-label="Search keywords"></label>
+ <label class="search"><span class="pinc">${I.pin}</span><span class="lbl">Location:</span><input id="ml" placeholder="Enter a location" list="places" value="${esc(cur.l||'')}" aria-label="Location"></label>
+ <datalist id="places">${[...new Set(S.arts.map(a=>a.place).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+ <div class="map"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="#f5efe2"/><rect x="24" y="60" width="96" height="80" rx="14" fill="#d8ead0"/><rect x="250" y="300" width="110" height="90" rx="16" fill="#d8ead0"/><path d="M-10 420C80 380 160 470 260 430S380 390 420 410V470C360 450 300 500 230 490S80 450-10 480Z" fill="#cfe6f0"/>
+ <g stroke="#fdfcf9" stroke-width="14" fill="none"><path d="M-10 175 410 150"/><path d="M-10 290 410 270"/><path d="M110 -10 120 530"/><path d="M290 -10 280 530"/><path d="M60 -10 70 330"/></g>
+ <g font-size="10" fill="#9a8f86" font-family="Poppins,sans-serif"><text x="190" y="150">Maple Alley</text><text x="14" y="268">Cedar Plaza</text><text x="160" y="455">Harbor Walk</text></g></svg><div id="pins">${pinsHTML()}</div></div>`;
+V.details=({id})=>{const a=A(id);if(!a)return V.home();const L=layersOf(a.id),m=isMember(a),asked=a.requests.includes(S.me),act=active();let foot='';
+ if(a.status!=='open')foot=`<button class="btn" data-act="${a.status==='listed'?'buy':'market'}" data-id="${a.id}" data-v="listed">${a.status==='listed'?'View in marketplace · '+money(a.price):'Sold · see marketplace'}</button>`;
+ else if(m)foot=`<button class="btn" data-act="session" data-id="${a.id}">${act&&act.artworkId===a.id?'Back to your session':'Start a session'}</button>`;
+ else if(asked)foot=`<button class="btn" disabled>Request sent</button><p class="cap">Waiting for ${esc(U(a.creatorId).name)} to approve.</p>`;
+ else foot=`<button class="btn" data-act="join" data-id="${a.id}">Request to Join</button><p class="cap">Sends a notification to collaborators.</p>`;
+ return`${hdBack(`<span class="row"><span style="color:var(--pri);display:inline-grid;width:18px">${I.pin}</span>${letter(a)}: ${esc(a.title)}</span>`)}
+ ${cover(a)?`<img class="hero" src="${BLANK}" data-p="${esc(cover(a))}" data-act="zoom" alt="Latest photo of ${esc(a.title)}" style="cursor:zoom-in">`:'<span class="hero" role="img" aria-label="No photo yet"></span>'}
+ <div class="collab">${avs(a.collaborators)}<span class="sm muted">${a.collaborators.length} collaborator${a.collaborators.length===1?'':'s'}</span></div>
+ ${m?`<div class="row wrap" style="gap:8px;margin-bottom:4px"><button class="btn out sm" data-act="history" data-id="${a.id}">${I.hist}History (${L.length})</button><button class="btn out sm" data-act="chat" data-id="${a.id}">${I.chat}Team chat</button><button class="btn out sm" data-act="qr" data-id="${a.id}">${I.qr}QR code</button></div>`:(L.length?`<button class="lnk" data-act="history" data-id="${a.id}">See the progress (${L.length} sessions) →</button>`:'')}
+ <div class="lab">Details</div><p style="margin:0">${esc(a.desc)||'<span class="muted">No description yet.</span>'}</p>
+ ${a.tags.length?`<div class="chips">${a.tags.map(t=>`<span class="chip">#${esc(t)}</span>`).join('')}</div>`:''}
+ ${a.place?`<a class="loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">${I.pin}<span class="grow">Link: Google Maps</span>${I.ext}</a>`:''}
+ <div class="foot tabs">${foot}</div><div style="height:90px"></div>`};
+V.approved=({id})=>{const a=A(id);return`${hdBack('Request Status')}
+ <div class="okc">${I.check}</div><h2 class="t1" style="text-align:center">Request Approved!</h2>
+ <div class="card sub row" style="gap:12px">${pic(cover(a),'th')}<div><b>${letter(a)}: ${esc(a.title)}</b><div class="sm muted">Review past sessions before starting your turn on the wall.</div></div></div>
+ <div class="list"><button class="btn out" data-act="history" data-id="${a.id}">${I.hist}See the progress</button><button class="btn out" data-act="qr" data-id="${a.id}">${I.qr}Find QR code</button><p class="cap" style="text-align:center;margin:0">Shows the code and the location link</p></div>
+ <div class="foot tabs"><button class="btn" data-act="session" data-id="${a.id}">Start a session</button><p class="cap">Or scan the QR code at the artwork to start</p></div><div style="height:90px"></div>`};
+V.session=({id})=>{const a=A(id),s=active(),mine=s&&s.artworkId===id,other=s&&!mine,msgs=chatOf(id).slice(-4);
+ return`${hdBack('Start a Session',`<button class="pill" data-act="chat" data-id="${a.id}">Finish / Sell</button>`,esc(a.title))}
+ ${other?`<div class="card sub"><b>You have a session open on ${esc(A(s.artworkId)?.title)}.</b><div class="row" style="margin-top:8px"><button class="btn sm" data-act="session" data-id="${s.artworkId}">Go to it</button></div></div>`:''}
+ <div class="card sub" style="text-align:center"><div class="sm muted">${mine?'Started at '+fmtTime(s.start):'Start time:'}</div><div class="big" ${mine?`data-timer="${s.start}"`:''}>${mine?hms(Date.now()-s.start):'00:00:00'}</div></div>
+ <label class="lab" for="snote" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:15px">+ Add notes</label>
+ <textarea id="snote" rows="2" maxlength="400" placeholder="Purpose, description to share with collaborators">${esc(mine?s.note:'')}</textarea>
+ <p class="cap">Notes are shared in the team chat when you start.</p>
+ <div class="card"><b>Team Chat</b><div class="msgs" style="margin-top:10px">${msgs.map(msgHTML).join('')||'<p class="sm muted" style="margin:0">No messages yet.</p>'}</div>${sendForm(a.id)}</div>
+ <div class="foot"><div class="row"><button class="btn" data-act="start" data-id="${a.id}" ${s?'disabled':''}>START</button><button class="btn out" data-act="end" data-id="${mine?s.id:''}" ${mine?'':'disabled'}>END</button></div><p class="cap">${mine?'END stops the timer and asks for a photo of the artwork.':'Starts the timer, notes will be shared in the team chat.'}</p></div><div style="height:100px"></div>`};
+V.end=({sid})=>{const s=S.sess.find(x=>x.id===sid);if(!s)return V.home();
+ return`${hdBack('End time: '+hms((s.stopAt||Date.now())-s.start))}
+ <button class="vf" id="vf" data-act="shoot" aria-label="Take the picture"><i class="cr c1"></i><i class="cr c2"></i><i class="cr c3"></i><i class="cr c4"></i>${pend?`<img src="${pendURL}" alt="Photo to save">`:`<span class="ct">${I.cam}Take the picture</span>`}</button>
+ <input class="vh" type="file" id="pcam" accept="image/*" capture="environment"><input class="vh" type="file" id="pfile" accept="image/*">
+ <button class="shut" data-act="shoot" aria-label="Shutter"><i></i></button>
+ <p style="text-align:center;margin:0"><label class="lnk" for="pfile" style="cursor:pointer">Choose from library instead</label></p>
+ <label class="chk"><input type="checkbox" id="fok"> No people, faces or names are in this photo</label>
+ <div class="foot"><button class="btn" data-act="saveend" data-id="${s.id}">Save and view history</button></div><div style="height:90px"></div>`};
+function versions(a){const v=layersOf(a.id).filter(s=>s.photoId).reverse().map(s=>({photoId:s.photoId,s}));if(a.startPhoto)v.push({photoId:a.startPhoto,s:null});return v}
+function verCard(a,v){if(!v)return'';if(!v.s)return`<b>Original canvas</b><div class="sm muted">Added by ${esc(U(a.creatorId).name)} on ${fmtDay(a.createdAt)}</div>`;const s=v.s;
+ return`<div class="row" style="justify-content:space-between"><b class="sm">${fmtDay(s.end)}, ${fmtTime(s.end)}</b><span class="pill">Session: ${fmtMin(mins(s))}</span></div>
+ <div class="row" style="justify-content:space-between;margin:8px 0">${'<span class="row">'+av(s.userId)+'<span class="sm" style="font-weight:500">'+esc(U(s.userId).name)+'</span></span>'}<button class="pill n" data-act="credits" data-id="${a.id}">Credits</button></div>
+ ${s.note?`<p class="sm clamp" id="vnote" style="margin:0">${esc(s.note)}</p>${s.note.length>90?'<button class="lnk" data-act="more">Read more</button>':''}`:'<p class="sm muted" style="margin:0">No notes for this session.</p>'}`}
+const vlabel=(k,n)=>k===0?'Newest':(k===n-1&&n>2?'Original':'Version '+(n-k));
+V.history=({id,i=0})=>{const a=A(id),vs=versions(a),n=vs.length;
+ if(!n)return`${hdBack(esc(a.title))}<div class="empty"><p>No photos yet.</p><p class="sm">Each session ends with a photo of the artwork. They appear here, newest first.</p></div>`;
+ return`${hdBack(esc(a.title),`<span class="pill n" id="vcount">${n-i} / ${n}</span>`)}
+ <div class="vtabs" id="vtabs">${vs.map((v,k)=>`<button data-act="goto" data-k="${k}" aria-pressed="${k===i}">${vlabel(k,n)}</button>`).join('')}</div>
+ <div class="car" id="car">${vs.map((v,k)=>`<div class="slide"><img src="${BLANK}" data-p="${esc(v.photoId)}" alt="${vlabel(k,n)}"><button class="zoomb" data-act="zoom" data-p="${esc(v.photoId)}">${I.zoom}Zoom</button></div>`).join('')}</div>
+ <div class="dots" id="dots">${vs.map((v,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+ <div class="card" id="vcard">${verCard(a,vs[i])}</div>
+ <div class="thumbs" id="thumbs">${vs.map((v,k)=>`<button data-act="goto" data-k="${k}" ${k===i?'aria-current="true"':''} aria-label="${vlabel(k,n)}"><img src="${BLANK}" data-p="${esc(v.photoId)}" alt=""></button>`).join('')}</div>`};
+V.chat=({id})=>{const a=A(id),m=isMember(a);
+ const right=m&&a.status==='open'&&!a.sellReq?`<button class="btn sm" data-act="reqsell" data-id="${a.id}">Request to sell</button>`:'';
+ return`${hdBack('Team Chat',right,esc(a.title))}<div class="msgs">${chatOf(id).map(msgHTML).join('')||'<p class="muted sm">No messages yet. Say hi to your team.</p>'}</div>
+ <div class="foot">${m?sendForm(a.id).replace('class="send"','class="send" style="margin:0"'):'<p class="sm muted" style="margin:0">Join this artwork to chat with the team.</p>'}</div><div style="height:90px"></div>`};
+V.sell=({id})=>{const a=A(id),sh=shares(a);
+ return`${hdBack('Sell Artwork')}<div class="okbar">${I.checkc}Approved by all collaborators</div>
+ <label class="lab" for="stitle" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Title</label><input class="inp" id="stitle" value="${esc(a.title)}" maxlength="60">
+ ${pic(cover(a),'hero','Latest photo')}<div style="height:12px"></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><b>Contributions (%)</b><span class="xs muted">Based on progress</span></div>
+ ${sh.rows.map(r=>`<div class="ctr"><i style="background:${PAL[U(r.u).ci%PAL.length][2]}"></i><span>${esc(U(r.u).name)}</span><b>${Math.round(r.p*100)}%</b></div>`).join('')}</div>
+ <label class="lab" for="sprice" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Base price:</label><label class="money">$<input id="sprice" type="number" min="1" step="1" inputmode="decimal" value="${a.price||450}"></label>
+ <label class="lab" for="sfund" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Keep for the art program (%)</label><input class="inp" id="sfund" type="number" min="0" max="100" step="5" inputmode="numeric" value="${a.fund||0}"><p class="cap">Optional. The rest is split by each painter’s contribution.</p>
+ <div class="foot"><button class="btn" data-act="list" data-id="${a.id}">Request to List</button><p class="cap">Lists it in the marketplace and notifies the team</p></div><div style="height:100px"></div>`};
+V.market=({tab:t='listed'})=>{const items=sorted().filter(a=>t==='listed'?a.status!=='open':a.status==='open');
+ return`<div class="hd">${stack.length?`<button class="back" data-act="back" aria-label="Back">${I.back}</button>`:''}<h1 class="t1 grow">Marketplace</h1></div>
+ <div class="seg"><button data-act="mtab" data-v="ongoing" aria-pressed="${t==='ongoing'}">Ongoing</button><button data-act="mtab" data-v="listed" aria-pressed="${t==='listed'}">Listed artwork</button></div>
+ <div class="list">${items.map(a=>`<div class="mrow">${pic(cover(a),'th')}<div><b>${esc(a.title)}</b><div class="xs muted">${esc(a.place||'')} <button class="lnk" data-act="${t==='listed'?'buy':'details'}" data-id="${a.id}">see details</button></div>
+  <div class="row" style="justify-content:space-between;margin-top:6px">${t==='listed'?`<span class="price">${money(a.price)}</span>${a.status==='sold'?'<span class="pill n">Sold Out</span>':`<button class="btn sm" style="min-height:34px;padding:4px 16px" data-act="buy" data-id="${a.id}">BUY</button>`}`:`${avs(a.collaborators)}<span class="pill">In progress</span>`}</div></div></div>`).join('')||`<div class="empty">${t==='listed'?'Nothing is listed yet. When a team approves selling a finished piece, it shows up here.':'No artworks in progress.'}</div>`}</div>`};
+V.buy=({id})=>{const a=A(id),sold=a.status==='sold';
+ return`${hdBack('Buy Artwork',`<span class="price">${money(a.price)}</span>`)}${pic(cover(a),'hero','Photo of '+a.title)}
+ <h2 class="t1" style="margin:14px 0 6px">${esc(a.title)}</h2><div class="row">${avs(a.collaborators)}<span class="sm muted">${a.collaborators.length} collaborators</span></div>
+ <p>${esc(a.desc)}</p>
+ <button class="lnk" data-act="history" data-id="${a.id}">${I.hist}View the progress</button><p class="cap" style="margin-top:0">Buyers can view the version history and who worked on each part.</p>
+ ${sold?'':`<label class="lab" for="baddr" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Billing Address</label><textarea id="baddr" rows="3" placeholder="Street, city, ZIP"></textarea><p class="cap">Prototype: the address isn’t saved and no payment is taken.</p>`}
+ <div class="foot">${sold?'<button class="btn" disabled>Sold Out</button>':`<button class="btn" data-act="purchase" data-id="${a.id}">PURCHASE</button><p class="cap">Once purchased, a worker will deliver the piece.</p>`}</div><div style="height:100px"></div>`};
+V.sold=({id})=>{const a=A(id),s=a.sale;
+ return`<svg class="party" viewBox="0 0 150 120" aria-hidden="true"><g stroke-linecap="round" stroke-width="5"><path d="M30 30l10 10M120 28l-10 10M20 80h12M118 80h12M75 8v12" stroke="#e0a43a"/><path d="M45 15l5 9M105 14l-5 9M35 58l10 2M115 58l-10 2" stroke="#e0603a"/></g><rect x="48" y="44" width="54" height="54" rx="10" fill="#fdebe3" stroke="#e0603a" stroke-width="4"/><path d="M60 82l10-14 9 10 6-6 7 10" fill="none" stroke="#2f9a5e" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="60" r="5" fill="#e0a43a"/><circle cx="28" cy="104" r="4" fill="#5b6fb0"/><circle cx="126" cy="100" r="4" fill="#2f8f83"/><circle cx="14" cy="50" r="3" fill="#b5397a"/></svg>
+ <h1 class="t1" style="text-align:center;font-size:24px">Congrats! Item Sold</h1><p class="sm muted" style="text-align:center;margin:4px 20px 12px">Profits are distributed automatically based on each collaborator’s progress.</p>
+ <div class="card"><div class="tot"><b>${money(s.price,1)}</b><span class="sm" style="color:var(--acc)">To be paid!</span></div>
+ ${s.payouts.map(p=>`<div class="payo">${av(p.u)}<div><b class="sm">${esc(U(p.u).name)}</b><div class="xs muted">${Math.round(p.p*100)}% contribution</div></div><b>${money(p.amt,1)}</b></div>`).join('')}
+ ${s.fundAmt?`<div class="payo"><span class="av" style="background:var(--oks);color:var(--ok)">AP</span><div><b class="sm">Art program fund</b><div class="xs muted">${a.fund}% kept</div></div><b>${money(s.fundAmt,1)}</b></div>`:''}</div>
+ <div class="foot"><button class="btn" data-act="tab" data-v="home">Back to Home</button></div><div style="height:90px"></div>`};
+
+/* ================= render ================= */
+function render(){const fn=V[cur.v]||V.home;$('#app').innerHTML=fn(cur);
+ const t=TAB[cur.v];$('#tabbar').style.display=t?'grid':'none';
+ document.querySelectorAll('#tabbar [data-act=tab]').forEach(b=>b.dataset.v===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ hydrate();if(cur.v==='history')bindCarousel()}
+function bindCarousel(){const car=$('#car');if(!car)return;const go=()=>car.children[cur.i||0]?.scrollIntoView({block:'nearest',inline:'center'});requestAnimationFrame(go);let tm;
+ car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==(cur.i||0))setVer(k,false)},90)},{passive:true})}
+function setVer(k,scroll=true){const a=A(cur.id),vs=versions(a),n=vs.length;k=Math.max(0,Math.min(n-1,k));cur.i=k;
+ $('#vcount').textContent=`${n-k} / ${n}`;$('#vcard').innerHTML=verCard(a,vs[k]);
+ document.querySelectorAll('#vtabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));document.querySelectorAll('#dots i').forEach((d,j)=>d.className=j===k?'on':'');
+ document.querySelectorAll('#thumbs button').forEach((b,j)=>j===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ $('#vtabs').children[k]?.scrollIntoView({block:'nearest',inline:'nearest'});if(scroll)$('#car').children[k]?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
+
+/* ================= sheets ================= */
+function sheet(html){$('#sheet .box').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');hydrate($('#sheet'));drawQR()}
+function closeSheet(){$('#sheet').classList.remove('on')}
+function onboard(){const sug=['Quiet Heron','Bright Lantern','Golden Kite','Swift River','Morning Cedar'].sort(()=>Math.random()-.5).slice(0,3);
+ sheet(`<h2 class="t1">Welcome!</h2><p class="sm muted">Pick a nickname. It’s how you appear on artworks and sales, so don’t use your full real name.</p>
+ <form data-form="user"><input class="inp" name="n" maxlength="24" value="${esc(sug[0])}" aria-label="Nickname"><div class="chips">${sug.map(s=>`<button type="button" class="chip" style="border:0;cursor:pointer" data-act="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div><button class="btn">Continue</button></form>
+ ${S.users.length?`<p class="sm muted" style="margin:16px 0 8px">Or continue as a sample painter:</p><div class="people">${S.users.map(u=>`<button data-act="switch" data-id="${esc(u.id)}">${av(u.id)}${esc(u.name)}</button>`).join('')}</div>`:''}`)}
+function profileSheet(){const my=S.sess.filter(s=>s.userId===S.me&&s.end),t=my.reduce((x,s)=>x+mins(s),0);
+ sheet(`<div class="row">${av(S.me,'lg')}<div><h2 class="t2">${esc(U(S.me).name)}</h2><div class="xs muted">${my.length} sessions · ${fmtMin(t)} painting · ${money(earned(S.me))} earned</div></div></div>
+ <div class="lab">Who’s using this device?</div><div class="people">${S.users.map(u=>`<button data-act="switch" data-id="${esc(u.id)}" aria-pressed="${u.id===S.me}">${av(u.id)}${esc(u.name)}</button>`).join('')}<button data-act="newuser" style="color:var(--pri);font-weight:600;justify-content:center">+ Add a nickname</button></div>
+ <div class="lab">Privacy</div><ul class="rules"><li>Photos are re-saved inside the app, which strips location and camera data.</li><li>Photograph the artwork only: no faces, name tags or signs.</li><li>Everything stays in this browser on this device. Nothing is uploaded.</li></ul>
+ <div class="lab">Demo</div><button class="btn out" data-act="reset">Erase everything and reload samples</button>`)}
+function notifSheet(){const ns=notifs();
+ sheet(`<h2 class="t1">Notifications</h2>${ns.map(x=>x.k==='req'?`<div class="ntf">${av(x.u)}<div><b class="sm">${esc(U(x.u).name)}</b> <span class="sm">wants to join <b>${esc(x.a.title)}</b></span><div class="row" style="margin-top:8px"><button class="btn sm" data-act="approve" data-id="${x.a.id}" data-u="${esc(x.u)}">Approve</button><button class="btn sm out" data-act="decline" data-id="${x.a.id}" data-u="${esc(x.u)}">Decline</button></div></div></div>`
+ :x.k==='ok'?`<div class="ntf"><span class="av" style="background:var(--oks);color:var(--ok)">✓</span><div><span class="sm">Your request to join <b>${esc(x.a.title)}</b> was approved.</span><div><button class="lnk" data-act="seeok" data-id="${x.a.id}">Open →</button></div></div></div>`
+ :`<div class="ntf"><span class="av" style="background:var(--prs);color:var(--acc)">$</span><div><span class="sm">Your team wants to sell <b>${esc(x.a.title)}</b>. Cast your vote.</span><div><button class="lnk" data-act="chat" data-id="${x.a.id}">Vote →</button></div></div></div>`).join('')||'<p class="muted">You’re all caught up.</p>'}`)}
+function newArtSheet(){pendNew=null;sheet(`<h2 class="t1">New artwork</h2><form data-form="newart">
+ <label class="lab" style="display:block" for="na1">Title</label><input class="inp" id="na1" name="title" maxlength="60" placeholder="e.g. Streets We Crossed">
+ <label class="lab" style="display:block" for="na2">Details</label><textarea id="na2" name="desc" rows="3" maxlength="400" placeholder="What is it, and what help is needed?"></textarea>
+ <label class="lab" style="display:block" for="na3">Tags</label><input class="inp" id="na3" name="tags" placeholder="mural, community">
+ <label class="lab" style="display:block" for="na4">Location (optional)</label><input class="inp" id="na4" name="place" placeholder="Public place name or address"><p class="cap">Only add public places. Never a home or shelter address.</p>
+ <label class="lab" style="display:block">Photo of the blank wall or canvas (optional)</label><div id="npv"></div><label class="btn out sm" for="pnew" style="cursor:pointer">${I.cam}Add photo</label><input class="vh" type="file" id="pnew" accept="image/*" capture="environment">
+ <div style="height:14px"></div><button class="btn">Create artwork</button></form>`)}
+function qrSheet(a){sheet(`<h2 class="t1">${esc(a.title)}</h2><p class="sm muted">Print this and post it next to the artwork. ${hosted?'Scanning it with a phone camera opens the artwork in the app.':'Type the code in the app to open it.'}</p><div style="text-align:center"><span class="qrbox" data-qr="${esc(canvasLink(a.code))}"></span><div class="t1" style="margin-top:8px">${esc(a.code)}</div></div>${a.place?`<a class="loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">${I.pin}<span class="grow">${esc(a.place)}</span>${I.ext}</a>`:''}`)}
+function scanSheet(){sheet(`<h2 class="t1">Scan QR code</h2><p class="sm muted">${hosted?'Open your phone’s Camera app and point it at the QR code next to the artwork. It opens the artwork here.':'Type the code printed next to the artwork.'}</p><form data-form="code" class="row" style="margin-top:12px"><input class="inp" name="c" placeholder="Artwork code, e.g. CA-7K3Q" autocapitalize="characters" autocomplete="off" aria-label="Artwork code"><button class="btn sm" style="min-height:48px">Open</button></form>`)}
+function creditsSheet(a){const sh=shares(a);sheet(`<h2 class="t1">Credits</h2><p class="sm muted">${esc(a.title)} · contribution by time painted</p>${sh.rows.map(r=>`<div class="payo">${av(r.u)}<div><b class="sm">${esc(U(r.u).name)}</b><div class="xs muted">${fmtMin(r.t)} painted</div></div><b>${Math.round(r.p*100)}%</b></div>`).join('')}`)}
+
+/* ================= camera ================= */
+let pend=null,pendURL='',stream=null,pendNew=null;
+function setPend(b){pend=b;if(pendURL)URL.revokeObjectURL(pendURL);pendURL=b?URL.createObjectURL(b):''}
 function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
-const webcamOK=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&matchMedia('(pointer:fine)').matches;
-const photoField=label=>`<label class="f">${label}</label><div id="pv"></div><div class="row"><label class="btn" for="pcam">${CAM}Take photo</label><input class="vh" type="file" id="pcam" accept="image/*" capture="environment"><label class="btn ghost" for="pfile">Choose from library</label><input class="vh" type="file" id="pfile" accept="image/*">${webcamOK()?'<button type="button" class="btn ghost" data-act="cam">Use webcam</button>':''}</div><p class="note">Point at the canvas only. No faces, name tags or windows that show where you are.</p>`;
-function showPend(){if(pendURL)URL.revokeObjectURL(pendURL);pendURL=URL.createObjectURL(pend);$('#pv').innerHTML=`<img src="${pendURL}" alt="Photo to save">`}
-function newCanvas(){sheet(`<h2>New canvas</h2><form id="fnew"><label class="f" for="nt">Title</label><input id="nt" maxlength="60" placeholder="e.g. Streets We Crossed"><label class="f" for="ns">What is it about? (optional)</label><textarea id="ns" rows="3" maxlength="300"></textarea>${photoField('Photo of the blank canvas (optional)')}<div class="row" style="margin-top:18px"><button class="btn sun">Create canvas</button><button type="button" class="btn ghost" data-act="close">Cancel</button></div></form>`)}
-function finishSheet(s){sheet(`<h2>Finish session</h2><p class="note">${esc(A(s.artworkId)?.title)} · started ${new Date(s.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p><form id="ffin" data-id="${s.id}">${photoField('Photo of the canvas now')}<label class="f" for="fm">Minutes painted</label><input id="fm" type="number" min="1" max="600" inputmode="numeric" value="${mins(s)}"><label class="f" for="fn">Note for the next painter (optional)</label><input id="fn" maxlength="140" placeholder="e.g. The sky is still wet, paint around it"><label class="chk"><input type="checkbox" id="fok"> No people, faces or names are in this photo</label><div class="row"><button class="btn sun">Save layer</button><button type="button" class="btn ghost" data-act="close">Not yet</button></div></form>`)}
-function onboard(){const sug=Array.from({length:4},()=>ADJ[Math.random()*ADJ.length|0]+' '+NOUN[Math.random()*NOUN.length|0]);
-  sheet(`<h2>Pick a painter name</h2><p class="note">This is how you appear on canvases and sales. Don't use your real name.</p><form id="fuser"><label class="f" for="ua">Painter name</label><input id="ua" maxlength="24" value="${esc(sug[0])}"><div class="sugs">${sug.map(s=>`<button type="button" class="btn ghost" data-act="alias" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div><div class="row" style="margin-top:18px"><button class="btn">Continue</button>${S.users.length?'<button type="button" class="btn ghost" data-act="close">Use an existing name</button>':''}</div></form>`)}
+const webcamOK=()=>hosted&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&matchMedia('(pointer:fine)').matches;
+function vfPhoto(){$('#vf').innerHTML='<i class="cr c1"></i><i class="cr c2"></i><i class="cr c3"></i><i class="cr c4"></i>'+`<img src="${pendURL}" alt="Photo to save">`}
+async function shoot(){
+ if(stream){const v=$('#vf video');if(!v||!v.videoWidth)return;setPend(await toJpeg(v,v.videoWidth,v.videoHeight));stopCam();vfPhoto();return}
+ if(webcamOK()){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('#vf').innerHTML='<i class="cr c1"></i><i class="cr c2"></i><i class="cr c3"></i><i class="cr c4"></i><video autoplay playsinline muted></video>';$('#vf video').srcObject=stream;toast('Tap the shutter to take the picture.');return}catch(e){toast('Webcam not available. Choose a photo instead.');$('#pfile').click();return}}
+ $('#pcam').click()}
 
-/* ---------- actions ---------- */
-async function save(kind,obj){await put(kind,obj);render()}
-const go=(hash,fn)=>{fn();if(location.hash!==hash)location.hash=hash;render();scrollTo(0,0)};
-const need=()=>{if(!S.me){onboard();return false}return true};
+/* ================= actions ================= */
+async function post(aid,text,kind='msg'){const m={id:'m'+uid(),artworkId:aid,userId:S.me,text,at:Date.now(),kind};S.msgs.push(m);await put('messages',m);return m}
+const needMe=()=>{if(!S.me){onboard();return false}return true};
 const acts={
-  art:id=>go('#studio',()=>{S.open=id}),back:()=>go('#studio',()=>{S.open=null}),
-  buy:id=>go('#gallery',()=>{S.gal=id}),gback:()=>go('#gallery',()=>{S.gal=null}),
-  new:()=>need()&&newCanvas(),close:closeSheet,newuser:onboard,
-  alias:(id,el)=>{$('#ua').value=el.dataset.v},
-  zoom:(id,el)=>sheet(`<img class="zoom" src="${BLANK}" data-p="${esc(el.dataset.p)}" alt="Canvas photo"><div class="row" style="margin-top:12px"><button class="btn ghost" data-act="close">Close</button></div>`),
-  start:async id=>{if(!need())return;if(active())return toast('Finish your open session first.');const s={id:'s'+uid(),artworkId:id,userId:S.me,start:Date.now(),end:null};S.sess.push(s);await save('sessions',s);toast('Session started. Tap Finish and photograph when you stop painting.')},
-  finish:id=>{const s=S.sess.find(x=>x.id===id);if(s)finishSheet(s)},
-  cancel:async id=>{S.sess=S.sess.filter(x=>x.id!==id);await del('sessions',id);render();toast('Session cancelled.')},
-  request:async id=>{if(!need())return;const a=A(id);if(!a.requests.includes(S.me))a.requests.push(S.me);await save('artworks',a);toast('Request sent.')},
-  approve:async(id,el)=>{const a=A(id),u=el.dataset.u;a.requests=a.requests.filter(x=>x!==u);if(!a.collaborators.includes(u))a.collaborators.push(u);await save('artworks',a);toast(U(u).alias+' can now paint on this canvas.')},
-  decline:async(id,el)=>{const a=A(id);a.requests=a.requests.filter(x=>x!==el.dataset.u);await save('artworks',a)},
-  vote:async id=>{const a=A(id);a.votes=a.votes.includes(S.me)?a.votes.filter(x=>x!==S.me):[...a.votes,S.me];const done=a.votes.length>=Math.floor(a.collaborators.length/2)+1;if(done)a.status='finished';await save('artworks',a);if(done)toast('Majority reached. The canvas is locked as finished.')},
-  purchase:id=>{const a=A(id);sheet(`<h2>Buy an edition</h2><p>Edition ${a.sales.length+1} of ${EDITIONS} of <strong>${esc(a.title)}</strong> for <strong>${money(a.price)}</strong>.</p><p class="note">Prototype only: this records the sale on this device. No payment is taken.</p><div class="row"><button class="btn" data-act="confirmbuy" data-id="${a.id}">Confirm purchase</button><button class="btn ghost" data-act="close">Cancel</button></div>`)},
-  confirmbuy:async id=>{const a=A(id);a.sales.push({id:'s'+uid(),at:Date.now(),price:a.price});if(a.sales.length>=EDITIONS)a.status='sold';closeSheet();await save('artworks',a);toast('Sale recorded. Each painter’s share is added under Me.')},
-  switch:async id=>{S.me=id;await put('meta',{id:'me',value:id});render();toast('Now painting as '+U(id).alias+'.')},
-  reset:()=>sheet(`<h2>Erase everything?</h2><p>This deletes every canvas, photo, painter name and sale on this device, then reloads the sample canvases.</p><div class="row"><button class="btn red" data-act="doreset">Erase and reload</button><button class="btn ghost" data-act="close">Cancel</button></div>`),
-  doreset:async()=>{closeSheet();urls.forEach(u=>{if(u.startsWith('blob:'))URL.revokeObjectURL(u)});urls.clear();await wipe();await seed();await load();S.open=S.gal=null;go('#studio',()=>{});onboard()},
-  cam:async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('#pv').innerHTML='<video autoplay playsinline muted></video><button type="button" class="btn sun" data-act="snap" style="margin-bottom:10px">Capture</button>';$('#pv video').srcObject=stream}catch(e){toast('The webcam isn’t available here. Use Choose from library instead.')}},
-  snap:async()=>{const v=$('#pv video');if(!v||!v.videoWidth)return;const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);pend=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));stopCam();showPend()}
+ tab:(id,el)=>tab(el.dataset.v),back,details:id=>show('details',{id}),history:id=>show('history',{id,i:0}),chat:id=>{closeSheet();show('chat',{id})},
+ market:(id,el)=>show('market',{tab:el.dataset.v||'listed'}),mtab:(id,el)=>{cur.tab=el.dataset.v;render()},buy:id=>show('buy',{id}),
+ pin:id=>{cur.sel=cur.sel===id?null:id;$('#pins').innerHTML=pinsHTML();hydrate($('#pins'))},
+ notifs:notifSheet,profile:()=>S.me?profileSheet():onboard(),newuser:onboard,newart:()=>needMe()&&newArtSheet(),scan:scanSheet,
+ sug:(id,el)=>{$('#sheet [name=n]').value=el.dataset.v},
+ qr:id=>qrSheet(A(id)),credits:id=>creditsSheet(A(id)),
+ zoom:(id,el)=>sheet(`<img class="zoomimg" src="${BLANK}" data-p="${esc(el.dataset.p)}" alt="Artwork photo">`),
+ more:(id,el)=>{$('#vnote')?.classList.remove('clamp');el.remove()},
+ goto:(id,el)=>setVer(+el.dataset.k),
+ join:async id=>{if(!needMe())return;const a=A(id);if(!a.requests.includes(S.me))a.requests.push(S.me);await put('artworks',a);render();toast('Request sent to '+U(a.creatorId).name.replace(/\.$/,'')+'.')},
+ approve:async(id,el)=>{const a=A(id),u=el.dataset.u;a.requests=a.requests.filter(x=>x!==u);if(!a.collaborators.includes(u))a.collaborators.push(u);a.approvedNew=[...(a.approvedNew||[]),u];await put('artworks',a);
+  const m={id:'m'+uid(),artworkId:a.id,userId:u,text:U(u).name+' joined the team',at:Date.now(),kind:'sys'};S.msgs.push(m);await put('messages',m);notifSheet();render();toast(U(u).name.replace(/\.$/,'')+' can now paint on this artwork.')},
+ decline:async(id,el)=>{const a=A(id);a.requests=a.requests.filter(x=>x!==el.dataset.u);await put('artworks',a);notifSheet();render()},
+ seeok:async id=>{const a=A(id);a.approvedNew=(a.approvedNew||[]).filter(x=>x!==S.me);await put('artworks',a);closeSheet();show('approved',{id})},
+ session:id=>{if(!needMe())return;closeSheet();show('session',{id})},
+ start:async id=>{if(active())return toast('Finish your open session first.');const note=($('#snote')?.value||'').trim();const s={id:'s'+uid(),artworkId:id,userId:S.me,start:Date.now(),end:null,note};S.sess.push(s);await put('sessions',s);if(note)await post(id,note);render();toast('Session started. Tap END when you stop painting.')},
+ end:async sid=>{const s=S.sess.find(x=>x.id===sid);if(!s)return;const note=($('#snote')?.value||'').trim();if(note!==(s.note||'')){s.note=note}s.stopAt=Date.now();await put('sessions',s);setPend(null);show('end',{sid})},
+ shoot,
+ saveend:async(sid,el)=>{const s=S.sess.find(x=>x.id===sid);if(!pend)return toast('Take a picture of the artwork first.');if(!$('#fok').checked)return toast('Confirm there are no people in the photo.');el.disabled=true;
+  s.photoId=await savePhoto(pend);s.end=s.stopAt||Date.now();delete s.stopAt;s.mins=mins(s);await put('sessions',s);setPend(null);
+  const m={id:'m'+uid(),artworkId:s.artworkId,userId:S.me,text:`${U(S.me).name} added a new version (${fmtMin(s.mins)} session)`,at:Date.now(),kind:'sys'};S.msgs.push(m);await put('messages',m);
+  stack.length=0;stack.push({v:'home'},{v:'details',id:s.artworkId});cur={v:'history',id:s.artworkId,i:0};render();scrollTo(0,0);toast('Saved to the version history.')},
+ reqsell:async id=>{const a=A(id);a.sellReq=true;a.votes=[S.me];await put('artworks',a);await post(id,'','vote');render();toast('Vote started. Everyone on the team needs to approve.')},
+ vote:async id=>{const a=A(id);if(!a.votes.includes(S.me))a.votes.push(S.me);await put('artworks',a);render();if(a.votes.length>=a.collaborators.length)toast('Everyone approved! You can open Sell Artwork.')},
+ sell:id=>show('sell',{id}),
+ list:async id=>{const a=A(id),p=parseFloat($('#sprice').value),f=parseInt($('#sfund').value,10)||0,t=$('#stitle').value.trim();if(!(p>0))return toast('Enter a price above $0.');if(f<0||f>100)return toast('Program share must be 0–100%.');
+  a.title=t||a.title;a.price=r2(p);a.fund=f;a.status='listed';await put('artworks',a);await post(id,`Listed for ${money(a.price)}`,'sys');stack.length=0;cur={v:'market',tab:'listed'};render();toast('Listed in the marketplace.')},
+ purchase:async id=>{const a=A(id);if(a.status!=='listed')return;if(!($('#baddr').value.trim()))return toast('Enter a billing address (prototype only, not saved).');
+  const sh=shares(a),fundAmt=r2(a.price*a.fund/100),pool=a.price-fundAmt;a.sale={at:Date.now(),price:a.price,fundAmt,payouts:sh.rows.map(r=>({u:r.u,p:r.p,amt:r2(pool*r.p)}))};a.status='sold';await put('artworks',a);
+  await post(id,`Sold for ${money(a.price)}`,'sys');stack.length=0;cur={v:'sold',id};render();scrollTo(0,0)},
+ switch:async id=>{S.me=id;await put('meta',{id:'me',value:id});closeSheet();render();toast('Now using the app as '+U(id).name.replace(/\.$/,'')+'.')},
+ reset:()=>sheet(`<h2 class="t1">Erase everything?</h2><p>This deletes every artwork, photo, message, nickname and sale on this device, then reloads the samples.</p><div class="list"><button class="btn" style="background:#c0392b" data-act="doreset">Erase and reload</button><button class="btn out" data-act="close">Cancel</button></div>`),
+ doreset:async()=>{closeSheet();urls.forEach(u=>u.startsWith('blob:')&&URL.revokeObjectURL(u));urls.clear();await wipe();await seed();await load();tab('home');onboard()},
+ close:closeSheet,
 };
-document.addEventListener('click',e=>{
-  const n=e.target.closest('nav a');if(n){S.open=S.gal=null;if(n.getAttribute('href')===location.hash){e.preventDefault();render()}return}
-  if(e.target.id==='sheet')return closeSheet();
-  const el=e.target.closest('[data-act]');if(!el)return;e.preventDefault();const f=acts[el.dataset.act];if(f)f(el.dataset.id,el);
-});
+document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const el=e.target.closest('[data-act]');if(!el||el.disabled)return;if(el.tagName==='A')return;e.preventDefault();const f=acts[el.dataset.act];if(f)f(el.dataset.id,el)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))closeSheet()});
-document.addEventListener('change',async e=>{if(e.target.id==='pcam'||e.target.id==='pfile'){const file=e.target.files[0];if(!file)return;try{stopCam();pend=await shrink(file);showPend()}catch(x){toast('That file couldn’t be read as a photo.')}e.target.value=''}});
-document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');
-  if(f.id==='join'){let c=$('#code').value.trim().toUpperCase().replace(/\s+/g,'');if(c&&!c.startsWith('CA-'))c='CA-'+c.replace(/^CA/,'');const a=S.arts.find(x=>x.code===c);if(a)acts.art(a.id);else toast('No canvas with that code on this device.');return}
-  if(f.id==='fuser'){const v=$('#ua').value.trim().replace(/\s+/g,' ');if(!v)return toast('Type a painter name.');if(S.users.some(u=>u.alias.toLowerCase()===v.toLowerCase()))return toast('That name is taken here. Try another.');const u={id:'u'+uid(),alias:v,color:COLORS[S.users.length%COLORS.length]};S.users.push(u);await put('users',u);await put('meta',{id:'me',value:u.id});S.me=u.id;closeSheet();render();return}
-  if(f.id==='fnew'){const t=$('#nt').value.trim();if(!t)return toast('Give the canvas a title.');b.disabled=true;const startPhoto=pend?await savePhoto(pend):'';let code;do code='CA-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');while(S.arts.some(a=>a.code===code));
-    const a={id:'a'+uid(),code,title:t,story:$('#ns').value.trim(),creatorId:S.me,createdAt:Date.now(),status:'open',collaborators:[S.me],requests:[],votes:[],fund:50,price:0,sales:[],startPhoto};S.arts.push(a);await put('artworks',a);closeSheet();acts.art(a.id);toast('Canvas created. Its code is '+code+'.');return}
-  if(f.id==='ffin'){const s=S.sess.find(x=>x.id===f.dataset.id);if(!s)return closeSheet();if(!pend)return toast('Add a photo of the canvas first.');if(!$('#fok').checked)return toast('Confirm there are no people in the photo.');b.disabled=true;
-    s.photoId=await savePhoto(pend);s.end=Date.now();s.mins=Math.max(1,Math.min(600,parseInt($('#fm').value,10)||mins(s)));s.note=$('#fn').value.trim();await put('sessions',s);closeSheet();acts.art(s.artworkId);toast('Layer saved.');return}
-  if(f.id==='flist'){const a=A(f.dataset.id),p=parseFloat($('#lp').value),fu=parseInt($('#lf').value,10);if(!(p>0))return toast('Enter a price above $0.');if(!(fu>=0&&fu<=100))return toast('The fund share must be 0 to 100%.');a.price=r2(p);a.fund=fu;a.status='listed';await save('artworks',a);toast('Listed in the gallery.')}
-});
-document.addEventListener('input',e=>{if(e.target.id==='lp'||e.target.id==='lf'){const a=A(S.open),p=parseFloat($('#lp').value)||0,fu=Math.min(100,Math.max(0,parseInt($('#lf').value,10)||0));if(a)$('#split').innerHTML=splitTable(a,p,fu,true)}});
-window.addEventListener('hashchange',render);
-setInterval(()=>document.querySelectorAll('[data-timer]').forEach(el=>{el.textContent=fmtDur(Date.now()-+el.dataset.timer)}),10000);
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
-function drawQR(){if(!window.QRCode)return;document.querySelectorAll('[data-qr]').forEach(el=>{if(el.childElementCount)return;try{new QRCode(el,{text:el.dataset.qr,width:176,height:176,correctLevel:QRCode.CorrectLevel.M});el.removeAttribute('title')}catch(e){}})}
+document.addEventListener('input',e=>{if(e.target.id==='mq'||e.target.id==='ml'){cur.q=$('#mq').value;cur.l=$('#ml').value;cur.sel=null;$('#pins').innerHTML=pinsHTML();hydrate($('#pins'))}});
+document.addEventListener('change',async e=>{const id=e.target.id;if(!['pcam','pfile','pnew'].includes(id))return;const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const b=await shrink(f);if(id==='pnew'){pendNew=b;$('#npv').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="" style="width:100%;border-radius:14px;margin-bottom:8px">`}else{stopCam();setPend(b);vfPhoto()}}catch(x){toast('That file couldn’t be read as a photo.')}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=Object.fromEntries(new FormData(f));
+ if(k==='search'){const q=(d.q||'').trim();stack.length=0;cur={v:'map',q};render()}
+ else if(k==='msg'){const t=(d.t||'').trim();if(!t||!needMe())return;await post(f.dataset.id,t);render();const box=$('#app .send input');if(box&&matchMedia('(pointer:fine)').matches)box.focus();scrollTo(0,document.body.scrollHeight)}
+ else if(k==='user'){const n=(d.n||'').trim().replace(/\s+/g,' ');if(!n)return toast('Type a nickname.');if(S.users.some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('That nickname is taken here. Try another.');const u={id:'u'+uid(),name:n,ci:S.users.length%PAL.length};S.users.push(u);await put('users',u);await acts.switch(u.id)}
+ else if(k==='code'){let c=(d.c||'').trim().toUpperCase().replace(/\s+/g,'');if(c&&!c.startsWith('CA-'))c='CA-'+c.replace(/^CA/,'');const a=S.arts.find(x=>x.code===c);if(!a)return toast('No artwork with that code on this device.');closeSheet();openByCode(a)}
+ else if(k==='newart'){const t=(d.title||'').trim();if(!t)return toast('Give the artwork a title.');let code;do code='CA-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');while(S.arts.some(a=>a.code===code));
+  const a={id:'a'+uid(),code,title:t,desc:(d.desc||'').trim(),tags:(d.tags||'').split(/[,#]/).map(s=>s.trim().replace(/\s+/g,'')).filter(Boolean).slice(0,6),place:(d.place||'').trim(),pin:[15+Math.random()*70|0,15+Math.random()*60|0],creatorId:S.me,createdAt:Date.now(),collaborators:[S.me],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:pendNew?await savePhoto(pendNew):''};
+  pendNew=null;S.arts.push(a);await put('artworks',a);closeSheet();stack.length=0;stack.push({v:'home'});cur={v:'details',id:a.id};render();toast('Artwork created. Its code is '+code+'.')}});
+function openByCode(a){stack.length=0;stack.push({v:'home'});cur=isMember(a)&&a.status==='open'?{v:'session',id:a.id}:{v:'details',id:a.id};render();scrollTo(0,0)}
+setInterval(()=>document.querySelectorAll('[data-timer]').forEach(el=>{el.textContent=hms(Date.now()-+el.dataset.timer)}),1000);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3000)}
+function drawQR(){if(!window.QRCode)return;document.querySelectorAll('[data-qr]').forEach(el=>{if(el.childElementCount)return;try{new QRCode(el,{text:el.dataset.qr,width:360,height:360,correctLevel:QRCode.CorrectLevel.M});el.removeAttribute('title')}catch(e){}})}
 const q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';q.onload=drawQR;document.head.appendChild(q);
 
 (async()=>{idb=await openDB();if(!idb)warnStore();if(!(await all('users')).length)await seed();await load();
-  let c=null;try{c=new URLSearchParams(location.search).get('canvas')}catch(e){}
-  if(c){const a=S.arts.find(x=>x.code===c.toUpperCase());try{history.replaceState(null,'',location.pathname+'#studio')}catch(e){}if(a)S.open=a.id;else setTimeout(()=>toast('Canvas '+c+' isn’t on this device yet.'),400)}
-  render();if(!S.me)onboard()})();
+ let c=null;try{c=new URLSearchParams(location.search).get('canvas')}catch(e){}
+ if(c){try{history.replaceState(null,'',location.pathname)}catch(e){}const a=S.arts.find(x=>x.code===c.toUpperCase());if(a)openByCode(a);else{render();setTimeout(()=>toast('Artwork '+c+' isn’t on this device yet.'),400)}}else render();
+ if(!S.me)onboard()})();
 if(hosted&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>

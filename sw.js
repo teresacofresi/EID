@@ -1,6 +1,6 @@
 // Network first, so a new version on GitHub shows up right away;
 // falls back to the saved copy when there's no connection.
-const CACHE = 'canvas-ledger-v1';
+const CACHE = 'collab-arts-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

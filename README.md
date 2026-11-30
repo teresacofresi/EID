@@ -1,80 +1,85 @@
-# Canvas Ledger
+# Collaborative Arts Documentation
 
-A prototype app for **documenting collaborative art made in migrant shelter art classes**. It logs who painted each layer of a shared canvas, lets the painters vote when the piece is finished, and splits each sale fairly between the painters and the art program fund.
+A working prototype app for **documenting collaborative art**. Painters find an artwork, ask to join, log painting sessions with a photo at the end of each one, and browse the artwork's version history. When the piece is done, the team votes to sell it, lists it in a marketplace, and the proceeds are split by each person's contribution.
 
-Built for EID 101 at The Cooper Union, from the midterm report *Documenting the Process of Collaborative Arts* (Teresa Cofresi, Jiwon Choi, Ben Koljenovic, Hanjun Oh), with stakeholder Mauricio Higuera.
+Built for EID 101 at The Cooper Union, from the midterm report *Documenting the Process of Collaborative Arts* (Teresa Cofresi, Jiwon Choi, Ben Koljenovic, Hanjun Oh), with stakeholder Mauricio Higuera. The design follows the team's [Lovable prototype](https://collaborative-arts.lovable.app/).
 
-It runs in a web browser on iPhone and laptop. It has no server and no accounts: everything, photos included, is stored on the device in the browser's own storage.
+It runs in a web browser on iPhone and laptop, with no server and no accounts. Everything, photos included, is stored on the device in the browser's own storage.
 
-## What it does
+## Screens
 
-| Requirement from the report | How the prototype handles it |
+| Screen | What works |
 | --- | --- |
-| Record each contribution over time | Each canvas has a code and a QR code. A painter starts a session, paints, then photographs the canvas to save a dated layer with their time. |
-| Quick, easy documentation | Two taps to start, one photo to finish. On iPhone, **Take photo** opens the camera directly. |
-| Permission layering | New painters ask to join a canvas; the painter who started it approves or declines. |
-| Democratic decisions | Painters vote that a piece is finished. A majority locks it and lets them list it with an agreed price and fund share. |
-| Clear profit split | A table shows the fund's share (50% by default) and each painter's share, by time spent painting. |
-| Buyers can find and buy work | The Gallery shows listed pieces, how each was made layer by layer, and where the money goes. Up to 10 editions per piece. *No payment is taken: purchases are only recorded.* |
-| Protect identities | Painters use made-up painter names. Every photo is re-saved by the app, which strips location and camera data, and painters confirm no people are in the photo. |
-| Low cost, no staff | Free static hosting on GitHub Pages; no server or database to run. |
+| **Home** (Book tab) | Your works, a search bar, a preview of your team chats, and **+ Start a new artwork**. The bell shows join requests, approvals and sell votes. |
+| **Explore Nearby** (Map tab) | Pins for every artwork. Search by keyword or location; tap a pin for a preview card. |
+| **Details** | Latest photo, collaborators, description, tags, Google Maps link, and **Request to Join**. |
+| **Request Approved** | Opens from the bell once the artwork's creator approves you. Shows the progress, the QR code, and a start button. |
+| **Start a Session** | Live timer with START and END, notes that post to the team chat, and the chat itself. |
+| **End a Session** | Camera viewfinder. On iPhone it opens the camera; on a laptop it uses the webcam, or you can choose a file. You must confirm no people are in the photo. |
+| **View History** | Swipe through every version, newest to original, with who painted it, how long, their notes, and **Credits**. |
+| **Team Chat** | Messages plus **Request to sell**, which starts a vote. Selling unlocks when every collaborator approves. |
+| **Sell Artwork** | Title, contributions (%) based on time painted, base price, and an optional share kept for the art program. |
+| **Marketplace** | Ongoing and Listed tabs; BUY or Sold Out. |
+| **Buy Artwork** | Price, version history link, and billing address. *No payment is taken, and the address isn't saved.* |
+| **Item Sold** | The amount each collaborator receives. |
 
-The app loads two sample canvases the first time it opens. **Me → Erase everything** resets it.
+The center QR button opens a code box. When the app is on GitHub Pages, scanning a printed QR code with the iPhone Camera app opens that artwork directly.
+
+The app loads sample artworks and four sample painters (John, Emily, Maya, Liam) the first time it opens. Tap your avatar (top right on Home or Map) to switch painters on a shared device, which is how you can try the approve and vote steps alone. **Erase everything** in that menu resets the app.
 
 ## Put it on GitHub Pages
 
 ### Option A: in the browser (no command line)
 
-1. Sign in at [github.com](https://github.com) and click **New repository**. Name it `canvas-ledger`, set it to **Public**, and click **Create repository**.
-2. On the new repo page, click **uploading an existing file**.
-3. Unzip `canvas-ledger.zip`, open the folder, select **everything inside it** (including the `icons` folder), and drag it onto the page. Click **Commit changes**.
-   - `.nojekyll` is a hidden file. If your computer hides it, that's fine; the site works without it.
-4. Go to **Settings → Pages**. Under *Build and deployment*, set **Source** to *Deploy from a branch*, choose **main** and **/ (root)**, and click **Save**.
-5. After a minute or two, the page shows your link: `https://YOUR-USERNAME.github.io/canvas-ledger/`
+1. Sign in at [github.com](https://github.com) and click **New repository**. Name it (for example `collaborative-arts`), set it to **Public**, and click **Create repository**.
+2. On the new repo page, click **uploading an existing file**. If your repo already has files, use **Add file → Upload files** instead.
+3. Unzip the download, open the folder, select **everything inside it** (including the `icons` folder), and drag it onto the page. Click **Commit changes**.
+4. Go to **Settings → Pages**. Set **Source** to *Deploy from a branch*, choose **main** and **/ (root)**, and click **Save**.
+5. After a minute or two, your link appears there: `https://YOUR-USERNAME.github.io/REPO-NAME/`
+
+**Updating an existing repo:** use **Add file → Upload files**, drag in the new files (same names replace the old ones), and click **Commit changes**.
 
 ### Option B: command line
 
 ```bash
-cd canvas-ledger
+cd collaborative-arts
 git init
 git add .
-git commit -m "Canvas Ledger prototype"
+git commit -m "Collaborative Arts prototype"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/canvas-ledger.git
+git remote add origin https://github.com/YOUR-USERNAME/REPO-NAME.git
 git push -u origin main
 ```
 
-Then turn on Pages as in step 4 above.
-
 ## Use it on an iPhone
 
-1. Open your GitHub Pages link in **Safari**.
-2. Tap **Share → Add to Home Screen**. It opens full screen like an app and works offline after the first visit.
-
-Note: iOS keeps the home-screen app's storage separate from Safari's, so pick one and stick with it.
+Open your GitHub Pages link in **Safari**, tap **Share → Add to Home Screen**. It opens full screen like an app and works offline after the first visit. iOS keeps the home-screen app's storage separate from Safari's, so pick one and stick with it.
 
 ## Run it on your laptop
 
-- Easiest: open your GitHub Pages link in Chrome, Safari or Edge. The **Use webcam** button works there.
-- Without the internet: double-click `index.html`. Everything works except offline caching, and the QR codes show only the canvas code (not a link).
-- Local server (to test everything): `python3 -m http.server` in this folder, then go to `http://localhost:8000`.
+- Open your GitHub Pages link in Chrome, Safari or Edge (the webcam works there), or
+- run `python3 -m http.server` in this folder and go to `http://localhost:8000`.
 
-## QR codes
+Double-clicking `index.html` also works, but without the webcam, offline mode or link QR codes.
 
-When the app runs from its own web address, each canvas's QR code holds a link like `…/canvas-ledger/?canvas=CA-7K3Q`. Scanning it with the iPhone camera opens that canvas directly. You can also type the code into the box on the Studio screen.
+## Privacy
+
+- Painters use nicknames, never full real names.
+- Every photo is re-saved by the app, which strips its location and camera data, and painters confirm there are no people in it.
+- Locations are only for public artworks. Never enter a home or shelter address.
 
 ## Prototype limits
 
-- **Data stays on one device.** Canvases saved on an iPhone don't appear on a laptop or on anyone else's phone. A real version would need a shared, secured database.
-- **No real payments.** Buying records a sale so the split and earnings can be shown.
-- Clearing the browser's website data deletes everything saved in the app.
-- The QR codes and font load from public sites (cdnjs, Google Fonts). If those are blocked, the app still works; it shows the canvas code without a QR image and uses a system font.
+- **Data stays on one device.** Artworks saved on an iPhone don't appear on a laptop or anyone else's phone. A real version needs a shared, secured database.
+- **No real payments.**
+- Clearing the browser's website data deletes everything in the app.
+- QR codes and the Poppins font load from public sites (cdnjs, Google Fonts). If those are blocked, the app still works with a system font and shows the code without a QR image.
 
 ## Files
 
 ```
 index.html             The whole app (HTML, CSS and JavaScript in one file)
-manifest.webmanifest   Name, colours and icons for "Add to Home Screen"
+manifest.webmanifest   Name, colors and icons for "Add to Home Screen"
 sw.js                  Saves the app for offline use
 icons/                 App icons
 .nojekyll              Tells GitHub Pages to serve the files as-is
