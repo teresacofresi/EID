@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Canvas Ledger">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2340d4">
+<meta name="description" content="Document collaborative paintings layer by layer, vote when they're finished, and split sales fairly.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Canvas Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and practical; quiet about people, loud about paint
+IDEA: a painter's logbook clipped beside the canvas, where every layer is a dated page
+PICTURE: the canvas itself, with the latest layer photo large and the layers stacked under it
+COLOUR and TYPE: white ground, cobalt field, marigold and vermilion paint accents; Archivo
+LAYOUT: cobalt top bar with tabs (bottom tab bar on phones), one working column, card grid */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f121a);--ink:light-dark(#14161c,#eef0f5);--mute:light-dark(#596070,#a3a9b8);--card:light-dark(#f4f5f9,#181d2a);--line:light-dark(#e1e4ed,#2a3246);--co:light-dark(#2340d4,#7b90ff);--bar:light-dark(#2340d4,#18267f);--sun:#ffc43d;--red:light-dark(#d63a22,#ff6a4f);--ok:light-dark(#127a4a,#4fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+header{background:var(--bar);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a[aria-current]{background:#fff;color:#2340d4}
+nav svg{width:20px;height:20px}
+#who{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+@media(max-width:700px){nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 8px calc(4px + env(safe-area-inset-bottom));z-index:6}nav a{color:var(--mute);flex-direction:column;gap:0;font-size:12px;padding:6px 18px}nav a[aria-current]{background:none;color:var(--co)}#who span.al{display:none}}
+@media(min-width:701px){body{padding-bottom:0}nav svg{display:none}}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:32px 0 12px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.note{font-size:14px;color:var(--mute)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid transparent;background:var(--co);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.sun{background:var(--sun);color:#1a1405}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn svg{width:20px;height:20px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;display:flex;flex-direction:column}
+.card .b{padding:12px 14px 14px;display:grid;gap:4px}
+.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--line) 10px 11px)}
+.big{border-radius:18px;cursor:zoom-in}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--line)}
+.pill.open{background:color-mix(in srgb,var(--co) 16%,transparent);color:var(--co)}
+.pill.finished{background:var(--sun);color:#1a1405}
+.pill.listed{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.price{font-weight:800;font-size:18px}
+.dots{display:flex;padding-left:6px;margin-top:4px}
+.dot{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;color:#fff;border:2px solid var(--bg);margin-left:-6px;flex:none;vertical-align:middle}
+.inl .dot{margin-left:0}
+.live{background:var(--sun);color:#1a1405;border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.live .btn.ghost{background:#fff;color:#1a1405;border-color:#0000}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.qr{background:#fff;padding:8px;border-radius:10px;line-height:0;flex:none}.qr:empty{display:none}.qr img,.qr canvas{width:88px;height:88px}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.layers li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.layers img,.layers .lph{width:104px;height:78px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in;background:var(--line)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.n{text-align:right;white-space:nowrap}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--co)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.people{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.people button{justify-content:flex-start}
+.people button[aria-pressed=true]{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
+.chk{display:flex;gap:10px;align-items:center;margin:16px 0;font-weight:700}.chk input{width:22px;height:22px;min-height:0;flex:none}
+ul.rules{padding-left:20px;max-width:62ch}ul.rules li{margin:6px 0}
+#sheet{position:fixed;inset:0;background:rgb(8 10 20/.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#sheet.on{display:flex}
+#sheet .box{background:var(--bg);border-radius:20px;max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:20px 20px 24px}
+#sheet h2{margin-top:0}
+@media(max-width:600px){#sheet{align-items:flex-end;padding:0}#sheet .box{border-radius:20px 20px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+#pv img,#pv video{width:100%;border-radius:12px;display:block;margin-bottom:10px;background:#000}
+.zoom{width:100%;border-radius:12px;display:block}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sugs .btn{min-height:40px;padding:6px 12px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:30;max-width:min(92vw,460px);display:none;pointer-events:none}
+#toast.on{display:block}
+@media(min-width:701px){#toast{bottom:28px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}.pulse{animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="9" width="17" height="17" rx="3" fill="#ffc43d"/><rect x="7" y="5" width="17" height="17" rx="3" fill="#ef4b2f" opacity=".9"/><rect x="11" y="1" width="17" height="17" rx="3" fill="#fff" opacity=".9"/></svg>Canvas Ledger</div>
+  <nav aria-label="Sections">
+    <a href="#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 21l4-5 4 5"/></svg>Studio</a>
+    <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Gallery</a>
+    <a href="#me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</a>
+  </nav>
+  <a id="who" href="#me" aria-label="Current painter"></a>
+</header>
+<main id="main"><p class="note">Loading…</p></main>
+<div id="sheet" role="dialog" aria-modal="true"><div class="box"></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const COLORS=['#2340d4','#c98a00','#d63a22','#127a4a','#7a3fc2','#0f7f8f','#b5397a','#5b6170'];
+const ADJ=['Quiet','Bright','Blue','Golden','Swift','Gentle','Bold','Silver','Morning','Wild','Steady','Open'];
+const NOUN=['Heron','Lantern','River','Sparrow','Comet','Cedar','Harbor','Kite','Ember','Willow','Meadow','Compass'];
+const STAT={open:'In progress',finished:'Finished',listed:'For sale',sold:'Sold out'};
+const EDITIONS=10;
+let framed=true;try{framed=window.top!==window}catch(e){}
+const hosted=/^https?:$/.test(location.protocol)&&!framed;
+const canvasLink=code=>hosted?location.origin+location.pathname+'?canvas='+encodeURIComponent(code):code;
+
+/* ---------- local storage (IndexedDB, with in-memory fallback) ---------- */
+const STORES=['users','artworks','sessions','photos','meta'];
+const mem={};STORES.forEach(s=>mem[s]=new Map());
+let idb=null,warned=false;
+const warnStore=()=>{if(!warned){warned=true;setTimeout(()=>toast("This browser won't let the app save, so changes last only until you close the page."),600)}};
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('canvas-ledger',1);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
+const rq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const txDone=t=>new Promise((res,rej)=>{t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
+async function all(s){if(idb)try{return await rq(idb.transaction(s).objectStore(s).getAll())}catch(e){}return[...mem[s].values()]}
+async function get(s,id){if(mem[s].has(id))return mem[s].get(id);if(idb)try{return await rq(idb.transaction(s).objectStore(s).get(id))}catch(e){}}
+async function put(s,v){mem[s].set(v.id,v);if(idb)try{const t=idb.transaction(s,'readwrite');t.objectStore(s).put(v);await txDone(t)}catch(e){warnStore()}}
+async function del(s,id){mem[s].delete(id);if(idb)try{const t=idb.transaction(s,'readwrite');t.objectStore(s).delete(id);await txDone(t)}catch(e){}}
+async function wipe(){for(const s of STORES){mem[s].clear();if(idb)try{const t=idb.transaction(s,'readwrite');t.objectStore(s).clear();await txDone(t)}catch(e){}}}
+
+/* ---------- state ---------- */
+const S={me:null,users:[],arts:[],sess:[],open:null,gal:null};
+async function load(){[S.users,S.arts,S.sess]=await Promise.all(['users','artworks','sessions'].map(all));const m=await get('meta','me');S.me=m&&S.users.some(u=>u.id===m.value)?m.value:null}
+const U=id=>S.users.find(u=>u.id===id)||{alias:'Unknown painter',color:'#888'};
+const A=id=>S.arts.find(a=>a.id===id);
+const mins=s=>s.mins??Math.max(1,Math.round(((s.end||Date.now())-s.start)/60000));
+const active=()=>S.sess.find(s=>s.userId===S.me&&!s.end);
+const layersOf=id=>S.sess.filter(s=>s.artworkId===id&&s.end).sort((a,b)=>a.end-b.end);
+const cover=a=>{const l=layersOf(a.id).filter(s=>s.photoId);return l.length?l[l.length-1].photoId:(a.startPhoto||'')};
+function shares(a){const m={};for(const s of layersOf(a.id))m[s.userId]=(m[s.userId]||0)+mins(s);return{m,sum:Object.values(m).reduce((x,y)=>x+y,0)}}
+function earned(u){let t=0;for(const a of S.arts){const{m,sum}=shares(a);if(!sum||!m[u])continue;for(const s of a.sales)t+=s.price*(100-a.fund)/100*m[u]/sum}return t}
+const r2=v=>Math.round(v*100)/100;
+const money=v=>{v=r2(v);return'$'+v.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})};
+const fmtMin=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m} min`;
+const fmtDur=ms=>fmtMin(Math.max(0,Math.floor(ms/60000)));
+const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const initials=a=>a.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+const dot=id=>{const u=U(id);return`<span class="dot" style="background:${esc(u.color)}" title="${esc(u.alias)}">${esc(initials(u.alias))}</span>`};
+const img=(id,cls='ph',alt='')=>id?`<img class="${cls}" src="${BLANK}" data-p="${esc(id)}" alt="${esc(alt)}">`:`<span class="${cls}" role="img" aria-label="No photo yet"></span>`;
+
+/* ---------- photos ---------- */
+const urls=new Map();
+async function photoURL(id){if(urls.has(id))return urls.get(id);const p=await get('photos',id);if(!p)return'';const u=typeof p.blob==='string'?p.blob:URL.createObjectURL(p.blob);urls.set(id,u);return u}
+function hydrate(root=document){root.querySelectorAll('img[data-p]').forEach(async im=>{const u=await photoURL(im.dataset.p);if(u)im.src=u})}
+// Redrawing through a canvas shrinks the photo and drops its metadata (GPS location, camera, time).
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+async function savePhoto(blob){const id='p'+uid();await put('photos',{id,blob,at:Date.now()});return id}
+
+/* ---------- sample data ---------- */
+function paint(layers,variant){const c=document.createElement('canvas');c.width=960;c.height=720;const x=c.getContext('2d');
+x.fillStyle='#eceee6';x.fillRect(0,0,960,720);
+if(layers>=1){let g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,variant?'#9fc1ff':'#ffd59a');g.addColorStop(1,variant?'#ffe2b0':'#ff8a5c');x.fillStyle=g;x.fillRect(40,40,880,380);g=x.createLinearGradient(0,400,0,680);g.addColorStop(0,'#2340d4');g.addColorStop(1,'#16206b');x.fillStyle=g;x.fillRect(40,420,880,260)}
+if(layers>=2){x.fillStyle='#ffc43d';x.beginPath();x.arc(variant?250:700,variant?330:250,variant?80:105,0,7);x.fill();x.fillStyle=variant?'#2b3a55':'#3b2a55';x.beginPath();x.moveTo(40,420);[[160,300],[260,380],[380,260],[520,400],[620,330],[760,410],[920,320],[920,420]].forEach(p=>x.lineTo(...p));x.fill()}
+if(layers>=3){x.strokeStyle='#fff';x.lineWidth=8;x.setLineDash([18,16]);x.beginPath();x.moveTo(90,620);x.bezierCurveTo(300,470,520,690,860,500);x.stroke();x.setLineDash([]);x.fillStyle='#ef4b2f';[[90,620],[290,540],[470,600],[650,580],[860,500]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,16,0,7);x.fill()})}
+if(layers>=4){x.fillStyle='#fff';[[220,470],[560,500],[760,455]].forEach(([a,b])=>{x.beginPath();x.moveTo(a-40,b);x.lineTo(a+40,b);x.lineTo(a+26,b+18);x.lineTo(a-26,b+18);x.fill();x.fillRect(a-2,b-50,4,50);x.beginPath();x.moveTo(a+2,b-50);x.lineTo(a+30,b-8);x.lineTo(a+2,b-8);x.fill()})}
+return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+async function seed(){
+  const us=[['u1','Blue Heron',0],['u2','Marigold',1],['u3','North Star',2],['u4','Quiet River',3]].map(([id,alias,i])=>({id,alias,color:COLORS[i]}));
+  for(const u of us)await put('users',u);
+  const D=864e5,now=Date.now();
+  const arts=[
+    {id:'a1',code:'CA-7K3Q',title:'The Long Road',story:'Six stops on one journey, painted section by section across the Thursday classes.',creatorId:'u1',createdAt:now-20*D,status:'open',collaborators:['u1','u2','u3'],requests:['u4'],votes:['u2'],fund:50,price:0,sales:[],startPhoto:''},
+    {id:'a2',code:'CA-M2PX',title:'Harbor at First Light',story:'Boats leaving at dawn, built up in four layers by three painters.',creatorId:'u3',createdAt:now-40*D,status:'listed',collaborators:['u3','u1','u4'],requests:[],votes:['u3','u1','u4'],fund:50,price:240,sales:[{id:'s1',at:now-3*D,price:240}],startPhoto:''}];
+  const plan=[['a1','u1',95,18,'Laid in the sky and water'],['a1','u2',60,11,'Sun and hills, left wet'],['a1','u3',45,4,'Route and the six stops'],['a2','u3',120,37,''],['a2','u1',80,30,'Mountains'],['a2','u4',70,22,'Path along the shore'],['a2','u3',40,15,'Boats']];
+  const count={};
+  for(const [aid,u,m,ago,note] of plan){count[aid]=(count[aid]||0)+1;const photoId=await savePhoto(await paint(count[aid],aid==='a2'));const end=now-ago*D;await put('sessions',{id:'s'+uid(),artworkId:aid,userId:u,start:end-m*6e4,end,mins:m,note,photoId})}
+  for(const a of arts)await put('artworks',a);
+}
+
+/* ---------- views ---------- */
+const route=()=>{const h=location.hash.slice(1);return['studio','gallery','me'].includes(h)?h:'studio'};
+function render(){
+  const v=route();
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#who').innerHTML=S.me?`<span class="inl">${dot(S.me)}</span><span class="al">${esc(U(S.me).alias)}</span>`:'';
+  const a=v==='studio'&&S.open?A(S.open):v==='gallery'&&S.gal?A(S.gal):null;
+  $('#main').innerHTML=v==='me'?meView():v==='gallery'?(a?buyView(a):gallery()):(a?artView(a):studio());
+  hydrate();drawQR();
+}
+function card(a,act){const n=layersOf(a.id).length;return`<button class="card" data-act="${act}" data-id="${esc(a.id)}">${img(cover(a),'ph','Latest photo of '+a.title)}<span class="b"><span class="row" style="justify-content:space-between"><strong>${esc(a.title)}</strong><span class="pill ${a.status}">${STAT[a.status]}</span></span><span class="note">${esc(a.code)} · ${n} layer${n===1?'':'s'}</span>${a.price&&act==='buy'?`<span class="price">${money(a.price)}</span>`:''}<span class="dots">${a.collaborators.map(dot).join('')}</span></span></button>`}
+function liveBanner(s){return`<div class="live"><span class="pulse" aria-hidden="true"></span><span style="flex:1 1 200px"><strong>Painting on ${esc(A(s.artworkId)?.title)}</strong><br><span data-timer="${s.start}">${fmtDur(Date.now()-s.start)}</span> so far</span><button class="btn" data-act="finish" data-id="${s.id}">${CAM}Finish and photograph</button><button class="btn ghost" data-act="cancel" data-id="${s.id}">Cancel session</button></div>`}
+function studio(){const s=active();const list=[...S.arts].sort((a,b)=>(a.status==='open'?0:1)-(b.status==='open'?0:1)||b.createdAt-a.createdAt);
+  return`<h1>Studio</h1><p class="sub">Check in to a canvas, paint, then photograph it to log your layer. Photograph the canvas only, never people.</p>${s?liveBanner(s):''}
+  <div class="row"><form id="join" class="row" style="flex:1 1 300px"><input id="code" placeholder="Canvas code, like CA-7K3Q" autocomplete="off" autocapitalize="characters" aria-label="Canvas code" style="flex:1 1 170px"><button class="btn">Open canvas</button></form><button class="btn sun" data-act="new">New canvas</button></div>
+  <h2>Canvases on this device</h2><div class="grid">${list.map(a=>card(a,'art')).join('')||'<p class="note">No canvases yet. Start one with New canvas.</p>'}</div>
+  <p class="note" style="margin-top:20px">The first time you open the app it loads two sample canvases so you can try every step.</p>`}
+function layersList(L){return L.length?`<ol class="layers">${L.map((s,i)=>`<li>${s.photoId?`<img class="lph" src="${BLANK}" data-p="${esc(s.photoId)}" data-act="zoom" alt="Layer ${i+1}">`:'<span class="lph"></span>'}<span><strong>Layer ${i+1}</strong> <span class="inl">${dot(s.userId)}</span> ${esc(U(s.userId).alias)}<br><span class="note">${fmtDate(s.end)} · ${fmtMin(mins(s))}${s.note?' · '+esc(s.note):''}</span></span></li>`).join('')}</ol>`:'<p class="note">No layers yet. Start a session, paint, then photograph the canvas to add the first one.</p>'}
+function splitTable(a,total,fund,example){const{m,sum}=shares(a);const pool=total*(100-fund)/100;
+  return`<p class="note">${example?'Example: ':''}on a ${money(total)} sale, ${fund}% (${money(total*fund/100)}) goes back to the art program fund. The other ${money(pool)} is shared by time spent painting.</p><table><thead><tr><th>Painter</th><th class="n">Time</th><th class="n">Share</th><th class="n">Amount</th></tr></thead><tbody>${Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([u,t])=>`<tr><td><span class="inl">${dot(u)}</span> ${esc(U(u).alias)}</td><td class="n">${fmtMin(t)}</td><td class="n">${Math.round(t/sum*100)}%</td><td class="n">${money(pool*t/sum)}</td></tr>`).join('')||'<tr><td colspan="4">No layers yet.</td></tr>'}</tbody></table>`}
+function artView(a){
+  const me=S.me,isC=a.collaborators.includes(me),asked=a.requests.includes(me),act=active(),n=a.collaborators.length,need=Math.floor(n/2)+1,voted=a.votes.includes(me),maker=esc(U(a.creatorId).alias);
+  let x='';
+  if(a.status==='open'){
+    if(!isC&&!asked)x=`<button class="btn" data-act="request" data-id="${a.id}">Ask to paint on this canvas</button><p class="note">${maker} started this canvas and approves new painters.</p>`;
+    else if(asked)x=`<p><span class="pill">Request sent</span> Waiting for ${maker} to approve. On a shared tablet, ${maker} can switch to their name under Me.</p>`;
+    else{x=act?(act.artworkId===a.id?`<button class="btn sun" data-act="finish" data-id="${act.id}">${CAM}Finish and photograph</button>`:`<p class="note">You have a session open on ${esc(A(act.artworkId)?.title)}. Finish that one first.</p>`):`<button class="btn" data-act="start" data-id="${a.id}">Start painting session</button>`;
+      x+=`<div class="panel"><strong>Is the piece finished?</strong><p class="note" style="margin:2px 0">${a.votes.length} of ${n} painters say yes. A majority (${need}) locks it.</p><div class="meter"><i style="width:${Math.min(100,a.votes.length/need*100)}%"></i></div><button class="btn ghost" data-act="vote" data-id="${a.id}">${voted?'Take back my vote':'Vote: it’s finished'}</button></div>`}
+    if(a.creatorId===me&&a.requests.length)x+=`<div class="panel"><strong>Asking to paint</strong>${a.requests.map(u=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span><span class="inl">${dot(u)}</span> ${esc(U(u).alias)}</span><span class="row"><button class="btn" data-act="approve" data-id="${a.id}" data-u="${esc(u)}">Approve</button><button class="btn ghost" data-act="decline" data-id="${a.id}" data-u="${esc(u)}">Decline</button></span></div>`).join('')}</div>`;
+  }else if(a.status==='finished'){
+    x=isC?`<form id="flist" class="panel" data-id="${a.id}"><strong>List it for sale</strong><p class="note" style="margin:2px 0">Agree the price and fund share together, then list.</p><label class="f" for="lp">Price per edition (USD)</label><input id="lp" type="number" min="1" step="1" inputmode="numeric" value="200"><label class="f" for="lf">Share kept for the art program fund (%)</label><input id="lf" type="number" min="0" max="100" step="5" inputmode="numeric" value="${a.fund}"><button class="btn" style="margin-top:14px">List in gallery</button></form>`:'<p>The painters voted it finished. It will appear in the gallery once they list it.</p>';
+  }else x=`<p>${a.sales.length} of ${EDITIONS} editions sold at ${money(a.price)}.</p><button class="btn ghost" data-act="buy" data-id="${a.id}">See it in the gallery</button>`;
+  return`<button class="btn ghost" data-act="back">← All canvases</button>
+  <div class="hero"><div>${cover(a)?`<img class="ph big" src="${BLANK}" data-p="${esc(cover(a))}" data-act="zoom" alt="Latest photo of ${esc(a.title)}">`:'<span class="ph big"></span>'}</div>
+  <div><span class="pill ${a.status}">${STAT[a.status]}</span><h1 style="margin-top:10px">${esc(a.title)}</h1><p class="sub">${esc(a.story)||'No description.'}</p>
+  <div class="row" style="margin-bottom:16px;flex-wrap:nowrap"><span class="qr" data-qr="${esc(canvasLink(a.code))}"></span><span><span class="note">Canvas code</span><br><strong style="font-size:22px">${esc(a.code)}</strong><br><span class="note">Print it and tape it beside the canvas.${hosted?' Scanning it with a phone camera opens this canvas.':''}</span></span></div>${x}</div></div>
+  <h2>Layers</h2>${layersList(layersOf(a.id))}
+  <h2>How a sale is split</h2><div class="panel" id="split">${splitTable(a,a.price||200,a.fund,!a.price)}</div>`}
+function gallery(){const items=S.arts.filter(a=>a.status==='listed'||a.status==='sold');
+  return`<h1>Gallery</h1><p class="sub">Collaborative paintings from the shelter art program. Each purchase is a hand-repainted edition, made from the documented layers. Painters appear only under the names they chose.</p><div class="grid">${items.map(a=>card(a,'buy')).join('')||'<p class="note">Nothing is for sale yet. When painters vote a canvas finished, they can list it here.</p>'}</div>`}
+function buyView(a){const L=layersOf(a.id),left=EDITIONS-a.sales.length;
+  return`<button class="btn ghost" data-act="gback">← Gallery</button>
+  <div class="hero"><div>${img(cover(a),'ph big','Photo of '+a.title)}</div><div><span class="pill ${a.status}">${STAT[a.status]}</span><h1 style="margin-top:10px">${esc(a.title)}</h1><p class="sub">${esc(a.story)}</p>
+  <p>Painted by ${a.collaborators.length} people over ${L.length} sessions${L.length?`, ${fmtDate(L[0].end)} to ${fmtDate(L[L.length-1].end)}`:''}.</p>
+  <p class="price" style="font-size:32px;margin:8px 0">${money(a.price)}</p><p class="note">${a.sales.length} of ${EDITIONS} editions sold. Each buyer receives a physical repainting of the piece.</p>
+  <button class="btn" data-act="purchase" data-id="${a.id}" ${left>0?'':'disabled'}>${left>0?'Buy an edition':'Sold out'}</button><p class="note">Prototype: no payment is taken.</p></div></div>
+  <h2>How it was made</h2>${layersList(L)}<h2>Where your money goes</h2><div class="panel">${splitTable(a,a.price,a.fund,false)}</div>`}
+function meView(){if(!S.me)return'<h1>Me</h1><p class="sub">Pick a painter name to start.</p><button class="btn" data-act="newuser">Pick a painter name</button>';
+  const my=S.sess.filter(s=>s.userId===S.me&&s.end),t=my.reduce((x,s)=>x+mins(s),0),cv=new Set(my.map(s=>s.artworkId)).size;
+  return`<h1><span class="inl">${dot(S.me)}</span> ${esc(U(S.me).alias)}</h1><p class="sub">Your painter name on this device. Never use your real name.</p>
+  <div class="stats"><div><b>${my.length}</b><span class="note">sessions logged</span></div><div><b>${fmtMin(t)}</b><span class="note">time painting</span></div><div><b>${cv}</b><span class="note">canvases</span></div><div><b>${money(earned(S.me))}</b><span class="note">earned from sales</span></div></div>
+  <h2>Who is painting?</h2><p class="note">Shelter tablets are shared. Switch to your painter name before you start a session.</p>
+  <div class="people">${S.users.map(u=>`<button class="btn ghost" data-act="switch" data-id="${esc(u.id)}" aria-pressed="${u.id===S.me}"><span class="inl">${dot(u.id)}</span>${esc(u.alias)}</button>`).join('')}<button class="btn ghost" data-act="newuser">+ Add a painter name</button></div>
+  <h2>Privacy</h2><ul class="rules"><li>Photos are re-saved inside the app, which strips location, camera and time data.</li><li>Photograph the canvas only: no faces, no name tags, no windows or signs that show where you are.</li><li>Painters are known only by the names they choose.</li><li>Everything stays in this browser on this device. Nothing is uploaded.</li></ul>
+  <h2>Demo data</h2><button class="btn red" data-act="reset">Erase everything and reload samples</button>`}
+
+/* ---------- sheets ---------- */
+let pend=null,pendURL='',stream=null;
+function sheet(html){$('#sheet .box').innerHTML=html;$('#sheet').classList.add('on');hydrate($('#sheet'));const f=$('#sheet input:not([type=file]):not([type=checkbox])');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
+function closeSheet(){$('#sheet').classList.remove('on');stopCam();pend=null;if(pendURL)URL.revokeObjectURL(pendURL);pendURL=''}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+const webcamOK=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&matchMedia('(pointer:fine)').matches;
+const photoField=label=>`<label class="f">${label}</label><div id="pv"></div><div class="row"><label class="btn" for="pcam">${CAM}Take photo</label><input class="vh" type="file" id="pcam" accept="image/*" capture="environment"><label class="btn ghost" for="pfile">Choose from library</label><input class="vh" type="file" id="pfile" accept="image/*">${webcamOK()?'<button type="button" class="btn ghost" data-act="cam">Use webcam</button>':''}</div><p class="note">Point at the canvas only. No faces, name tags or windows that show where you are.</p>`;
+function showPend(){if(pendURL)URL.revokeObjectURL(pendURL);pendURL=URL.createObjectURL(pend);$('#pv').innerHTML=`<img src="${pendURL}" alt="Photo to save">`}
+function newCanvas(){sheet(`<h2>New canvas</h2><form id="fnew"><label class="f" for="nt">Title</label><input id="nt" maxlength="60" placeholder="e.g. Streets We Crossed"><label class="f" for="ns">What is it about? (optional)</label><textarea id="ns" rows="3" maxlength="300"></textarea>${photoField('Photo of the blank canvas (optional)')}<div class="row" style="margin-top:18px"><button class="btn sun">Create canvas</button><button type="button" class="btn ghost" data-act="close">Cancel</button></div></form>`)}
+function finishSheet(s){sheet(`<h2>Finish session</h2><p class="note">${esc(A(s.artworkId)?.title)} · started ${new Date(s.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p><form id="ffin" data-id="${s.id}">${photoField('Photo of the canvas now')}<label class="f" for="fm">Minutes painted</label><input id="fm" type="number" min="1" max="600" inputmode="numeric" value="${mins(s)}"><label class="f" for="fn">Note for the next painter (optional)</label><input id="fn" maxlength="140" placeholder="e.g. The sky is still wet, paint around it"><label class="chk"><input type="checkbox" id="fok"> No people, faces or names are in this photo</label><div class="row"><button class="btn sun">Save layer</button><button type="button" class="btn ghost" data-act="close">Not yet</button></div></form>`)}
+function onboard(){const sug=Array.from({length:4},()=>ADJ[Math.random()*ADJ.length|0]+' '+NOUN[Math.random()*NOUN.length|0]);
+  sheet(`<h2>Pick a painter name</h2><p class="note">This is how you appear on canvases and sales. Don't use your real name.</p><form id="fuser"><label class="f" for="ua">Painter name</label><input id="ua" maxlength="24" value="${esc(sug[0])}"><div class="sugs">${sug.map(s=>`<button type="button" class="btn ghost" data-act="alias" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div><div class="row" style="margin-top:18px"><button class="btn">Continue</button>${S.users.length?'<button type="button" class="btn ghost" data-act="close">Use an existing name</button>':''}</div></form>`)}
+
+/* ---------- actions ---------- */
+async function save(kind,obj){await put(kind,obj);render()}
+const go=(hash,fn)=>{fn();if(location.hash!==hash)location.hash=hash;render();scrollTo(0,0)};
+const need=()=>{if(!S.me){onboard();return false}return true};
+const acts={
+  art:id=>go('#studio',()=>{S.open=id}),back:()=>go('#studio',()=>{S.open=null}),
+  buy:id=>go('#gallery',()=>{S.gal=id}),gback:()=>go('#gallery',()=>{S.gal=null}),
+  new:()=>need()&&newCanvas(),close:closeSheet,newuser:onboard,
+  alias:(id,el)=>{$('#ua').value=el.dataset.v},
+  zoom:(id,el)=>sheet(`<img class="zoom" src="${BLANK}" data-p="${esc(el.dataset.p)}" alt="Canvas photo"><div class="row" style="margin-top:12px"><button class="btn ghost" data-act="close">Close</button></div>`),
+  start:async id=>{if(!need())return;if(active())return toast('Finish your open session first.');const s={id:'s'+uid(),artworkId:id,userId:S.me,start:Date.now(),end:null};S.sess.push(s);await save('sessions',s);toast('Session started. Tap Finish and photograph when you stop painting.')},
+  finish:id=>{const s=S.sess.find(x=>x.id===id);if(s)finishSheet(s)},
+  cancel:async id=>{S.sess=S.sess.filter(x=>x.id!==id);await del('sessions',id);render();toast('Session cancelled.')},
+  request:async id=>{if(!need())return;const a=A(id);if(!a.requests.includes(S.me))a.requests.push(S.me);await save('artworks',a);toast('Request sent.')},
+  approve:async(id,el)=>{const a=A(id),u=el.dataset.u;a.requests=a.requests.filter(x=>x!==u);if(!a.collaborators.includes(u))a.collaborators.push(u);await save('artworks',a);toast(U(u).alias+' can now paint on this canvas.')},
+  decline:async(id,el)=>{const a=A(id);a.requests=a.requests.filter(x=>x!==el.dataset.u);await save('artworks',a)},
+  vote:async id=>{const a=A(id);a.votes=a.votes.includes(S.me)?a.votes.filter(x=>x!==S.me):[...a.votes,S.me];const done=a.votes.length>=Math.floor(a.collaborators.length/2)+1;if(done)a.status='finished';await save('artworks',a);if(done)toast('Majority reached. The canvas is locked as finished.')},
+  purchase:id=>{const a=A(id);sheet(`<h2>Buy an edition</h2><p>Edition ${a.sales.length+1} of ${EDITIONS} of <strong>${esc(a.title)}</strong> for <strong>${money(a.price)}</strong>.</p><p class="note">Prototype only: this records the sale on this device. No payment is taken.</p><div class="row"><button class="btn" data-act="confirmbuy" data-id="${a.id}">Confirm purchase</button><button class="btn ghost" data-act="close">Cancel</button></div>`)},
+  confirmbuy:async id=>{const a=A(id);a.sales.push({id:'s'+uid(),at:Date.now(),price:a.price});if(a.sales.length>=EDITIONS)a.status='sold';closeSheet();await save('artworks',a);toast('Sale recorded. Each painter’s share is added under Me.')},
+  switch:async id=>{S.me=id;await put('meta',{id:'me',value:id});render();toast('Now painting as '+U(id).alias+'.')},
+  reset:()=>sheet(`<h2>Erase everything?</h2><p>This deletes every canvas, photo, painter name and sale on this device, then reloads the sample canvases.</p><div class="row"><button class="btn red" data-act="doreset">Erase and reload</button><button class="btn ghost" data-act="close">Cancel</button></div>`),
+  doreset:async()=>{closeSheet();urls.forEach(u=>{if(u.startsWith('blob:'))URL.revokeObjectURL(u)});urls.clear();await wipe();await seed();await load();S.open=S.gal=null;go('#studio',()=>{});onboard()},
+  cam:async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('#pv').innerHTML='<video autoplay playsinline muted></video><button type="button" class="btn sun" data-act="snap" style="margin-bottom:10px">Capture</button>';$('#pv video').srcObject=stream}catch(e){toast('The webcam isn’t available here. Use Choose from library instead.')}},
+  snap:async()=>{const v=$('#pv video');if(!v||!v.videoWidth)return;const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);pend=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));stopCam();showPend()}
+};
+document.addEventListener('click',e=>{
+  const n=e.target.closest('nav a');if(n){S.open=S.gal=null;if(n.getAttribute('href')===location.hash){e.preventDefault();render()}return}
+  if(e.target.id==='sheet')return closeSheet();
+  const el=e.target.closest('[data-act]');if(!el)return;e.preventDefault();const f=acts[el.dataset.act];if(f)f(el.dataset.id,el);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))closeSheet()});
+document.addEventListener('change',async e=>{if(e.target.id==='pcam'||e.target.id==='pfile'){const file=e.target.files[0];if(!file)return;try{stopCam();pend=await shrink(file);showPend()}catch(x){toast('That file couldn’t be read as a photo.')}e.target.value=''}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');
+  if(f.id==='join'){let c=$('#code').value.trim().toUpperCase().replace(/\s+/g,'');if(c&&!c.startsWith('CA-'))c='CA-'+c.replace(/^CA/,'');const a=S.arts.find(x=>x.code===c);if(a)acts.art(a.id);else toast('No canvas with that code on this device.');return}
+  if(f.id==='fuser'){const v=$('#ua').value.trim().replace(/\s+/g,' ');if(!v)return toast('Type a painter name.');if(S.users.some(u=>u.alias.toLowerCase()===v.toLowerCase()))return toast('That name is taken here. Try another.');const u={id:'u'+uid(),alias:v,color:COLORS[S.users.length%COLORS.length]};S.users.push(u);await put('users',u);await put('meta',{id:'me',value:u.id});S.me=u.id;closeSheet();render();return}
+  if(f.id==='fnew'){const t=$('#nt').value.trim();if(!t)return toast('Give the canvas a title.');b.disabled=true;const startPhoto=pend?await savePhoto(pend):'';let code;do code='CA-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');while(S.arts.some(a=>a.code===code));
+    const a={id:'a'+uid(),code,title:t,story:$('#ns').value.trim(),creatorId:S.me,createdAt:Date.now(),status:'open',collaborators:[S.me],requests:[],votes:[],fund:50,price:0,sales:[],startPhoto};S.arts.push(a);await put('artworks',a);closeSheet();acts.art(a.id);toast('Canvas created. Its code is '+code+'.');return}
+  if(f.id==='ffin'){const s=S.sess.find(x=>x.id===f.dataset.id);if(!s)return closeSheet();if(!pend)return toast('Add a photo of the canvas first.');if(!$('#fok').checked)return toast('Confirm there are no people in the photo.');b.disabled=true;
+    s.photoId=await savePhoto(pend);s.end=Date.now();s.mins=Math.max(1,Math.min(600,parseInt($('#fm').value,10)||mins(s)));s.note=$('#fn').value.trim();await put('sessions',s);closeSheet();acts.art(s.artworkId);toast('Layer saved.');return}
+  if(f.id==='flist'){const a=A(f.dataset.id),p=parseFloat($('#lp').value),fu=parseInt($('#lf').value,10);if(!(p>0))return toast('Enter a price above $0.');if(!(fu>=0&&fu<=100))return toast('The fund share must be 0 to 100%.');a.price=r2(p);a.fund=fu;a.status='listed';await save('artworks',a);toast('Listed in the gallery.')}
+});
+document.addEventListener('input',e=>{if(e.target.id==='lp'||e.target.id==='lf'){const a=A(S.open),p=parseFloat($('#lp').value)||0,fu=Math.min(100,Math.max(0,parseInt($('#lf').value,10)||0));if(a)$('#split').innerHTML=splitTable(a,p,fu,true)}});
+window.addEventListener('hashchange',render);
+setInterval(()=>document.querySelectorAll('[data-timer]').forEach(el=>{el.textContent=fmtDur(Date.now()-+el.dataset.timer)}),10000);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
+function drawQR(){if(!window.QRCode)return;document.querySelectorAll('[data-qr]').forEach(el=>{if(el.childElementCount)return;try{new QRCode(el,{text:el.dataset.qr,width:176,height:176,correctLevel:QRCode.CorrectLevel.M});el.removeAttribute('title')}catch(e){}})}
+const q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';q.onload=drawQR;document.head.appendChild(q);
+
+(async()=>{idb=await openDB();if(!idb)warnStore();if(!(await all('users')).length)await seed();await load();
+  let c=null;try{c=new URLSearchParams(location.search).get('canvas')}catch(e){}
+  if(c){const a=S.arts.find(x=>x.code===c.toUpperCase());try{history.replaceState(null,'',location.pathname+'#studio')}catch(e){}if(a)S.open=a.id;else setTimeout(()=>toast('Canvas '+c+' isn’t on this device yet.'),400)}
+  render();if(!S.me)onboard()})();
+if(hosted&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
