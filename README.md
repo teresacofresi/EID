@@ -73,7 +73,7 @@ Double-clicking `index.html` also works, but without the webcam, offline mode or
 - **Data stays on one device.** Artworks saved on an iPhone don't appear on a laptop or anyone else's phone. A real version needs a shared, secured database.
 - **No real payments.**
 - Clearing the browser's website data deletes everything in the app.
-- The map, QR reader, QR code images and the Poppins font load from public sites (unpkg, jsDelivr, cdnjs, Google Fonts). Map tiles come from CARTO, based on OpenStreetMap data; the credit line in the map corner must stay.
+- The map, QR reader, QR code images and the Poppins font load from public sites (unpkg, jsDelivr, cdnjs, Google Fonts). Map tiles come from OpenStreetMap (no key needed); the "© OpenStreetMap contributors" credit in the map corner must stay. Their tile policy allows normal viewing but not bulk or offline tile downloads, so the app doesn't cache tiles.
 - **Offline**, the app still works, but the street map and the live QR reader need a connection. Without them, it shows a simple drawn map, and you can type artwork codes.
 - In the Claude preview, the drawn map and photo-only scanning are shown, because Claude blocks outside map images and live camera access.
 

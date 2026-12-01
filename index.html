@@ -426,7 +426,8 @@ function updateMap(fit){const list=filtered();if(realMap)drawMarkers(fit);else i
 let realMap=false,lmap=null,lmarks=null;
 function initLeaflet(){if(lmap){lmap.remove();lmap=null}const el=$('#lmap');if(!el||!window.L)return;
  lmap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:true}).setView([40.735,-73.99],12);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(lmap);
+ let tOk=0,tBad=0;L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'})
+  .on('tileload',()=>tOk++).on('tileerror',()=>{if(++tBad>=8&&!tOk&&lmap){realMap=false;render();toast('The street map couldn’t load, so a simple map is shown.')}}).addTo(lmap);
  lmarks=L.layerGroup().addTo(lmap);drawMarkers(true);
  lmap.on('click',e=>{if(cur.pick)placePin(e.latlng.lat,e.latlng.lng);else if(cur.sel){cur.sel=null;updateMap()}});
  setTimeout(()=>{if(lmap)lmap.invalidateSize()},200)}
