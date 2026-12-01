@@ -4,15 +4,15 @@ A working prototype app for **documenting collaborative art**. Painters find an 
 
 Built for EID 101 at The Cooper Union, from the midterm report *Documenting the Process of Collaborative Arts* (Teresa Cofresi, Jiwon Choi, Ben Koljenovic, Hanjun Oh), with stakeholder Mauricio Higuera. The design follows the team's [Lovable prototype](https://collaborative-arts.lovable.app/).
 
-It runs in a web browser on iPhone and laptop, with no server and no accounts. Everything, photos included, is stored on the device in the browser's own storage.
+It runs in a web browser on iPhone and laptop: a phone layout with bottom tabs on small screens, and a desktop layout with a sidebar, a wide map and two-column screens on large ones. It has no server and no accounts. Everything, photos included, is stored on the device in the browser's own storage.
 
 ## Screens
 
 | Screen | What works |
 | --- | --- |
 | **Home** (Book tab) | Your works, a search bar, a preview of your team chats, and **+ Start a new artwork**. The bell shows join requests, approvals and sell votes. |
-| **Explore Nearby** (Map tab) | Pins for every artwork. Search by keyword or location; tap a pin for a preview card. |
-| **Details** | Latest photo, collaborators, description, tags, Google Maps link, and **Request to Join**. |
+| **Explore Nearby** (Map tab) | A real, zoomable map of New York City with a pin for every artwork. Search by keyword or location; tap a pin for a preview card. On desktop, a list of artworks sits beside the map. |
+| **Details** | Latest photo, collaborators, description, tags, Google Maps link, **Show on map**, and **Request to Join**. Whoever started an artwork can **Move pin** by tapping the map. |
 | **Request Approved** | Opens from the bell once the artwork's creator approves you. Shows the progress, the QR code, and a start button. |
 | **Start a Session** | Live timer with START and END, notes that post to the team chat, and the chat itself. |
 | **End a Session** | Camera viewfinder. On iPhone it opens the camera; on a laptop it uses the webcam, or you can choose a file. You must confirm no people are in the photo. |
@@ -23,9 +23,9 @@ It runs in a web browser on iPhone and laptop, with no server and no accounts. E
 | **Buy Artwork** | Price, version history link, and billing address. *No payment is taken, and the address isn't saved.* |
 | **Item Sold** | The amount each collaborator receives. |
 
-The center QR button opens a code box. When the app is on GitHub Pages, scanning a printed QR code with the iPhone Camera app opens that artwork directly.
+The center QR button (or **Scan QR code** in the desktop sidebar) opens the camera. Point it at an artwork's QR code and the app reads it on its own and opens that artwork. **Take a photo instead** reads the code from a picture, and you can also type the code. The browser asks for camera permission the first time. Scanning a printed QR code with the iPhone Camera app also opens the artwork directly.
 
-The app loads sample artworks and four sample painters (John, Emily, Maya, Liam) the first time it opens. Tap your avatar (top right on Home or Map) to switch painters on a shared device, which is how you can try the approve and vote steps alone. **Erase everything** in that menu resets the app.
+The sample artworks are pinned at public places chosen for the demo: Cooper Square, Bryant Park, Brooklyn Bridge Park and Marcus Garvey Park. The app loads them and four sample painters (John, Emily, Maya, Liam) the first time it opens. Tap your avatar (top right on Home or Map) to switch painters on a shared device, which is how you can try the approve and vote steps alone. **Erase everything** in that menu resets the app.
 
 ## Put it on GitHub Pages
 
@@ -73,7 +73,9 @@ Double-clicking `index.html` also works, but without the webcam, offline mode or
 - **Data stays on one device.** Artworks saved on an iPhone don't appear on a laptop or anyone else's phone. A real version needs a shared, secured database.
 - **No real payments.**
 - Clearing the browser's website data deletes everything in the app.
-- QR codes and the Poppins font load from public sites (cdnjs, Google Fonts). If those are blocked, the app still works with a system font and shows the code without a QR image.
+- The map, QR reader, QR code images and the Poppins font load from public sites (unpkg, jsDelivr, cdnjs, Google Fonts). Map tiles come from CARTO, based on OpenStreetMap data; the credit line in the map corner must stay.
+- **Offline**, the app still works, but the street map and the live QR reader need a connection. Without them, it shows a simple drawn map, and you can type artwork codes.
+- In the Claude preview, the drawn map and photo-only scanning are shown, because Claude blocks outside map images and live camera access.
 
 ## Files
 

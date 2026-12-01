@@ -26,7 +26,7 @@ LAYOUT: one phone-width column (centred on laptops), sticky header, bottom tabs 
 html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Poppins,ui-sans-serif,system-ui,-apple-system,sans-serif}
 button,input,textarea{font:inherit;color:inherit}
 #app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--sf);position:relative;padding:calc(8px + env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom))}
-@media(min-width:520px){body{padding:24px 0}#app{border-radius:28px;box-shadow:0 24px 60px -16px rgb(42 32 27/.18);min-height:calc(100vh - 48px)}}
+@media(min-width:520px) and (max-width:899px){body{padding:24px 0}#app{border-radius:28px;box-shadow:0 24px 60px -16px rgb(42 32 27/.18);min-height:calc(100vh - 48px)}}
 .hd{display:flex;align-items:center;gap:10px;padding:10px 0 14px;position:sticky;top:0;background:var(--sf);z-index:4}
 .hd.line{border-bottom:1px solid var(--bd);margin:0 -18px 16px;padding:10px 18px 12px}
 .hd .grow{flex:1}
@@ -57,13 +57,13 @@ button,input,textarea{font:inherit;color:inherit}
 .mini{display:flex;gap:10px;align-items:flex-start}.mini .tx{flex:1;overflow:hidden}.mini .tx div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--mut)}
 .mini b{font-size:14px;font-weight:600}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);background:var(--sf);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 24px calc(8px + env(safe-area-inset-bottom));z-index:8}
-@media(min-width:520px){.tabbar{bottom:24px;border-radius:0 0 28px 28px}}
+@media(min-width:520px) and (max-width:899px){.tabbar{bottom:24px;border-radius:0 0 28px 28px}}
 .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:500;color:var(--mut);cursor:pointer;min-height:48px;align-content:center}
 .tabbar button svg{width:22px;height:22px}.tabbar button[aria-current]{color:var(--pri)}
 .tabbar .qrb{width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;margin-top:-26px;box-shadow:0 6px 14px -3px rgb(194 74 40/.45),0 0 0 5px var(--sf);display:grid;place-items:center}
 .foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);background:var(--sf);border-top:1px solid var(--bd);padding:12px 18px calc(12px + env(safe-area-inset-bottom));z-index:8;text-align:center}
-@media(min-width:520px){.foot{bottom:24px;border-radius:0 0 28px 28px}}
-.foot.tabs{bottom:calc(70px + env(safe-area-inset-bottom))}@media(min-width:520px){.foot.tabs{bottom:94px;border-radius:0}}
+@media(min-width:520px) and (max-width:899px){.foot{bottom:24px;border-radius:0 0 28px 28px}}
+.foot.tabs{bottom:calc(70px + env(safe-area-inset-bottom))}@media(min-width:520px) and (max-width:899px){.foot.tabs{bottom:94px;border-radius:0}}
 .btn{border:0;border-radius:999px;background:var(--pri);color:#fff;font-weight:600;min-height:50px;padding:12px 22px;width:100%;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{background:var(--prp)}.btn:disabled{background:var(--sec);color:var(--mut);cursor:not-allowed}
 .btn.out{background:var(--sf);color:var(--fg);border:1px solid var(--bd)}.btn.soft{background:var(--prs);color:var(--acc)}
@@ -99,7 +99,7 @@ textarea:focus,.inp:focus{border-color:var(--pri);background:var(--sf)}
 .vote .row{gap:12px}.vote .ic{width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}.vote .ic svg{width:20px;height:20px}
 .vote .vb{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px}.vote .vb:disabled{opacity:.55;cursor:default}
 .vote .open{background:var(--sf);border:0;border-radius:999px;padding:9px;color:var(--pri);font-weight:600;font-size:13px;cursor:pointer}.vote .open:disabled{color:var(--mut);cursor:default}
-.map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--bd);height:min(62vh,520px);background:var(--land)}
+.map{position:relative;isolation:isolate;border-radius:22px;overflow:hidden;border:1px solid var(--bd);height:min(62vh,520px);background:var(--land)}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
 .pinb{position:absolute;transform:translate(-50%,-100%);border:0;background:none;cursor:pointer;padding:0;width:44px;height:52px}
 .pinb svg{width:44px;height:52px;filter:drop-shadow(0 6px 8px rgb(194 74 40/.35))}
@@ -160,10 +160,81 @@ textarea:focus,.inp:focus{border-color:var(--pri);background:var(--sf)}
 #toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:500;z-index:30;max-width:min(92vw,400px);display:none;pointer-events:none;text-align:center}
 #toast.on{display:block}
 ul.rules{padding-left:18px;margin:6px 0;font-size:14px}ul.rules li{margin:4px 0}
+.lab.lf{display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px}
+.sp{height:100px}.side{display:none}.mlist{display:none}
+.wrow.on{border-color:var(--pri);background:var(--prs)}
+.fmap{position:absolute;inset:0;width:100%;height:100%}
+.fnote{position:absolute;right:10px;top:10px;background:rgb(255 255 255/.85);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--mut)}
+.lmap{position:absolute;inset:0;z-index:1;background:var(--land)}
+.map .selc,.map .hint,.pickbar{z-index:1001}.map .selc{bottom:26px}.map .hint{bottom:26px}
+.pickbar .pill{flex:none}.pickbar{position:absolute;left:10px;right:10px;top:10px;background:var(--fg);color:#fff;border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.leaflet-container{font-family:Poppins,system-ui,sans-serif}.leaflet-tile-pane{filter:sepia(.18) saturate(1.05)}
+.lpin{background:none!important;border:0!important}.lpin svg{filter:drop-shadow(0 6px 8px rgb(194 74 40/.35));display:block}
+.ltip{font-weight:600;font-size:12px;border-radius:999px;padding:4px 12px;border:0;box-shadow:var(--sh)}
+.pinb svg{width:44px;height:52px}
+/* QR scanner overlay */
+.scan{position:fixed;inset:0;z-index:40;background:#120d0a;color:#fff;display:flex;justify-content:center}
+.scan[hidden]{display:none}
+.scanbox{width:min(100%,560px);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+.scanhd{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px}.scanhd b{font-size:18px}
+.scanhd .ib{background:rgb(255 255 255/.14);color:#fff}
+.svw{position:relative;flex:1;min-height:260px;border-radius:24px;overflow:hidden;background:#000;display:grid;place-items:center}
+.svw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sq{position:relative;width:min(64vw,260px);aspect-ratio:1;border-radius:22px;box-shadow:0 0 0 2000px rgb(0 0 0/.45);z-index:2}
+.sq i{position:absolute;width:40px;height:40px;border:4px solid #fff}
+.sq .q1{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:20px 0 0}.sq .q2{top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 20px 0 0}.sq .q3{bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 20px}.sq .q4{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 20px}
+@media(prefers-reduced-motion:no-preference){.sq::after{content:"";position:absolute;left:10%;right:10%;height:3px;border-radius:3px;background:var(--pri);top:12%;animation:sl 1.8s ease-in-out infinite alternate}@keyframes sl{to{top:86%}}}
+.scan.nocam .sq{display:none}.scan.nocam .svw{flex:0 0 auto;min-height:0;background:none}
+.sstat{text-align:center;font-size:14px;margin:12px 0;min-height:21px}
+.scanft{display:grid;gap:10px}.scanft .btn.out{background:rgb(255 255 255/.1);color:#fff;border-color:rgb(255 255 255/.25)}
+.scanft .inp{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.25);color:#fff}.scanft .inp::placeholder{color:rgb(255 255 255/.55)}
+/* desktop */
+@media(min-width:900px){
+ body{padding:0}
+ .side{display:flex;flex-direction:column;gap:4px;position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--sf);border-right:1px solid var(--bd);padding:22px 14px;z-index:9}
+ .side .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:0 10px 18px}
+ .side .brand span{width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center}.side .brand svg{width:20px;height:20px}
+ .side .nv{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:12px;padding:11px 12px;font-weight:500;cursor:pointer;text-align:left;color:var(--fg)}
+ .side .nv svg{width:20px;height:20px;color:var(--mut)}.side .nv:hover{background:var(--sub)}
+ .side .nv[aria-current]{background:var(--prs);color:var(--acc);font-weight:600}.side .nv[aria-current] svg{color:var(--pri)}
+ .side .btn{margin:14px 4px 0;width:auto}
+ .side .me{margin-top:auto;display:flex;align-items:center;gap:8px;border-top:1px solid var(--bd);padding-top:14px}
+ .side .me .who{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font-weight:600;text-align:left;padding:4px;border-radius:12px;min-width:0}
+ .side .me .who span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app{max-width:none;margin:0 0 0 240px;border-radius:0;box-shadow:none;min-height:100vh;padding:24px clamp(24px,4vw,56px) 48px}
+ .page{max-width:1080px;margin:0 auto}.pg-map{max-width:none}
+ .tabbar,.mob{display:none!important}
+ .hd{padding-top:4px}.hd.line{margin:0 0 22px;padding:6px 0 16px}
+ .foot,.foot.tabs{position:static;transform:none;width:auto;border:0;background:none;padding:18px 0 0;text-align:left;border-radius:0}
+ .foot>.btn,.foot .row .btn{width:auto;min-width:220px}.foot .row{justify-content:flex-start}
+ .sp{display:none}
+ .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}
+ .two.hist{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .hero{aspect-ratio:4/3}
+ .slide img{aspect-ratio:4/3;max-height:72vh}
+ .narrow{max-width:520px;margin:0 auto}.narrow.wide{max-width:760px}
+ .list.works,.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .mapscr{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;height:calc(100vh - 72px)}
+ .mpanel{display:flex;flex-direction:column;min-height:0}.mpanel .search{flex:0 0 auto}.mpanel .hd{position:static}
+ .mlist{display:grid;gap:10px;overflow:auto;padding:2px 2px 10px;align-content:start;flex:1;min-height:0}
+ .map{height:100%}
+ #toast{bottom:28px;left:calc(50% + 120px)}
+ #sheet{align-items:center}
+}
+@media(min-width:520px) and (max-width:899px){.foot,.tabbar{bottom:24px}}
 @media(prefers-reduced-motion:no-preference){.wrow,.mrow,.btn{transition:transform .12s}.wrow:active,.btn:active{transform:scale(.98)}}
 </style>
 </head>
 <body>
+<aside class="side" aria-label="Main">
+  <div class="brand"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Collaborative Arts</div>
+  <button class="nv" data-act="tab" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14"/></svg>My works</button>
+  <button class="nv" data-act="tab" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg>Explore map</button>
+  <button class="nv" data-act="tab" data-v="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9h16l-1 11H5L4 9Zm4 0V7a4 4 0 0 1 8 0v2"/></svg>Marketplace</button>
+  <button class="nv" data-act="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg>Scan QR code</button>
+  <button class="btn sm" data-act="newart">+ New artwork</button>
+  <div class="me" id="sideme"></div>
+</aside>
 <div id="app"><p class="muted">Loading…</p></div>
 <nav class="tabbar" id="tabbar" aria-label="Main">
   <button data-act="tab" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg>Map</button>
@@ -172,6 +243,13 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:14px}ul.rules li{margin:4px 0}
 </nav>
 <div id="sheet" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div id="toast" role="status"></div>
+<div id="scan" class="scan" hidden role="dialog" aria-modal="true" aria-label="Scan QR code"><div class="scanbox">
+  <div class="scanhd"><b>Scan QR code</b><button class="ib" data-act="closescan" aria-label="Close scanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="svw"><video id="svid" playsinline muted autoplay></video><div class="sq"><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></div></div>
+  <p class="sstat" id="sstat" role="status">Starting camera…</p>
+  <div class="scanft"><label class="btn out" for="sphoto" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo instead</label><input class="vh" type="file" id="sphoto" accept="image/*" capture="environment">
+  <form data-form="code" class="row"><input class="inp" name="c" placeholder="Or type the code, e.g. CA-7K3Q" autocapitalize="characters" autocomplete="off" aria-label="Artwork code"><button class="btn sm" style="min-height:48px">Open</button></form></div>
+</div></div>
 <script>
 {
 /* ================= helpers ================= */
@@ -213,7 +291,7 @@ const STORES=['users','artworks','sessions','photos','messages','meta'];
 const mem={};STORES.forEach(s=>mem[s]=new Map());
 let idb=null,warned=false;
 const warnStore=()=>{if(!warned){warned=true;setTimeout(()=>toast("This browser won't let the app save, so changes last only until you close it."),700)}};
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('collab-arts',1);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('collab-arts-nyc',1);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
 const rq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const txDone=t=>new Promise((res,rej)=>{t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
 async function all(s){if(idb)try{return await rq(idb.transaction(s).objectStore(s).getAll())}catch(e){}return[...mem[s].values()]}
@@ -224,7 +302,7 @@ async function wipe(){for(const s of STORES){mem[s].clear();if(idb)try{const t=i
 
 /* ================= state ================= */
 const S={me:null,users:[],arts:[],sess:[],msgs:[]};
-async function load(){[S.users,S.arts,S.sess,S.msgs]=await Promise.all(['users','artworks','sessions','messages'].map(all));const m=await get('meta','me');S.me=m&&S.users.some(u=>u.id===m.value)?m.value:null}
+async function load(){[S.users,S.arts,S.sess,S.msgs]=await Promise.all(['users','artworks','sessions','messages'].map(all));const m=await get('meta','me');S.me=m&&S.users.some(u=>u.id===m.value)?m.value:null;S.arts.forEach(a=>{if(!a.ll)a.ll=[40.73,-73.99]})}
 const U=id=>S.users.find(u=>u.id===id)||{name:'Unknown',ci:3};
 const A=id=>S.arts.find(a=>a.id===id);
 const sorted=()=>[...S.arts].sort((a,b)=>a.createdAt-b.createdAt);
@@ -261,6 +339,7 @@ function mural(v,L){const c=document.createElement('canvas');c.width=900;c.heigh
  else if(v===1){x.fillStyle='#efe6d6';x.fillRect(0,0,900,700);const P=['#e0603a','#e8a33d','#2f8f83','#f3d4b0','#c24a28','#6fa36b','#f6e3c4'];const s=34;
   for(let i=0;i<27;i++)for(let j=0;j<21;j++){if(Math.hypot(i*s-450,j*s-350)>L*150+60)continue;x.fillStyle=P[(i*7+j*3+(R()*3|0))%P.length];x.fillRect(i*s+2,j*s+2,s-4,s-4)}
   if(L>=3){x.fillStyle='#ffd66b';x.beginPath();x.arc(450,350,96,0,7);x.fill();x.strokeStyle='#e0603a';x.lineWidth=10;for(let k=0;k<12;k++){x.beginPath();x.moveTo(450+Math.cos(k/1.9)*115,350+Math.sin(k/1.9)*115);x.lineTo(450+Math.cos(k/1.9)*160,350+Math.sin(k/1.9)*160);x.stroke()}}}
+ else if(v===3){x.fillStyle='#f4ead8';x.fillRect(0,0,900,700);const P=['#e0603a','#e0a43a','#2f8f83','#5b6fb0','#b5397a','#2f9a5e'];for(let i=0;i<L*4;i++){x.fillStyle=P[i%P.length];x.fillRect(0,700-(i+1)*44,900,30)}if(L>=2){x.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<9;k++){x.beginPath();x.arc(80+k*95,700-L*4*44+20,14,0,7);x.fill()}}}
  else{x.fillStyle='#d9d6d0';x.fillRect(0,0,900,700);x.lineCap='round';for(let l=0;l<L;l++)for(let i=0;i<34;i++){x.strokeStyle=['#f6b8a8','#a8d8e8','#f7e39c','#bfe3b4','#ffffff'][(i+l)%5];x.globalAlpha=.85;x.lineWidth=6+R()*16;x.beginPath();const a=R()*900,b=R()*700;x.moveTo(a,b);x.quadraticCurveTo(a+R()*240-120,b+R()*240-120,a+R()*320-160,b+R()*320-160);x.stroke()}x.globalAlpha=1}
  return new Promise(res=>c.toBlob(res,'image/jpeg',.82))}
 async function seed(){
@@ -268,11 +347,12 @@ async function seed(){
  for(const u of us)await put('users',u);
  const D=864e5,now=Date.now();
  const arts=[
-  {id:'a1',code:'CA-7K3Q',title:'Garden of Shared Hands',desc:'Community botanical mural celebrating neighborhood gardens and shared hands. Open to local painters for base layers, leaf detailing, and weather sealing.',tags:['mural','community','streetart'],place:'412 Maple Alley, Arts District',pin:[32,40],creatorId:'u1',createdAt:now-30*D,collaborators:['u1','u2','u3','u4'],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:''},
-  {id:'a2',code:'CA-M2PX',title:'Sunlit Courtyard Mosaic',desc:'Tile mosaic of a rising sun, laid ring by ring from the center out.',tags:['mosaic','courtyard'],place:'88 Cedar Plaza, Eastside',pin:[64,27],creatorId:'u2',createdAt:now-28*D,collaborators:['u2','u3'],requests:[],approvedNew:[],votes:['u2','u3'],sellReq:true,status:'listed',price:280,fund:0,sale:null,startPhoto:''},
-  {id:'a3',code:'CA-R8WD',title:'Riverwalk Chalk Pavilion',desc:'Pastel chalk drawing across the pavilion floor, redrawn after every rain.',tags:['chalk','riverside'],place:'19 Harbor Walk, Riverside',pin:[56,72],creatorId:'u3',createdAt:now-26*D,collaborators:['u3','u4','u1'],requests:[],approvedNew:[],votes:['u3','u4','u1'],sellReq:true,status:'sold',price:300,fund:0,sale:null,startPhoto:''}];
+  {id:'a1',code:'CA-7K3Q',title:'Garden of Shared Hands',desc:'Community botanical mural celebrating neighborhood gardens and shared hands. Open to local painters for base layers, leaf detailing, and weather sealing.',tags:['mural','community','streetart'],place:'Cooper Square, East Village',ll:[40.72905,-73.99083],creatorId:'u1',createdAt:now-30*D,collaborators:['u1','u2','u3','u4'],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:''},
+  {id:'a2',code:'CA-M2PX',title:'Sunlit Courtyard Mosaic',desc:'Tile mosaic of a rising sun, laid ring by ring from the center out.',tags:['mosaic','courtyard'],place:'Bryant Park, Midtown',ll:[40.75362,-73.98323],creatorId:'u2',createdAt:now-28*D,collaborators:['u2','u3'],requests:[],approvedNew:[],votes:['u2','u3'],sellReq:true,status:'listed',price:280,fund:0,sale:null,startPhoto:''},
+  {id:'a3',code:'CA-R8WD',title:'Riverwalk Chalk Pavilion',desc:'Pastel chalk drawing across the pavilion floor, redrawn after every rain.',tags:['chalk','waterfront'],place:'Brooklyn Bridge Park, DUMBO',ll:[40.70205,-73.99665],creatorId:'u3',createdAt:now-26*D,collaborators:['u3','u4','u1'],requests:[],approvedNew:[],votes:['u3','u4','u1'],sellReq:true,status:'sold',price:300,fund:0,sale:null,startPhoto:''},
+  {id:'a4',code:'CA-H5LN',title:'Harlem Rhythm Steps',desc:'Painted stair risers in bold stripes and rhythms. Looking for painters for the top flight and a clear coat.',tags:['stairs','color','community'],place:'Marcus Garvey Park, Harlem',ll:[40.80432,-73.94464],creatorId:'u4',createdAt:now-14*D,collaborators:['u4','u2'],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:''}];
  const plan=[['a1','u1',95,20,'Base layer: wall prep and the big leaf shapes.'],['a1','u2',70,12,'Flowers and the reaching arm, left the petals to dry.'],['a1','u4',40,6,'Weather seal on the lower half.'],['a1','u3',81,1,'Completed fine leaf veining, warm highlights on the hands, and two coats of matte UV protective seal across the full wall. Ready for final team review.'],
-  ['a2','u2',110,25,'Center tiles.'],['a2','u3',60,22,'Second ring.'],['a2','u2',45,18,'Sun and rays.'],['a3','u3',50,24,'First pass.'],['a3','u4',40,23,'Blues and greens.'],['a3','u1',30,22,'Highlights.']];
+  ['a2','u2',110,25,'Center tiles.'],['a2','u3',60,22,'Second ring.'],['a2','u2',45,18,'Sun and rays.'],['a3','u3',50,24,'First pass.'],['a3','u4',40,23,'Blues and greens.'],['a3','u1',30,22,'Highlights.'],['a4','u4',65,9,'Primer and the first stripes.'],['a4','u2',50,3,'Yellow and teal bands on the middle flight.']];
  const n={};const sess=[];
  for(const [aid,u,m,ago,note] of plan){n[aid]=(n[aid]||0)+1;const photoId=await savePhoto(await mural(+aid[1]-1,n[aid]));const end=now-ago*D-3600e3;const s={id:'s'+uid(),artworkId:aid,userId:u,start:end-m*6e4,end,mins:m,note,photoId};sess.push(s);await put('sessions',s)}
  S.sess=sess;
@@ -285,13 +365,13 @@ async function seed(){
 
 /* ================= navigation ================= */
 let cur={v:'home'};const stack=[];
-const TAB={home:'home',map:'map',details:'map',approved:'map',market:'home'};
+const TAB={home:1,map:1,details:1,approved:1,market:1};const HL={home:'home',map:'map',market:'market'};
 function show(v,p={}){stack.push(cur);cur={v,...p};stopCam();render();scrollTo(0,0)}
 function back(){cur=stack.pop()||{v:'home'};stopCam();render()}
 function tab(v){stack.length=0;cur={v};stopCam();render();scrollTo(0,0)}
 
 /* ================= shared pieces ================= */
-const bellAv=()=>`<button class="ib" data-act="notifs" aria-label="Notifications">${I.bell}${notifs().length?'<i class="bdot"></i>':''}</button><button class="ib" data-act="profile" aria-label="Your profile" style="background:none;padding:0">${S.me?av(S.me,'lg'):''}</button>`;
+const bellAv=()=>`<span class="mob row"><button class="ib" data-act="notifs" aria-label="Notifications">${I.bell}${notifs().length?'<i class="bdot"></i>':''}</button><button class="ib" data-act="profile" aria-label="Your profile" style="background:none;padding:0">${S.me?av(S.me,'lg'):''}</button></span>`;
 const hdBack=(title,right='',sub='')=>`<div class="hd line"><button class="back" data-act="back" aria-label="Back">${I.back}</button><div class="grow"><h1 class="t2">${title}</h1>${sub?`<div class="xs muted">${sub}</div>`:''}</div>${right}</div>`;
 const wrow=(a,act='details')=>`<button class="wrow" data-act="${act}" data-id="${esc(a.id)}">${pic(cover(a),'th')}<span><b>${letter(a)}: ${esc(a.title)}</b><small>${esc(a.place||'No location')}</small></span></button>`;
 function msgHTML(m){const a=A(m.artworkId);
@@ -311,56 +391,96 @@ V.home=()=>{const mine=sorted().filter(isMember);const ids=new Set(mine.map(a=>a
  <form class="srow" data-form="search"><label class="search">${I.search}<input name="q" placeholder="Search artworks or teams" aria-label="Search artworks or teams"></label><button class="ib pri" aria-label="Search">${I.search}</button></form>
  ${active()?`<button class="wrow" style="background:var(--prs);border-color:#f6cdbd;margin-bottom:6px" data-act="session" data-id="${active().artworkId}">${pic(cover(A(active().artworkId)),'th')}<span><b>Session in progress</b><small>${esc(A(active().artworkId)?.title)} · <span data-timer="${active().start}">${hms(Date.now()-active().start)}</span></small></span></button>`:''}
  <div class="sec"><span>My works</span><button class="lnk" data-act="market" data-v="listed">Listed artwork →</button></div>
- <div class="list">${mine.map(a=>wrow(a)).join('')}<button class="newrow" data-act="newart">+ Start a new artwork</button></div>
+ <div class="list works">${mine.map(a=>wrow(a)).join('')}<button class="newrow" data-act="newart">+ Start a new artwork</button></div>
  ${mine.length?'':'<p class="muted sm">You haven’t joined an artwork yet. Find one on the Map, or start your own.</p>'}
  <div class="sec"><span>Chat</span>${msgs[0]?`<button class="lnk" data-act="chat" data-id="${msgs[0].artworkId}">${I.chat}Open team chat</button>`:''}</div>
  <div class="chatbox">${last.map(m=>`<div class="mini">${av(m.userId)}<div class="tx"><div class="row" style="justify-content:space-between"><b>${esc(U(m.userId).name)}</b><span class="xs muted">${fmtTime(m.at)}</span></div><div>${esc(m.text)}</div></div></div>`).join('')||'<p class="muted sm" style="margin:0">Messages from your teams show up here.</p>'}</div>`};
-function pinsHTML(){const q=(cur.q||'').toLowerCase(),l=(cur.l||'').toLowerCase();const list=sorted().filter(a=>(!q||(a.title+' '+a.desc+' '+a.tags.join(' ')).toLowerCase().includes(q))&&(!l||(a.place||'').toLowerCase().includes(l)));
- const sel=list.find(a=>a.id===cur.sel);
- return list.map(a=>`<button class="pinb" style="left:${a.pin[0]}%;top:${a.pin[1]}%" data-act="pin" data-id="${a.id}" aria-label="${esc(letter(a)+': '+a.title)}"><svg viewBox="0 0 44 52"><path d="M22 51C22 51 3 33 3 21a19 19 0 0 1 38 0c0 12-19 30-19 30Z" fill="${a.id===cur.sel?'#8e3b1f':a.status==='open'?'#e0603a':'#b98d7a'}" stroke="#fff" stroke-width="2"/></svg><span>${letter(a)}</span></button>`).join('')
- +(sel?`<span class="tip" style="left:${sel.pin[0]}%;top:${sel.pin[1]}%">${esc(sel.title)}</span><div class="selc">${wrow(sel)}</div>`:`<span class="hint">${list.length?'Tap a pin to view details':'No artworks match your search'}</span>`)}
-V.map=()=>`<div class="hd"><div class="grow"><div class="xs muted">Collaborative Arts</div><h1 class="t1">Explore Nearby</h1></div>${bellAv()}</div>
+/* ---------- map: real NYC map (Leaflet + OpenStreetMap/CARTO tiles) with a drawn fallback ---------- */
+const BB={n:40.82,s:40.69,w:-74.03,e:-73.92};
+const clampP=v=>Math.max(6,Math.min(94,v));
+const pinPos=a=>[clampP((a.ll[1]-BB.w)/(BB.e-BB.w)*100),clampP((BB.n-a.ll[0])/(BB.n-BB.s)*100)];
+const pinFill=a=>a.id===cur.sel?'#8e3b1f':a.status==='open'?'#e0603a':'#b98d7a';
+const pinSVG=a=>`<svg viewBox="0 0 44 52" width="44" height="52" aria-hidden="true"><path d="M22 51C22 51 3 33 3 21a19 19 0 0 1 38 0c0 12-19 30-19 30Z" fill="${pinFill(a)}" stroke="#fff" stroke-width="2"/><text x="22" y="27" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Poppins,sans-serif">${letter(a)}</text></svg>`;
+function filtered(){const q=(cur.q||'').toLowerCase(),l=(cur.l||'').toLowerCase();return sorted().filter(a=>(!q||(a.title+' '+a.desc+' '+a.tags.join(' ')).toLowerCase().includes(q))&&(!l||(a.place||'').toLowerCase().includes(l)))}
+function pinsHTML(list){return list.map(a=>{const[x,y]=pinPos(a);return`<button class="pinb" style="left:${x}%;top:${y}%" data-act="pin" data-id="${a.id}" aria-label="${esc(letter(a)+': '+a.title)}">${pinSVG(a)}</button>`+(a.id===cur.sel?`<span class="tip" style="left:${x}%;top:${y}%">${esc(a.title)}</span>`:'')}).join('')}
+function selHTML(list){const sel=list.find(a=>a.id===cur.sel);if(cur.pick)return'';return sel?`<div class="selc">${wrow(sel)}</div>`:`<span class="hint">${list.length?'Tap a pin to view details':'No artworks match your search'}${realMap?'':' · Preview map'}</span>`}
+const mlistHTML=list=>list.map(a=>`<button class="wrow${a.id===cur.sel?' on':''}" data-act="sel" data-id="${a.id}">${pic(cover(a),'th')}<span><b>${letter(a)}: ${esc(a.title)}</b><small>${esc(a.place||'No location')}</small></span></button>`).join('')||'<p class="muted sm">No artworks match your search.</p>';
+const FALLBACK_MAP=`<svg class="fmap" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="520" fill="#f5efe2"/>
+ <path d="M0 0H70C60 120 40 260 20 520H0Z" fill="#cfe6f0"/><path d="M400 120C330 200 300 330 230 430S160 520 150 520H400Z" fill="#cfe6f0"/>
+ <path d="M90 0H330C320 80 290 170 240 260S150 420 120 470L70 440C80 300 85 150 90 0Z" fill="#efe6d3"/>
+ <rect x="215" y="40" width="40" height="90" rx="10" fill="#d8ead0" transform="rotate(25 235 85)"/><rect x="140" y="240" width="40" height="26" rx="8" fill="#d8ead0"/>
+ <g stroke="#fdfcf9" stroke-width="7" fill="none"><path d="M70 120 360 60"/><path d="M60 230 320 170"/><path d="M50 330 280 280"/><path d="M200 0 120 470"/><path d="M280 0 170 400"/></g>
+ <g font-size="11" fill="#9a8f86" font-family="Poppins,sans-serif" font-weight="500"><text x="150" y="150" transform="rotate(-58 150 150)">MANHATTAN</text><text x="290" y="470">BROOKLYN</text><text x="8" y="300" transform="rotate(-86 18 300)">Hudson River</text><text x="300" y="300" transform="rotate(-55 300 300)">East River</text></g></svg>`;
+V.map=()=>{const list=filtered(),pick=cur.pick&&A(cur.pick);
+ return`<div class="mapscr"><div class="mpanel">
+ <div class="hd"><div class="grow"><div class="xs muted">Collaborative Arts</div><h1 class="t1">Explore Nearby</h1></div>${bellAv()}</div>
  <label class="search">${I.search}<input id="mq" placeholder="Search keywords" value="${esc(cur.q||'')}" aria-label="Search keywords"></label>
  <label class="search"><span class="pinc">${I.pin}</span><span class="lbl">Location:</span><input id="ml" placeholder="Enter a location" list="places" value="${esc(cur.l||'')}" aria-label="Location"></label>
  <datalist id="places">${[...new Set(S.arts.map(a=>a.place).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
- <div class="map"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="#f5efe2"/><rect x="24" y="60" width="96" height="80" rx="14" fill="#d8ead0"/><rect x="250" y="300" width="110" height="90" rx="16" fill="#d8ead0"/><path d="M-10 420C80 380 160 470 260 430S380 390 420 410V470C360 450 300 500 230 490S80 450-10 480Z" fill="#cfe6f0"/>
- <g stroke="#fdfcf9" stroke-width="14" fill="none"><path d="M-10 175 410 150"/><path d="M-10 290 410 270"/><path d="M110 -10 120 530"/><path d="M290 -10 280 530"/><path d="M60 -10 70 330"/></g>
- <g font-size="10" fill="#9a8f86" font-family="Poppins,sans-serif"><text x="190" y="150">Maple Alley</text><text x="14" y="268">Cedar Plaza</text><text x="160" y="455">Harbor Walk</text></g></svg><div id="pins">${pinsHTML()}</div></div>`;
+ <div class="mlist" id="mlist">${mlistHTML(list)}</div></div>
+ <div class="map" id="mapbox">${pick?`<div class="pickbar"><span>Tap the map to place <b>${esc(pick.title)}</b></span><button class="pill" data-act="cancelpick">Cancel</button></div>`:''}
+ ${realMap?'<div id="lmap" class="lmap" aria-label="Map of New York City"></div>':FALLBACK_MAP+`<div id="pins">${pinsHTML(list)}</div>`}
+ <div id="selc">${selHTML(list)}</div></div></div>`};
+function updateMap(fit){const list=filtered();if(realMap)drawMarkers(fit);else if($('#pins'))$('#pins').innerHTML=pinsHTML(list);
+ if($('#selc'))$('#selc').innerHTML=selHTML(list);if($('#mlist'))$('#mlist').innerHTML=mlistHTML(list);hydrate($('#app'))}
+let realMap=false,lmap=null,lmarks=null;
+function initLeaflet(){if(lmap){lmap.remove();lmap=null}const el=$('#lmap');if(!el||!window.L)return;
+ lmap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:true}).setView([40.735,-73.99],12);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(lmap);
+ lmarks=L.layerGroup().addTo(lmap);drawMarkers(true);
+ lmap.on('click',e=>{if(cur.pick)placePin(e.latlng.lat,e.latlng.lng);else if(cur.sel){cur.sel=null;updateMap()}});
+ setTimeout(()=>{if(lmap)lmap.invalidateSize()},200)}
+function drawMarkers(fit){if(!lmap||!lmarks)return;lmarks.clearLayers();const list=filtered();
+ list.forEach(a=>{const m=L.marker(a.ll,{icon:L.divIcon({className:'lpin',html:pinSVG(a),iconSize:[44,52],iconAnchor:[22,52],tooltipAnchor:[0,-50]}),title:a.title,zIndexOffset:a.id===cur.sel?1000:0});
+  m.on('click',()=>selectArt(a.id,true));if(a.id===cur.sel)m.bindTooltip(esc(a.title),{permanent:true,direction:'top',className:'ltip'});lmarks.addLayer(m)});
+ if(fit&&list.length){if(list.length===1)lmap.setView(list[0].ll,15);else lmap.fitBounds(L.latLngBounds(list.map(a=>a.ll)),{padding:[70,70],maxZoom:15})}}
+function selectArt(id,toggle){cur.sel=toggle&&cur.sel===id?null:id;updateMap();const a=A(id);if(cur.sel&&lmap&&a)lmap.panTo(a.ll)}
+async function placePin(lat,lng){const a=A(cur.pick);if(!a)return;a.ll=[r6(lat),r6(lng)];await put('artworks',a);cur.pick=null;cur.sel=a.id;render();toast('Pin moved.')}
+const r6=v=>Math.round(v*1e6)/1e6;
+function loadLeaflet(){if(framed)return;const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+ loadJS('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js').then(()=>{if(window.L){realMap=true;if(cur.v==='map')render()}}).catch(()=>{})}
+const loadJS=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+
+const field=(id,label)=>`<label class="lab lf" for="${id}">${label}</label>`;
 V.details=({id})=>{const a=A(id);if(!a)return V.home();const L=layersOf(a.id),m=isMember(a),asked=a.requests.includes(S.me),act=active();let foot='';
  if(a.status!=='open')foot=`<button class="btn" data-act="${a.status==='listed'?'buy':'market'}" data-id="${a.id}" data-v="listed">${a.status==='listed'?'View in marketplace · '+money(a.price):'Sold · see marketplace'}</button>`;
  else if(m)foot=`<button class="btn" data-act="session" data-id="${a.id}">${act&&act.artworkId===a.id?'Back to your session':'Start a session'}</button>`;
  else if(asked)foot=`<button class="btn" disabled>Request sent</button><p class="cap">Waiting for ${esc(U(a.creatorId).name)} to approve.</p>`;
  else foot=`<button class="btn" data-act="join" data-id="${a.id}">Request to Join</button><p class="cap">Sends a notification to collaborators.</p>`;
  return`${hdBack(`<span class="row"><span style="color:var(--pri);display:inline-grid;width:18px">${I.pin}</span>${letter(a)}: ${esc(a.title)}</span>`)}
+ <div class="two"><div>
  ${cover(a)?`<img class="hero" src="${BLANK}" data-p="${esc(cover(a))}" data-act="zoom" alt="Latest photo of ${esc(a.title)}" style="cursor:zoom-in">`:'<span class="hero" role="img" aria-label="No photo yet"></span>'}
  <div class="collab">${avs(a.collaborators)}<span class="sm muted">${a.collaborators.length} collaborator${a.collaborators.length===1?'':'s'}</span></div>
  ${m?`<div class="row wrap" style="gap:8px;margin-bottom:4px"><button class="btn out sm" data-act="history" data-id="${a.id}">${I.hist}History (${L.length})</button><button class="btn out sm" data-act="chat" data-id="${a.id}">${I.chat}Team chat</button><button class="btn out sm" data-act="qr" data-id="${a.id}">${I.qr}QR code</button></div>`:(L.length?`<button class="lnk" data-act="history" data-id="${a.id}">See the progress (${L.length} sessions) →</button>`:'')}
- <div class="lab">Details</div><p style="margin:0">${esc(a.desc)||'<span class="muted">No description yet.</span>'}</p>
+ </div><div>
+ <div class="lab" style="margin-top:6px">Details</div><p style="margin:0">${esc(a.desc)||'<span class="muted">No description yet.</span>'}</p>
  ${a.tags.length?`<div class="chips">${a.tags.map(t=>`<span class="chip">#${esc(t)}</span>`).join('')}</div>`:''}
- ${a.place?`<a class="loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">${I.pin}<span class="grow">Link: Google Maps</span>${I.ext}</a>`:''}
- <div class="foot tabs">${foot}</div><div style="height:90px"></div>`};
-V.approved=({id})=>{const a=A(id);return`${hdBack('Request Status')}
+ ${a.place?`<a class="loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.ll?a.ll.join(','):a.place)}" target="_blank" rel="noopener">${I.pin}<span class="grow">${esc(a.place)} · Google Maps</span>${I.ext}</a>`:''}
+ <div class="row wrap" style="gap:14px"><button class="lnk" data-act="showonmap" data-id="${a.id}">${I.pin}Show on map</button>${a.creatorId===S.me?`<button class="lnk" data-act="movepin" data-id="${a.id}">Move pin</button>`:''}</div>
+ <div class="foot tabs">${foot}</div></div></div><div class="sp"></div>`};
+V.approved=({id})=>{const a=A(id);return`${hdBack('Request Status')}<div class="narrow">
  <div class="okc">${I.check}</div><h2 class="t1" style="text-align:center">Request Approved!</h2>
  <div class="card sub row" style="gap:12px">${pic(cover(a),'th')}<div><b>${letter(a)}: ${esc(a.title)}</b><div class="sm muted">Review past sessions before starting your turn on the wall.</div></div></div>
  <div class="list"><button class="btn out" data-act="history" data-id="${a.id}">${I.hist}See the progress</button><button class="btn out" data-act="qr" data-id="${a.id}">${I.qr}Find QR code</button><p class="cap" style="text-align:center;margin:0">Shows the code and the location link</p></div>
- <div class="foot tabs"><button class="btn" data-act="session" data-id="${a.id}">Start a session</button><p class="cap">Or scan the QR code at the artwork to start</p></div><div style="height:90px"></div>`};
+ <div class="foot tabs"><button class="btn" data-act="session" data-id="${a.id}">Start a session</button><p class="cap">Or scan the QR code at the artwork to start</p></div></div><div class="sp"></div>`};
 V.session=({id})=>{const a=A(id),s=active(),mine=s&&s.artworkId===id,other=s&&!mine,msgs=chatOf(id).slice(-4);
  return`${hdBack('Start a Session',`<button class="pill" data-act="chat" data-id="${a.id}">Finish / Sell</button>`,esc(a.title))}
+ <div class="two"><div>
  ${other?`<div class="card sub"><b>You have a session open on ${esc(A(s.artworkId)?.title)}.</b><div class="row" style="margin-top:8px"><button class="btn sm" data-act="session" data-id="${s.artworkId}">Go to it</button></div></div>`:''}
- <div class="card sub" style="text-align:center"><div class="sm muted">${mine?'Started at '+fmtTime(s.start):'Start time:'}</div><div class="big" ${mine?`data-timer="${s.start}"`:''}>${mine?hms(Date.now()-s.start):'00:00:00'}</div></div>
- <label class="lab" for="snote" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:15px">+ Add notes</label>
+ <div class="card sub" style="text-align:center;margin-top:0"><div class="sm muted">${mine?'Started at '+fmtTime(s.start):'Start time:'}</div><div class="big" ${mine?`data-timer="${s.start}"`:''}>${mine?hms(Date.now()-s.start):'00:00:00'}</div></div>
+ <label class="lab lf" for="snote" style="font-size:15px">+ Add notes</label>
  <textarea id="snote" rows="2" maxlength="400" placeholder="Purpose, description to share with collaborators">${esc(mine?s.note:'')}</textarea>
  <p class="cap">Notes are shared in the team chat when you start.</p>
- <div class="card"><b>Team Chat</b><div class="msgs" style="margin-top:10px">${msgs.map(msgHTML).join('')||'<p class="sm muted" style="margin:0">No messages yet.</p>'}</div>${sendForm(a.id)}</div>
- <div class="foot"><div class="row"><button class="btn" data-act="start" data-id="${a.id}" ${s?'disabled':''}>START</button><button class="btn out" data-act="end" data-id="${mine?s.id:''}" ${mine?'':'disabled'}>END</button></div><p class="cap">${mine?'END stops the timer and asks for a photo of the artwork.':'Starts the timer, notes will be shared in the team chat.'}</p></div><div style="height:100px"></div>`};
+ <div class="foot"><div class="row"><button class="btn" data-act="start" data-id="${a.id}" ${s?'disabled':''}>START</button><button class="btn out" data-act="end" data-id="${mine?s.id:''}" ${mine?'':'disabled'}>END</button></div><p class="cap">${mine?'END stops the timer and asks for a photo of the artwork.':'Starts the timer, notes will be shared in the team chat.'}</p></div>
+ </div><div><div class="card" style="margin-top:0"><b>Team Chat</b><div class="msgs" style="margin-top:10px">${msgs.map(msgHTML).join('')||'<p class="sm muted" style="margin:0">No messages yet.</p>'}</div>${sendForm(a.id)}</div></div></div><div class="sp"></div>`};
 V.end=({sid})=>{const s=S.sess.find(x=>x.id===sid);if(!s)return V.home();
- return`${hdBack('End time: '+hms((s.stopAt||Date.now())-s.start))}
+ return`${hdBack('End time: '+hms((s.stopAt||Date.now())-s.start))}<div class="narrow">
  <button class="vf" id="vf" data-act="shoot" aria-label="Take the picture"><i class="cr c1"></i><i class="cr c2"></i><i class="cr c3"></i><i class="cr c4"></i>${pend?`<img src="${pendURL}" alt="Photo to save">`:`<span class="ct">${I.cam}Take the picture</span>`}</button>
  <input class="vh" type="file" id="pcam" accept="image/*" capture="environment"><input class="vh" type="file" id="pfile" accept="image/*">
  <button class="shut" data-act="shoot" aria-label="Shutter"><i></i></button>
  <p style="text-align:center;margin:0"><label class="lnk" for="pfile" style="cursor:pointer">Choose from library instead</label></p>
  <label class="chk"><input type="checkbox" id="fok"> No people, faces or names are in this photo</label>
- <div class="foot"><button class="btn" data-act="saveend" data-id="${s.id}">Save and view history</button></div><div style="height:90px"></div>`};
+ <div class="foot"><button class="btn" data-act="saveend" data-id="${s.id}">Save and view history</button></div></div><div class="sp"></div>`};
 function versions(a){const v=layersOf(a.id).filter(s=>s.photoId).reverse().map(s=>({photoId:s.photoId,s}));if(a.startPhoto)v.push({photoId:a.startPhoto,s:null});return v}
 function verCard(a,v){if(!v)return'';if(!v.s)return`<b>Original canvas</b><div class="sm muted">Added by ${esc(U(a.creatorId).name)} on ${fmtDay(a.createdAt)}</div>`;const s=v.s;
  return`<div class="row" style="justify-content:space-between"><b class="sm">${fmtDay(s.end)}, ${fmtTime(s.end)}</b><span class="pill">Session: ${fmtMin(mins(s))}</span></div>
@@ -371,48 +491,76 @@ V.history=({id,i=0})=>{const a=A(id),vs=versions(a),n=vs.length;
  if(!n)return`${hdBack(esc(a.title))}<div class="empty"><p>No photos yet.</p><p class="sm">Each session ends with a photo of the artwork. They appear here, newest first.</p></div>`;
  return`${hdBack(esc(a.title),`<span class="pill n" id="vcount">${n-i} / ${n}</span>`)}
  <div class="vtabs" id="vtabs">${vs.map((v,k)=>`<button data-act="goto" data-k="${k}" aria-pressed="${k===i}">${vlabel(k,n)}</button>`).join('')}</div>
+ <div class="two hist"><div>
  <div class="car" id="car">${vs.map((v,k)=>`<div class="slide"><img src="${BLANK}" data-p="${esc(v.photoId)}" alt="${vlabel(k,n)}"><button class="zoomb" data-act="zoom" data-p="${esc(v.photoId)}">${I.zoom}Zoom</button></div>`).join('')}</div>
- <div class="dots" id="dots">${vs.map((v,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
- <div class="card" id="vcard">${verCard(a,vs[i])}</div>
- <div class="thumbs" id="thumbs">${vs.map((v,k)=>`<button data-act="goto" data-k="${k}" ${k===i?'aria-current="true"':''} aria-label="${vlabel(k,n)}"><img src="${BLANK}" data-p="${esc(v.photoId)}" alt=""></button>`).join('')}</div>`};
+ <div class="dots" id="dots">${vs.map((v,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></div><div>
+ <div class="card" id="vcard" style="margin-top:0">${verCard(a,vs[i])}</div>
+ <div class="thumbs" id="thumbs">${vs.map((v,k)=>`<button data-act="goto" data-k="${k}" ${k===i?'aria-current="true"':''} aria-label="${vlabel(k,n)}"><img src="${BLANK}" data-p="${esc(v.photoId)}" alt=""></button>`).join('')}</div></div></div>`};
 V.chat=({id})=>{const a=A(id),m=isMember(a);
  const right=m&&a.status==='open'&&!a.sellReq?`<button class="btn sm" data-act="reqsell" data-id="${a.id}">Request to sell</button>`:'';
- return`${hdBack('Team Chat',right,esc(a.title))}<div class="msgs">${chatOf(id).map(msgHTML).join('')||'<p class="muted sm">No messages yet. Say hi to your team.</p>'}</div>
- <div class="foot">${m?sendForm(a.id).replace('class="send"','class="send" style="margin:0"'):'<p class="sm muted" style="margin:0">Join this artwork to chat with the team.</p>'}</div><div style="height:90px"></div>`};
+ return`${hdBack('Team Chat',right,esc(a.title))}<div class="narrow wide"><div class="msgs">${chatOf(id).map(msgHTML).join('')||'<p class="muted sm">No messages yet. Say hi to your team.</p>'}</div>
+ <div class="foot">${m?sendForm(a.id).replace('class="send"','class="send" style="margin:0"'):'<p class="sm muted" style="margin:0">Join this artwork to chat with the team.</p>'}</div></div><div class="sp"></div>`};
 V.sell=({id})=>{const a=A(id),sh=shares(a);
  return`${hdBack('Sell Artwork')}<div class="okbar">${I.checkc}Approved by all collaborators</div>
- <label class="lab" for="stitle" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Title</label><input class="inp" id="stitle" value="${esc(a.title)}" maxlength="60">
- ${pic(cover(a),'hero','Latest photo')}<div style="height:12px"></div>
+ <div class="two"><div>${pic(cover(a),'hero','Latest photo')}
  <div class="card"><div class="row" style="justify-content:space-between"><b>Contributions (%)</b><span class="xs muted">Based on progress</span></div>
- ${sh.rows.map(r=>`<div class="ctr"><i style="background:${PAL[U(r.u).ci%PAL.length][2]}"></i><span>${esc(U(r.u).name)}</span><b>${Math.round(r.p*100)}%</b></div>`).join('')}</div>
- <label class="lab" for="sprice" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Base price:</label><label class="money">$<input id="sprice" type="number" min="1" step="1" inputmode="decimal" value="${a.price||450}"></label>
- <label class="lab" for="sfund" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Keep for the art program (%)</label><input class="inp" id="sfund" type="number" min="0" max="100" step="5" inputmode="numeric" value="${a.fund||0}"><p class="cap">Optional. The rest is split by each painter’s contribution.</p>
- <div class="foot"><button class="btn" data-act="list" data-id="${a.id}">Request to List</button><p class="cap">Lists it in the marketplace and notifies the team</p></div><div style="height:100px"></div>`};
+ ${sh.rows.map(r=>`<div class="ctr"><i style="background:${PAL[U(r.u).ci%PAL.length][2]}"></i><span>${esc(U(r.u).name)}</span><b>${Math.round(r.p*100)}%</b></div>`).join('')}</div></div><div>
+ ${field('stitle','Title')}<input class="inp" id="stitle" value="${esc(a.title)}" maxlength="60">
+ ${field('sprice','Base price:')}<label class="money">$<input id="sprice" type="number" min="1" step="1" inputmode="decimal" value="${a.price||450}"></label>
+ ${field('sfund','Keep for the art program (%)')}<input class="inp" id="sfund" type="number" min="0" max="100" step="5" inputmode="numeric" value="${a.fund||0}"><p class="cap">Optional. The rest is split by each painter’s contribution.</p>
+ <div class="foot"><button class="btn" data-act="list" data-id="${a.id}">Request to List</button><p class="cap">Lists it in the marketplace and notifies the team</p></div></div></div><div class="sp"></div>`};
 V.market=({tab:t='listed'})=>{const items=sorted().filter(a=>t==='listed'?a.status!=='open':a.status==='open');
  return`<div class="hd">${stack.length?`<button class="back" data-act="back" aria-label="Back">${I.back}</button>`:''}<h1 class="t1 grow">Marketplace</h1></div>
  <div class="seg"><button data-act="mtab" data-v="ongoing" aria-pressed="${t==='ongoing'}">Ongoing</button><button data-act="mtab" data-v="listed" aria-pressed="${t==='listed'}">Listed artwork</button></div>
- <div class="list">${items.map(a=>`<div class="mrow">${pic(cover(a),'th')}<div><b>${esc(a.title)}</b><div class="xs muted">${esc(a.place||'')} <button class="lnk" data-act="${t==='listed'?'buy':'details'}" data-id="${a.id}">see details</button></div>
+ <div class="list grid2">${items.map(a=>`<div class="mrow">${pic(cover(a),'th')}<div><b>${esc(a.title)}</b><div class="xs muted">${esc(a.place||'')} <button class="lnk" data-act="${t==='listed'?'buy':'details'}" data-id="${a.id}">see details</button></div>
   <div class="row" style="justify-content:space-between;margin-top:6px">${t==='listed'?`<span class="price">${money(a.price)}</span>${a.status==='sold'?'<span class="pill n">Sold Out</span>':`<button class="btn sm" style="min-height:34px;padding:4px 16px" data-act="buy" data-id="${a.id}">BUY</button>`}`:`${avs(a.collaborators)}<span class="pill">In progress</span>`}</div></div></div>`).join('')||`<div class="empty">${t==='listed'?'Nothing is listed yet. When a team approves selling a finished piece, it shows up here.':'No artworks in progress.'}</div>`}</div>`};
 V.buy=({id})=>{const a=A(id),sold=a.status==='sold';
- return`${hdBack('Buy Artwork',`<span class="price">${money(a.price)}</span>`)}${pic(cover(a),'hero','Photo of '+a.title)}
- <h2 class="t1" style="margin:14px 0 6px">${esc(a.title)}</h2><div class="row">${avs(a.collaborators)}<span class="sm muted">${a.collaborators.length} collaborators</span></div>
+ return`${hdBack('Buy Artwork',`<span class="price">${money(a.price)}</span>`)}<div class="two"><div>${pic(cover(a),'hero','Photo of '+a.title)}</div><div>
+ <h2 class="t1" style="margin:0 0 6px">${esc(a.title)}</h2><div class="row">${avs(a.collaborators)}<span class="sm muted">${a.collaborators.length} collaborators</span></div>
  <p>${esc(a.desc)}</p>
  <button class="lnk" data-act="history" data-id="${a.id}">${I.hist}View the progress</button><p class="cap" style="margin-top:0">Buyers can view the version history and who worked on each part.</p>
- ${sold?'':`<label class="lab" for="baddr" style="display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:14px">Billing Address</label><textarea id="baddr" rows="3" placeholder="Street, city, ZIP"></textarea><p class="cap">Prototype: the address isn’t saved and no payment is taken.</p>`}
- <div class="foot">${sold?'<button class="btn" disabled>Sold Out</button>':`<button class="btn" data-act="purchase" data-id="${a.id}">PURCHASE</button><p class="cap">Once purchased, a worker will deliver the piece.</p>`}</div><div style="height:100px"></div>`};
+ ${sold?'':`${field('baddr','Billing Address')}<textarea id="baddr" rows="3" placeholder="Street, city, ZIP"></textarea><p class="cap">Prototype: the address isn’t saved and no payment is taken.</p>`}
+ <div class="foot">${sold?'<button class="btn" disabled>Sold Out</button>':`<button class="btn" data-act="purchase" data-id="${a.id}">PURCHASE</button><p class="cap">Once purchased, a worker will deliver the piece.</p>`}</div></div></div><div class="sp"></div>`};
 V.sold=({id})=>{const a=A(id),s=a.sale;
- return`<svg class="party" viewBox="0 0 150 120" aria-hidden="true"><g stroke-linecap="round" stroke-width="5"><path d="M30 30l10 10M120 28l-10 10M20 80h12M118 80h12M75 8v12" stroke="#e0a43a"/><path d="M45 15l5 9M105 14l-5 9M35 58l10 2M115 58l-10 2" stroke="#e0603a"/></g><rect x="48" y="44" width="54" height="54" rx="10" fill="#fdebe3" stroke="#e0603a" stroke-width="4"/><path d="M60 82l10-14 9 10 6-6 7 10" fill="none" stroke="#2f9a5e" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="60" r="5" fill="#e0a43a"/><circle cx="28" cy="104" r="4" fill="#5b6fb0"/><circle cx="126" cy="100" r="4" fill="#2f8f83"/><circle cx="14" cy="50" r="3" fill="#b5397a"/></svg>
+ return`<div class="narrow"><svg class="party" viewBox="0 0 150 120" aria-hidden="true"><g stroke-linecap="round" stroke-width="5"><path d="M30 30l10 10M120 28l-10 10M20 80h12M118 80h12M75 8v12" stroke="#e0a43a"/><path d="M45 15l5 9M105 14l-5 9M35 58l10 2M115 58l-10 2" stroke="#e0603a"/></g><rect x="48" y="44" width="54" height="54" rx="10" fill="#fdebe3" stroke="#e0603a" stroke-width="4"/><path d="M60 82l10-14 9 10 6-6 7 10" fill="none" stroke="#2f9a5e" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="60" r="5" fill="#e0a43a"/><circle cx="28" cy="104" r="4" fill="#5b6fb0"/><circle cx="126" cy="100" r="4" fill="#2f8f83"/><circle cx="14" cy="50" r="3" fill="#b5397a"/></svg>
  <h1 class="t1" style="text-align:center;font-size:24px">Congrats! Item Sold</h1><p class="sm muted" style="text-align:center;margin:4px 20px 12px">Profits are distributed automatically based on each collaborator’s progress.</p>
  <div class="card"><div class="tot"><b>${money(s.price,1)}</b><span class="sm" style="color:var(--acc)">To be paid!</span></div>
  ${s.payouts.map(p=>`<div class="payo">${av(p.u)}<div><b class="sm">${esc(U(p.u).name)}</b><div class="xs muted">${Math.round(p.p*100)}% contribution</div></div><b>${money(p.amt,1)}</b></div>`).join('')}
  ${s.fundAmt?`<div class="payo"><span class="av" style="background:var(--oks);color:var(--ok)">AP</span><div><b class="sm">Art program fund</b><div class="xs muted">${a.fund}% kept</div></div><b>${money(s.fundAmt,1)}</b></div>`:''}</div>
- <div class="foot"><button class="btn" data-act="tab" data-v="home">Back to Home</button></div><div style="height:90px"></div>`};
+ <div class="foot"><button class="btn" data-act="tab" data-v="home">Back to Home</button></div></div><div class="sp"></div>`};
+
+/* ---------- QR scanner: live camera auto-detect, photo backup, typed code ---------- */
+let scanStream=null,scanTimer=null,detector=null,jsqrP=null,scanCanvas=null,scanBusy=false;
+const getJsQR=()=>jsqrP||(jsqrP=window.jsQR?Promise.resolve():loadJS('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js').catch(e=>{jsqrP=null;throw e}));
+async function decodeQR(src,w,h,max=720){
+ if('BarcodeDetector' in window){try{detector=detector||new BarcodeDetector({formats:['qr_code']});const r=await detector.detect(src);if(r&&r[0])return r[0].rawValue}catch(e){detector=null}}
+ try{await getJsQR()}catch(e){return null}if(!window.jsQR)return null;
+ const k=Math.min(1,max/Math.max(w,h)),c=scanCanvas||(scanCanvas=document.createElement('canvas'));c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height);const r=jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'});return r?r.data:null}
+const setStat=t=>{const e=$('#sstat');if(e)e.textContent=t};
+async function openScanner(){closeSheet();const el=$('#scan');el.hidden=false;el.classList.remove('nocam');setStat('Starting camera…');getJsQR().catch(()=>{});
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return noCam();
+ try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  if($('#scan').hidden){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;return}
+  const v=$('#svid');v.srcObject=scanStream;await v.play().catch(()=>{});setStat('Point the camera at the QR code');clearInterval(scanTimer);
+  scanTimer=setInterval(async()=>{const v=$('#svid');if(scanBusy||!v||!v.videoWidth)return;scanBusy=true;try{const t=await decodeQR(v,v.videoWidth,v.videoHeight);if(t)foundQR(t)}finally{scanBusy=false}},280)}
+ catch(e){noCam(e)}}
+function noCam(e){$('#scan').classList.add('nocam');setStat(framed?'Live camera isn’t available in this preview. Take a photo of the QR code instead.':e&&e.name==='NotAllowedError'?'Camera access was blocked. Allow it in your browser settings, or take a photo instead.':'Live camera isn’t available here. Take a photo of the QR code instead.')}
+function closeScanner(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const v=$('#svid');if(v)v.srcObject=null;$('#scan').hidden=true}
+const normCode=c=>{c=String(c).toUpperCase().replace(/\s+/g,'');return c.startsWith('CA-')?c:'CA-'+c.replace(/^CA/,'')};
+function codeFrom(t){t=String(t).trim();let c=null;try{c=new URL(t).searchParams.get('canvas')}catch(e){}if(!c){const m=t.toUpperCase().match(/CA-?[A-Z0-9]{4}/);if(m)c=m[0]}return c?normCode(c):null}
+function foundQR(t){const c=codeFrom(t),a=c&&S.arts.find(x=>x.code===c);if(!a){setStat(c?`Found code ${c}, but that artwork isn’t on this device.`:'That QR code isn’t an artwork code.');return false}
+ closeScanner();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}openByCode(a);toast('Opened '+a.title);return true}
+async function scanPhoto(file){setStat('Reading the photo…');const u=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});
+ for(const max of [1400,900,600]){const t=await decodeQR(im,im.naturalWidth,im.naturalHeight,max);if(t){if(foundQR(t))return;return}}
+ setStat('Couldn’t find a QR code in that photo. Try again, closer and in focus.')}catch(e){setStat(window.jsQR||'BarcodeDetector' in window?'That file couldn’t be read as a photo.':'The QR reader couldn’t load. Check your connection, or type the code below.')}finally{URL.revokeObjectURL(u)}}
 
 /* ================= render ================= */
-function render(){const fn=V[cur.v]||V.home;$('#app').innerHTML=fn(cur);
- const t=TAB[cur.v];$('#tabbar').style.display=t?'grid':'none';
- document.querySelectorAll('#tabbar [data-act=tab]').forEach(b=>b.dataset.v===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- hydrate();if(cur.v==='history')bindCarousel()}
+function render(){if(lmap){lmap.remove();lmap=null;lmarks=null}const fn=V[cur.v]||V.home;$('#app').innerHTML=`<div class="page pg-${cur.v}">${fn(cur)}</div>`;
+ const h=HL[cur.v];$('#tabbar').style.display=TAB[cur.v]?'grid':'none';
+ document.querySelectorAll('[data-act=tab]').forEach(b=>b.dataset.v===h&&!b.closest('.foot')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#sideme').innerHTML=S.me?`<button class="who" data-act="profile">${av(S.me,'lg')}<span>${esc(U(S.me).name)}</span></button><button class="ib" data-act="notifs" aria-label="Notifications">${I.bell}${notifs().length?'<i class="bdot"></i>':''}</button>`:'';
+ hydrate();if(cur.v==='history')bindCarousel();if(cur.v==='map'&&realMap)initLeaflet()}
 function bindCarousel(){const car=$('#car');if(!car)return;const go=()=>car.children[cur.i||0]?.scrollIntoView({block:'nearest',inline:'center'});requestAnimationFrame(go);let tm;
  car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==(cur.i||0))setVer(k,false)},90)},{passive:true})}
 function setVer(k,scroll=true){const a=A(cur.id),vs=versions(a),n=vs.length;k=Math.max(0,Math.min(n-1,k));cur.i=k;
@@ -441,7 +589,7 @@ function newArtSheet(){pendNew=null;sheet(`<h2 class="t1">New artwork</h2><form 
  <label class="lab" style="display:block" for="na1">Title</label><input class="inp" id="na1" name="title" maxlength="60" placeholder="e.g. Streets We Crossed">
  <label class="lab" style="display:block" for="na2">Details</label><textarea id="na2" name="desc" rows="3" maxlength="400" placeholder="What is it, and what help is needed?"></textarea>
  <label class="lab" style="display:block" for="na3">Tags</label><input class="inp" id="na3" name="tags" placeholder="mural, community">
- <label class="lab" style="display:block" for="na4">Location (optional)</label><input class="inp" id="na4" name="place" placeholder="Public place name or address"><p class="cap">Only add public places. Never a home or shelter address.</p>
+ <label class="lab" style="display:block" for="na4">Location (optional)</label><input class="inp" id="na4" name="place" placeholder="Public place name or address"><p class="cap">Only add public places. Never a home or shelter address. After creating it, use <b>Move pin</b> to place it on the map.</p>
  <label class="lab" style="display:block">Photo of the blank wall or canvas (optional)</label><div id="npv"></div><label class="btn out sm" for="pnew" style="cursor:pointer">${I.cam}Add photo</label><input class="vh" type="file" id="pnew" accept="image/*" capture="environment">
  <div style="height:14px"></div><button class="btn">Create artwork</button></form>`)}
 function qrSheet(a){sheet(`<h2 class="t1">${esc(a.title)}</h2><p class="sm muted">Print this and post it next to the artwork. ${hosted?'Scanning it with a phone camera opens the artwork in the app.':'Type the code in the app to open it.'}</p><div style="text-align:center"><span class="qrbox" data-qr="${esc(canvasLink(a.code))}"></span><div class="t1" style="margin-top:8px">${esc(a.code)}</div></div>${a.place?`<a class="loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">${I.pin}<span class="grow">${esc(a.place)}</span>${I.ext}</a>`:''}`)}
@@ -465,8 +613,12 @@ const needMe=()=>{if(!S.me){onboard();return false}return true};
 const acts={
  tab:(id,el)=>tab(el.dataset.v),back,details:id=>show('details',{id}),history:id=>show('history',{id,i:0}),chat:id=>{closeSheet();show('chat',{id})},
  market:(id,el)=>show('market',{tab:el.dataset.v||'listed'}),mtab:(id,el)=>{cur.tab=el.dataset.v;render()},buy:id=>show('buy',{id}),
- pin:id=>{cur.sel=cur.sel===id?null:id;$('#pins').innerHTML=pinsHTML();hydrate($('#pins'))},
- notifs:notifSheet,profile:()=>S.me?profileSheet():onboard(),newuser:onboard,newart:()=>needMe()&&newArtSheet(),scan:scanSheet,
+ pin:id=>selectArt(id,true),sel:id=>selectArt(id,false),
+ showonmap:id=>{stack.length=0;cur={v:'map',sel:id};render();scrollTo(0,0)},
+ movepin:id=>{stack.length=0;cur={v:'map',pick:id,sel:id};render();scrollTo(0,0)},
+ cancelpick:()=>{cur.pick=null;render()},
+ closescan:closeScanner,
+ notifs:notifSheet,profile:()=>S.me?profileSheet():onboard(),newuser:onboard,newart:()=>needMe()&&newArtSheet(),scan:openScanner,
  sug:(id,el)=>{$('#sheet [name=n]').value=el.dataset.v},
  qr:id=>qrSheet(A(id)),credits:id=>creditsSheet(A(id)),
  zoom:(id,el)=>sheet(`<img class="zoomimg" src="${BLANK}" data-p="${esc(el.dataset.p)}" alt="Artwork photo">`),
@@ -499,17 +651,18 @@ const acts={
  close:closeSheet,
 };
 document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const el=e.target.closest('[data-act]');if(!el||el.disabled)return;if(el.tagName==='A')return;e.preventDefault();const f=acts[el.dataset.act];if(f)f(el.dataset.id,el)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))closeSheet()});
-document.addEventListener('input',e=>{if(e.target.id==='mq'||e.target.id==='ml'){cur.q=$('#mq').value;cur.l=$('#ml').value;cur.sel=null;$('#pins').innerHTML=pinsHTML();hydrate($('#pins'))}});
-document.addEventListener('change',async e=>{const id=e.target.id;if(!['pcam','pfile','pnew'].includes(id))return;const f=e.target.files[0];e.target.value='';if(!f)return;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#scan').hidden)closeScanner();else if($('#sheet.on'))closeSheet()});
+document.addEventListener('click',e=>{if(cur.v!=='map'||!cur.pick||realMap)return;const m=e.target.closest('#mapbox');if(!m||e.target.closest('[data-act]'))return;const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;placePin(BB.n-y*(BB.n-BB.s),BB.w+x*(BB.e-BB.w))});
+let fitT;document.addEventListener('input',e=>{if(e.target.id==='mq'||e.target.id==='ml'){cur.q=$('#mq').value;cur.l=$('#ml').value;cur.sel=null;updateMap(false);clearTimeout(fitT);fitT=setTimeout(()=>drawMarkers(true),400)}});
+document.addEventListener('change',async e=>{const id=e.target.id;if(id==='sphoto'){const f=e.target.files[0];e.target.value='';if(f)scanPhoto(f);return}if(!['pcam','pfile','pnew'].includes(id))return;const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const b=await shrink(f);if(id==='pnew'){pendNew=b;$('#npv').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="" style="width:100%;border-radius:14px;margin-bottom:8px">`}else{stopCam();setPend(b);vfPhoto()}}catch(x){toast('That file couldn’t be read as a photo.')}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=Object.fromEntries(new FormData(f));
  if(k==='search'){const q=(d.q||'').trim();stack.length=0;cur={v:'map',q};render()}
  else if(k==='msg'){const t=(d.t||'').trim();if(!t||!needMe())return;await post(f.dataset.id,t);render();const box=$('#app .send input');if(box&&matchMedia('(pointer:fine)').matches)box.focus();scrollTo(0,document.body.scrollHeight)}
  else if(k==='user'){const n=(d.n||'').trim().replace(/\s+/g,' ');if(!n)return toast('Type a nickname.');if(S.users.some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('That nickname is taken here. Try another.');const u={id:'u'+uid(),name:n,ci:S.users.length%PAL.length};S.users.push(u);await put('users',u);await acts.switch(u.id)}
- else if(k==='code'){let c=(d.c||'').trim().toUpperCase().replace(/\s+/g,'');if(c&&!c.startsWith('CA-'))c='CA-'+c.replace(/^CA/,'');const a=S.arts.find(x=>x.code===c);if(!a)return toast('No artwork with that code on this device.');closeSheet();openByCode(a)}
+ else if(k==='code'){let c=(d.c||'').trim().toUpperCase().replace(/\s+/g,'');if(c&&!c.startsWith('CA-'))c='CA-'+c.replace(/^CA/,'');const a=S.arts.find(x=>x.code===c);if(!a){setStat('No artwork with that code on this device.');return toast('No artwork with that code on this device.')}closeScanner();closeSheet();openByCode(a)}
  else if(k==='newart'){const t=(d.title||'').trim();if(!t)return toast('Give the artwork a title.');let code;do code='CA-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');while(S.arts.some(a=>a.code===code));
-  const a={id:'a'+uid(),code,title:t,desc:(d.desc||'').trim(),tags:(d.tags||'').split(/[,#]/).map(s=>s.trim().replace(/\s+/g,'')).filter(Boolean).slice(0,6),place:(d.place||'').trim(),pin:[15+Math.random()*70|0,15+Math.random()*60|0],creatorId:S.me,createdAt:Date.now(),collaborators:[S.me],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:pendNew?await savePhoto(pendNew):''};
+  const a={id:'a'+uid(),code,title:t,desc:(d.desc||'').trim(),tags:(d.tags||'').split(/[,#]/).map(s=>s.trim().replace(/\s+/g,'')).filter(Boolean).slice(0,6),place:(d.place||'').trim(),ll:[r6(40.715+Math.random()*.04),r6(-74.0+Math.random()*.03)],creatorId:S.me,createdAt:Date.now(),collaborators:[S.me],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:pendNew?await savePhoto(pendNew):''};
   pendNew=null;S.arts.push(a);await put('artworks',a);closeSheet();stack.length=0;stack.push({v:'home'});cur={v:'details',id:a.id};render();toast('Artwork created. Its code is '+code+'.')}});
 function openByCode(a){stack.length=0;stack.push({v:'home'});cur=isMember(a)&&a.status==='open'?{v:'session',id:a.id}:{v:'details',id:a.id};render();scrollTo(0,0)}
 setInterval(()=>document.querySelectorAll('[data-timer]').forEach(el=>{el.textContent=hms(Date.now()-+el.dataset.timer)}),1000);
@@ -521,6 +674,7 @@ const q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/aja
  let c=null;try{c=new URLSearchParams(location.search).get('canvas')}catch(e){}
  if(c){try{history.replaceState(null,'',location.pathname)}catch(e){}const a=S.arts.find(x=>x.code===c.toUpperCase());if(a)openByCode(a);else{render();setTimeout(()=>toast('Artwork '+c+' isn’t on this device yet.'),400)}}else render();
  if(!S.me)onboard()})();
+loadLeaflet();
 if(hosted&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
