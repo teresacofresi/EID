@@ -426,11 +426,22 @@ function updateMap(fit){const list=filtered();if(realMap)drawMarkers(fit);else i
 let realMap=false,lmap=null,lmarks=null;
 function initLeaflet(){if(lmap){lmap.remove();lmap=null}const el=$('#lmap');if(!el||!window.L)return;
  lmap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:true}).setView([40.735,-73.99],12);
- let tOk=0,tBad=0;L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'})
-  .on('tileload',()=>tOk++).on('tileerror',()=>{if(++tBad>=8&&!tOk&&lmap){realMap=false;render();toast('The street map couldn’t load, so a simple map is shown.')}}).addTo(lmap);
+ addTiles(0);
  lmarks=L.layerGroup().addTo(lmap);drawMarkers(true);
  lmap.on('click',e=>{if(cur.pick)placePin(e.latlng.lat,e.latlng.lng);else if(cur.sel){cur.sel=null;updateMap()}});
  setTimeout(()=>{if(lmap)lmap.invalidateSize()},200)}
+/* Map tiles. CARTO Positron with your free key first; if those tiles fail to load, OpenStreetMap; then the drawn map. */
+const CARTO_KEY='cb1_5jal_1_2d1266b1b4e2eced505b883d'; // free key from carto.com/basemaps/apikey (visible to anyone; fine for a demo)
+const CARTO_STYLE='light_all'; // Positron. Other options: 'voyager' (colorful), 'dark_all' (Dark Matter)
+const OSM_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+const TILES=[...(CARTO_KEY?[
+  {url:`https://basemaps.cartocdn.com/rastertiles/${CARTO_STYLE}/{z}/{x}/{y}.png?key=${encodeURIComponent(CARTO_KEY)}`,attr:OSM_ATTR+' &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'},
+  {url:`https://{s}.basemaps.cartocdn.com/${CARTO_STYLE}/{z}/{x}/{y}.png?key=${encodeURIComponent(CARTO_KEY)}`,sub:'abcd',attr:OSM_ATTR+' &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}]:[]),
+  {url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',attr:OSM_ATTR}];
+let tileIdx=0;
+function addTiles(i){if(!lmap)return;i=Math.max(i,tileIdx);const t=TILES[i];if(!t){realMap=false;render();toast('The street map couldn’t load, so a simple map is shown.');return}
+ let ok=0,bad=0,gone=false;const m=lmap,layer=L.tileLayer(t.url,{maxZoom:19,subdomains:t.sub||'abc',attribution:t.attr});
+ layer.on('tileload',()=>{ok++;tileIdx=i}).on('tileerror',()=>{if(gone||ok||++bad<6||lmap!==m)return;gone=true;lmap.removeLayer(layer);tileIdx=i+1;addTiles(i+1)}).addTo(lmap)}
 function drawMarkers(fit){if(!lmap||!lmarks)return;lmarks.clearLayers();const list=filtered();
  list.forEach(a=>{const m=L.marker(a.ll,{icon:L.divIcon({className:'lpin',html:pinSVG(a),iconSize:[44,52],iconAnchor:[22,52],tooltipAnchor:[0,-50]}),title:a.title,zIndexOffset:a.id===cur.sel?1000:0});
   m.on('click',()=>selectArt(a.id,true));if(a.id===cur.sel)m.bindTooltip(esc(a.title),{permanent:true,direction:'top',className:'ltip'});lmarks.addLayer(m)});
