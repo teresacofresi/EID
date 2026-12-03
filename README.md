@@ -27,6 +27,30 @@ The center QR button (or **Scan QR code** in the desktop sidebar) opens the came
 
 The sample artworks are pinned at public places chosen for the demo: Cooper Square, Bryant Park, Brooklyn Bridge Park and Marcus Garvey Park. The app loads them and four sample painters (John, Emily, Maya, Liam) the first time it opens. Tap your avatar (top right on Home or Map) to switch painters on a shared device, which is how you can try the approve and vote steps alone. **Erase everything** in that menu resets the app.
 
+## Demo mode (for presenting)
+
+Three demo artworks are built into the app, with the same codes on every device. They're pinned around Cooper Union:
+
+| Code | Artwork | Location | Starts as |
+| --- | --- | --- | --- |
+| DEMO-1 | Blank Canvas | Cooper Square (Peter Cooper Park) | Completely blank: visitors add the first layer |
+| DEMO-2 | Astor Place Mosaic | Astor Place (by the Alamo cube) | In progress, 3 sessions |
+| DEMO-3 | East Village Skyline | 41 Cooper Square | Nearly finished, 6 sessions, sell vote open |
+
+**Printable QR codes** are in `demo/demo-qr-codes.pdf`. Page 1 has all three codes; pages 2 to 4 have one large code each, to post next to each artwork. `demo/demo-qr-codes.png` is an image of page 1. Each code opens `https://teresacofresi.github.io/EID/?canvas=DEMO-n`. They work with the in-app scanner and with the iPhone Camera app. You can also show them on screen from **Demo QR codes** on the Home checklist.
+
+**The full workflow a visitor goes through:**
+1. **Find it:** Home shows a "Try the demo" checklist. **Open the map** zooms to the three demo pins.
+2. **Scan:** tap the scan button (or use the phone's Camera app) and point it at the Blank Canvas QR code.
+3. **Request to join:** on demo artworks, the creator "approves" automatically after about 4 seconds. A notification appears in the bell, and the artwork shows "Your request was approved!"
+4. **Start a session:** add a note, tap START.
+5. **End and photograph:** tap END, take a photo of the artwork, confirm no people are in it, and save.
+6. **History:** the artwork's history shows every version, newest to the original blank canvas. **Play** steps through them like a time-lapse.
+
+**Between visitors:** tap your avatar → **Reset the 3 demo artworks** (the Blank Canvas becomes blank again and the checklist clears). **Continue as Guest Painter** on the welcome screen lets each visitor start without typing a name.
+
+**Shared device vs. own phones:** each device keeps its own copy. If visitors scan with their own phones, each builds their own history on the Blank Canvas. For several people to add layers to the same canvas, use one shared device at your table.
+
 ## Put it on GitHub Pages
 
 ### Option A: in the browser (no command line)
@@ -84,5 +108,6 @@ index.html             The whole app (HTML, CSS and JavaScript in one file)
 manifest.webmanifest   Name, colors and icons for "Add to Home Screen"
 sw.js                  Saves the app for offline use
 icons/                 App icons
+demo/                  Printable demo QR codes (PDF and PNG)
 .nojekyll              Tells GitHub Pages to serve the files as-is
 ```
