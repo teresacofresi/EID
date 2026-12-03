@@ -395,6 +395,9 @@ async function seedDemos(){const D=864e5,now=Date.now();
  for(const [aid,u,t,at] of msgs){const mm={id:'m'+uid(),artworkId:aid,userId:u,text:t,at,kind:'msg'};S.msgs.push(mm);await put('messages',mm)}
  const v={id:'m'+uid(),artworkId:'d3',userId:'u3',text:'',at:now-3*D+6e5,kind:'vote'};S.msgs.push(v);await put('messages',v);
  for(const d of demos){S.arts=S.arts.filter(a=>a.id!==d.id);S.arts.push(d);await put('artworks',d)}}
+const DEFAULT_ARTS=['a1','a3']; // new users start as members of A and C; demo 1-3 always need a request + approval
+const SAMPLE_USERS=['u1','u2','u3','u4'];
+async function addDefaults(u){for(const id of DEFAULT_ARTS){const a=A(id);if(a&&!a.collaborators.includes(u)){a.collaborators.push(u);await put('artworks',a)}}}
 async function resetDemos(){const ids=['d1','d2','d3'];
  for(const s of S.sess.filter(s=>ids.includes(s.artworkId))){if(s.photoId)await del('photos',s.photoId);await del('sessions',s.id)}
  for(const a of S.arts.filter(a=>ids.includes(a.id))){if(a.startPhoto)await del('photos',a.startPhoto);await del('artworks',a.id)}
@@ -652,7 +655,7 @@ function closeSheet(){$('#sheet').classList.remove('on')}
 function onboard(){const sug=['Quiet Heron','Bright Lantern','Golden Kite','Swift River','Morning Cedar'].sort(()=>Math.random()-.5).slice(0,3);
  sheet(`<h2 class="t1">Welcome!</h2><p class="sm muted">Pick a nickname. It’s how you appear on artworks and sales, so don’t use your full real name.</p>
  <form data-form="user"><input class="inp" name="n" maxlength="24" value="${esc(sug[0])}" aria-label="Nickname"><div class="chips">${sug.map(s=>`<button type="button" class="chip" style="border:0;cursor:pointer" data-act="sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div><button class="btn">Continue</button></form><button class="btn out" style="margin-top:10px" data-act="guest">Continue as Guest Painter</button>
- ${S.users.length?`<p class="sm muted" style="margin:16px 0 8px">Or continue as a sample painter:</p><div class="people">${S.users.map(u=>`<button data-act="switch" data-id="${esc(u.id)}">${av(u.id)}${esc(u.name)}</button>`).join('')}</div>`:''}`)}
+ `)}
 function profileSheet(){const my=S.sess.filter(s=>s.userId===S.me&&s.end),t=my.reduce((x,s)=>x+mins(s),0);
  sheet(`<div class="row">${av(S.me,'lg')}<div><h2 class="t2">${esc(U(S.me).name)}</h2><div class="xs muted">${my.length} sessions · ${fmtMin(t)} painting · ${money(earned(S.me))} earned</div></div></div>
  <div class="lab">Who’s using this device?</div><div class="people">${S.users.map(u=>`<button data-act="switch" data-id="${esc(u.id)}" aria-pressed="${u.id===S.me}">${av(u.id)}${esc(u.name)}</button>`).join('')}<button data-act="newuser" style="color:var(--pri);font-weight:600;justify-content:center">+ Add a nickname</button></div>
@@ -706,7 +709,7 @@ const acts={
  play:()=>playHistory(),
  resetdemo:()=>sheet(`<h2 class="t1">Reset the demo?</h2><p>This puts the 3 demo artworks back to how they started (the Blank Canvas becomes blank again) and clears the demo checklist. Your other artworks, nicknames and sales stay.</p><div class="list"><button class="btn" data-act="doresetdemo">Reset demo</button><button class="btn out" data-act="close">Cancel</button></div>`),
  doresetdemo:async()=>{closeSheet();const s=active();if(s&&A(s.artworkId)?.demo){S.sess=S.sess.filter(x=>x!==s);await del('sessions',s.id)}await resetDemos();tab('home');toast('Demo reset. The Blank Canvas is blank again.')},
- guest:async()=>{let n=1;while(S.users.some(u=>u.name==='Guest '+n))n++;const u={id:'u'+uid(),name:'Guest '+n,ci:S.users.length%PAL.length};S.users.push(u);await put('users',u);await acts.switch(u.id)},
+ guest:async()=>{let n=1;while(S.users.some(u=>u.name==='Guest '+n))n++;const u={id:'u'+uid(),name:'Guest '+n,ci:S.users.length%PAL.length};S.users.push(u);await put('users',u);await addDefaults(u.id);await acts.switch(u.id)},
  notifs:notifSheet,profile:()=>S.me?profileSheet():onboard(),newuser:onboard,newart:()=>needMe()&&newArtSheet(),scan:openScanner,
  sug:(id,el)=>{$('#sheet [name=n]').value=el.dataset.v},
  qr:id=>qrSheet(A(id)),credits:id=>creditsSheet(A(id)),
@@ -748,7 +751,7 @@ document.addEventListener('change',async e=>{const id=e.target.id;if(id==='sphot
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=Object.fromEntries(new FormData(f));
  if(k==='search'){const q=(d.q||'').trim();stack.length=0;cur={v:'map',q};render()}
  else if(k==='msg'){const t=(d.t||'').trim();if(!t||!needMe())return;await post(f.dataset.id,t);render();const box=$('#app .send input');if(box&&matchMedia('(pointer:fine)').matches)box.focus();scrollTo(0,document.body.scrollHeight)}
- else if(k==='user'){const n=(d.n||'').trim().replace(/\s+/g,' ');if(!n)return toast('Type a nickname.');if(S.users.some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('That nickname is taken here. Try another.');const u={id:'u'+uid(),name:n,ci:S.users.length%PAL.length};S.users.push(u);await put('users',u);await acts.switch(u.id)}
+ else if(k==='user'){const n=(d.n||'').trim().replace(/\s+/g,' ');if(!n)return toast('Type a nickname.');if(S.users.some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('That nickname is taken here. Try another.');const u={id:'u'+uid(),name:n,ci:S.users.length%PAL.length};S.users.push(u);await put('users',u);await addDefaults(u.id);await acts.switch(u.id)}
  else if(k==='code'){let c=normCode((d.c||'').trim());const a=S.arts.find(x=>x.code===c);if(!a){setStat('No artwork with that code on this device.');return toast('No artwork with that code on this device.')}closeScanner();closeSheet();openByCode(a)}
  else if(k==='newart'){const t=(d.title||'').trim();if(!t)return toast('Give the artwork a title.');let code;do code='CA-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');while(S.arts.some(a=>a.code===code));
   const a={id:'a'+uid(),code,title:t,desc:(d.desc||'').trim(),tags:(d.tags||'').split(/[,#]/).map(s=>s.trim().replace(/\s+/g,'')).filter(Boolean).slice(0,6),place:(d.place||'').trim(),ll:[r6(40.715+Math.random()*.04),r6(-74.0+Math.random()*.03)],creatorId:S.me,createdAt:Date.now(),collaborators:[S.me],requests:[],approvedNew:[],votes:[],sellReq:false,status:'open',price:0,fund:0,sale:null,startPhoto:pendNew?await savePhoto(pendNew):''};
@@ -761,6 +764,7 @@ const q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/aja
 
 (async()=>{idb=await openDB();if(!idb)warnStore();if(!(await all('users')).length)await seed();await load();
  S.guide=(await get('meta','guide'))?.value||{};if(!S.arts.some(a=>a.demo))await seedDemos();
+ for(const u of S.users)if(!SAMPLE_USERS.includes(u.id))await addDefaults(u.id);
  let c=null;try{c=new URLSearchParams(location.search).get('canvas')}catch(e){}
  if(c){try{history.replaceState(null,'',location.pathname)}catch(e){}const a=S.arts.find(x=>x.code===normCode(c));if(a)openByCode(a);else{render();setTimeout(()=>toast('Artwork '+c+' isn’t on this device yet.'),400)}}else render();
  if(!S.me)onboard()})();

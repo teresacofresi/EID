@@ -47,6 +47,8 @@ Three demo artworks are built into the app, with the same codes on every device.
 5. **End and photograph:** tap END, take a photo of the artwork, confirm no people are in it, and save.
 6. **History:** the artwork's history shows every version, newest to the original blank canvas. **Play** steps through them like a time-lapse.
 
+**Starting memberships:** every new nickname or Guest Painter starts as a member of A (Garden of Shared Hands) and C (Riverwalk Chalk Pavilion). Demo 1, 2 and 3 always need a request and approval. The sample painters (John, Emily, Maya, Liam) are already on the demo teams, so for the demo use a Guest Painter rather than switching to a sample painter.
+
 **Between visitors:** tap your avatar → **Reset the 3 demo artworks** (the Blank Canvas becomes blank again and the checklist clears). **Continue as Guest Painter** on the welcome screen lets each visitor start without typing a name.
 
 **Shared device vs. own phones:** each device keeps its own copy. If visitors scan with their own phones, each builds their own history on the Blank Canvas. For several people to add layers to the same canvas, use one shared device at your table.
