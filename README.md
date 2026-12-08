@@ -20,7 +20,7 @@ On phones, the bottom bar is **Map · My works · (scan) · Market · Account**.
 | **History** | Every version, newest to original, with who painted it, how long and their notes. **Play** runs them as a time-lapse. |
 | **Team Chat** | Messages, plus **Request to sell**. Everyone must approve the sale, and the team votes on how to split the money: **by time painted**, **equal shares**, or **custom percentages** (discussed in the chat). Anyone can propose a different split; the first proposal with a majority wins. Each proposal shows a pie chart. |
 | **Sell Artwork** | Title, price, an optional share for the art program, and a pie chart of the agreed split that updates as you type. |
-| **Marketplace** | Ongoing and Listed tabs; BUY or Sold Out. |
+| **Marketplace** | Ongoing and Listed tabs; BUY or Sold Out. Tap an artwork's picture or **see details** to open it. Buyers don't see locations. |
 | **Buy Artwork** | Price, version history, a **Where your money goes** pie chart, and billing address. *No payment is taken, and the address isn't saved.* |
 | **Item Sold** | Pie chart and the amount each person receives. |
 | **Account** | Your profile and earnings, accounts on this device (or sign out on the server version), **Role: Painter or Buyer**, **Artworks you bought**, **Appearance** (automatic, light, dark), **Language** (English or Español), privacy notes, and demo controls. |
@@ -33,7 +33,7 @@ The center scan button opens the camera and reads an artwork's QR code on its ow
 
 ## Demo mode (for presenting)
 
-All three demo artworks are at **Cooper Square** (pin **D** on the map, showing "3"). Their codes are the same on every device:
+All three demo artworks are at **41 Cooper Square** (pin **D** on the map, showing "3"). Their codes are the same on every device:
 
 | Code | Artwork | Starts as |
 | --- | --- | --- |
