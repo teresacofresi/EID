@@ -336,6 +336,7 @@ function setLang(l){if(l===SET.lang)return;SET.lang=l;saveSet();if(l==='en')retu
 applyTheme();document.documentElement.lang=SET.lang;
 /* Spanish: the screens are written in English and translated on the way to the screen. */
 const ES={};const ES_RX=[];const MISSING=new Set();
+Object.assign(ES,{"Tap the map to place":"Toca el mapa para colocar","Or tap anywhere else on the map for a new pin.": "O toca otro lugar del mapa para un pin nuevo."});
 Object.assign(ES,{"+ Add an artwork here": "+ Agregar una obra aquí", "The server didn’t allow the reset. Run the latest supabase-setup.sql again in Supabase.": "El servidor no permitió reiniciar. Vuelve a ejecutar el supabase-setup.sql más reciente en Supabase."});
 Object.assign(ES,{"See the sale vote": "Ver la votación de venta", "Edit title & details": "Editar título y detalles", "Edit artwork": "Editar obra", "Only you, as the creator, can change these.": "Solo tú, como creador, puedes cambiar esto.", "Save changes": "Guardar cambios", "Changes saved.": "Cambios guardados.", "Not assigned yet": "Sin asignar", "Request sent to": "Solicitud enviada a"});
 Object.assign(ES,{"Blank Canvas": "Lienzo en blanco", "Cooper Square Mosaic": "Mosaico de Cooper Square", "East Village Skyline": "Horizonte del East Village", "Garden of Shared Hands": "Jardín de manos compartidas", "Tompkins Bandshell Birds": "Pájaros de la concha de Tompkins", "Sunlit Courtyard Mosaic": "Mosaico del patio soleado", "Riverwalk Chalk Pavilion": "Pabellón de tiza junto al río", "Harlem Rhythm Steps": "Escalones del ritmo de Harlem", "A fresh primed canvas at 41 Cooper Square, ready for its very first layer. Scan the QR code, request to join, and start painting.": "Un lienzo recién preparado en 41 Cooper Square, listo para su primera capa. Escanea el código QR, pide unirte y empieza a pintar.", "A painted tile mosaic growing ring by ring. Three sessions in so far, with plenty of room for more.": "Un mosaico de azulejos pintados que crece anillo por anillo. Lleva tres sesiones y hay mucho espacio para más.", "Sunset over the East Village and the Foundation Building, built up over six sessions. The team is voting on whether it’s ready to sell.": "Atardecer sobre el East Village y el Foundation Building, hecho en seis sesiones. El equipo está votando si ya está lista para vender.", "Community botanical mural celebrating neighborhood gardens and shared hands. Open to local painters for base layers, leaf detailing, and weather sealing.": "Mural botánico comunitario que celebra los jardines del barrio y las manos compartidas. Abierto a pintores locales para las capas base, los detalles de las hojas y el sellado.", "Birds of the East Village along the old bandshell wall, starting with a pigeon flock and the park’s red-tailed hawks.": "Pájaros del East Village en la pared de la vieja concha acústica, empezando por una bandada de palomas y los halcones del parque.", "Tile mosaic of a rising sun, laid ring by ring from the center out.": "Mosaico de un sol naciente, colocado anillo por anillo desde el centro.", "Pastel chalk drawing across the pavilion floor, redrawn after every rain.": "Dibujo en tiza pastel sobre el piso del pabellón, redibujado después de cada lluvia.", "Painted stair risers in bold stripes and rhythms. Looking for painters for the top flight and a clear coat.": "Escalones pintados con franjas y ritmos llamativos. Se buscan pintores para el tramo de arriba y una capa transparente."});
@@ -394,6 +395,7 @@ ES_RX.push(
  [/^Location ([A-Z])$/,'Lugar $1'],
  [/^(\d+) sessions · (.+)$/,'$1 sesiones · $2'],
  [/^(\d+) painted$/,'$1 pintados'],
+ [/^Add (.+) here$/,'Agregar $1 aquí'],[/^Added to (.+)\.$/,'Agregado a $1.'],[/^(.+) is already at this location\.$/,'$1 ya está en este lugar.'],[/^(\d+) artworks? here now$/,(m,n)=>n+(n==='1'?' obra':' obras')+' aquí ahora'],[/^, or tap a pin to add it there$/,', o toca un pin para agregarla ahí'],
  [/^Live updates: connected$/,'Actualizaciones en vivo: conectadas'],[/^Live updates: checking the server every few seconds$/,'Actualizaciones en vivo: revisando el servidor cada pocos segundos'],
  [/^Only (.+), who started this artwork, can change the title\.$/,'Solo $1, quien empezó esta obra, puede cambiar el título.'],
  [/^See details: (.+)$/,(m,t)=>'Ver detalles: '+(ES[t]||t)],
@@ -679,7 +681,13 @@ const pinSVG=p=>`<svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="tr
 function filtered(){const q=(cur.q||'').toLowerCase(),l=(cur.l||'').toLowerCase();return sorted().filter(a=>(!q||(a.title+' '+a.desc+' '+a.tags.join(' ')).toLowerCase().includes(q))&&(!l||(a.place||'').toLowerCase().includes(l)))}
 const plCount=n=>n===1?'1 artwork':n+' artworks';
 function pinsHTML(list){return placesOf(list).map(p=>{const[x,y]=pinPos(p);return`<button class="pinb" style="left:${x}%;top:${y}%" data-act="pl" data-k="${esc(p.key)}" aria-label="${esc(placeLetter(p.key)+': '+p.name+', '+plCount(p.arts.length))}">${pinSVG(p)}</button>`}).join('')}
-function selHTML(list){if(cur.pick)return'';const p=placesOf(list).find(x=>x.key===cur.pl);
+function pickHTML(){const a=A(cur.pick),p=cur.pickPl&&allPlaces().find(x=>x.key===cur.pickPl);if(!a||!p)return'';
+ const here=a.placeId===p.key,others=p.arts.filter(x=>x.id!==a.id);
+ return`<aside class="mside" aria-label="${esc(p.name)}"><div class="row" style="align-items:flex-start"><span class="plbadge">${placeLetter(p.key)}</span><div style="flex:1"><b>${esc(p.name)}</b><div class="xs muted">${plCount(others.length)} here now</div></div><button class="ib xb" data-act="unpickpl" aria-label="Close">${I.x}</button></div>
+ ${others.length?`<div class="list" style="margin-top:12px">${others.map(x=>wrow(x)).join('')}</div>`:''}
+ ${here?`<p class="xs muted" style="margin-top:10px">${esc(a.title)} is already at this location.</p>`:`<button class="btn sm" style="margin-top:12px;width:100%" data-act="joinpl" data-k="${esc(p.key)}">Add ${esc(a.title)} here</button>`}
+ <p class="xs muted" style="margin-top:8px">Or tap anywhere else on the map for a new pin.</p></aside>`}
+function selHTML(list){if(cur.pick)return pickHTML();const p=placesOf(list).find(x=>x.key===cur.pl);
  if(!p)return`<span class="hint">${list.length?'Tap a pin to see its artworks':'No artworks match your search'}${realMap?'':' · Preview map'}</span>`;
  return`<aside class="mside" aria-label="${esc(p.name)}"><div class="row" style="align-items:flex-start"><span class="plbadge">${placeLetter(p.key)}</span><div style="flex:1"><b>${esc(p.name)}</b><div class="xs muted">${plCount(p.arts.length)} at this location</div></div><button class="ib xb" data-act="closepl" aria-label="Close">${I.x}</button></div>
  <div class="list" style="margin-top:12px">${p.arts.map(a=>wrow(a)).join('')}</div>
@@ -699,7 +707,7 @@ V.map=()=>{const list=filtered(),pick=cur.pick&&A(cur.pick);
  <label class="search"><span class="pinc">${I.pin}</span><span class="lbl">Location:</span><input id="ml" placeholder="Enter a location" list="places" value="${esc(cur.l||'')}" aria-label="Location"></label>
  <datalist id="places">${[...new Set(S.arts.map(a=>a.place).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
  <div class="mlist" id="mlist">${mlistHTML(list)}</div></div>
- <div class="map" id="mapbox">${pick?`<div class="pickbar"><span>Tap the map to place <b>${esc(pick.title)}</b></span><button class="pill" data-act="cancelpick">Cancel</button></div>`:''}
+ <div class="map" id="mapbox">${pick?`<div class="pickbar"><span>Tap the map to place <b>${esc(pick.title)}</b>, or tap a pin to add it there</span><button class="pill" data-act="cancelpick">Cancel</button></div>`:''}
  ${realMap?'<div id="lmap" class="lmap" aria-label="Map of New York City"></div>':FALLBACK_MAP+`<div id="pins">${pinsHTML(list)}</div>`}
  <div id="selc">${selHTML(list)}</div></div></div>`};
 function updateMap(fit){const list=filtered();if(realMap)drawMarkers(fit);else if($('#pins'))$('#pins').innerHTML=pinsHTML(list);
@@ -709,7 +717,7 @@ function initLeaflet(){if(lmap){lmap.remove();lmap=null}const el=$('#lmap');if(!
  lmap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:true}).setView([40.735,-73.99],12);
  addTiles(0);
  lmarks=L.layerGroup().addTo(lmap);drawMarkers(true);
- lmap.on('click',e=>{if(cur.pick)placePin(e.latlng.lat,e.latlng.lng);else if(cur.pl){cur.pl=null;updateMap();drawMarkers(false)}});
+ lmap.on('click',e=>{if(cur.pick&&cur.pickPl){cur.pickPl=null;updateMap()}else if(cur.pick)placePin(e.latlng.lat,e.latlng.lng);else if(cur.pl){cur.pl=null;updateMap();drawMarkers(false)}});
  setTimeout(()=>{if(lmap)lmap.invalidateSize()},200)}
 /* Map tiles. CARTO Positron with your free key first; if those tiles fail to load, OpenStreetMap; then the drawn map. */
 const CARTO_KEY='cb1_5jal_1_2d1266b1b4e2eced505b883d'; // free key from carto.com/basemaps/apikey (visible to anyone; fine for a demo)
@@ -729,7 +737,7 @@ function drawMarkers(fit){if(!lmap||!lmarks)return;lmarks.clearLayers();const ps
  if(fit&&cur.focusDemo){const d=ps.find(p=>p.arts.some(a=>a.demo));if(d){lmap.setView(d.ll,17);return}}
  if(fit&&cp){lmap.setView(cp.ll,Math.max(lmap.getZoom(),16));return}
  if(fit&&ps.length){if(ps.length===1)lmap.setView(ps[0].ll,15);else lmap.fitBounds(L.latLngBounds(ps.map(p=>p.ll)),{padding:[70,70],maxZoom:15})}}
-function selectPlace(k,toggle){cur.pl=toggle&&cur.pl===k?null:k;const p=allPlaces().find(x=>x.key===k);if(cur.pl&&p&&p.arts.some(a=>a.demo))mark('map');updateMap();if(cur.pl&&lmap&&p){if(lmap.getZoom()<16)lmap.setView(p.ll,16);else lmap.panTo(p.ll)}}
+function selectPlace(k,toggle){if(cur.pick){cur.pickPl=k;updateMap();const p=allPlaces().find(x=>x.key===k);if(lmap&&p)lmap.panTo(p.ll);return}cur.pl=toggle&&cur.pl===k?null:k;const p=allPlaces().find(x=>x.key===k);if(cur.pl&&p&&p.arts.some(a=>a.demo))mark('map');updateMap();if(cur.pl&&lmap&&p){if(lmap.getZoom()<16)lmap.setView(p.ll,16);else lmap.panTo(p.ll)}}
 async function placePin(lat,lng){const a=A(cur.pick);if(!a)return;a.ll=[r6(lat),r6(lng)];a.placeId='pl-'+a.id;await put('artworks',a);cur.pick=null;cur.pl=pkey(a);render();toast('Pin moved.')}
 const r6=v=>Math.round(v*1e6)/1e6;
 function loadLeaflet(){if(framed)return;const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
@@ -984,7 +992,9 @@ const acts={
  pl:(id,el)=>selectPlace(el.dataset.k,true),closepl:()=>{cur.pl=null;updateMap();if(lmap)drawMarkers(false)},
  showonmap:id=>{stack.length=0;cur={v:'map',pl:pkey(A(id)),focusPl:true};render();scrollTo(0,0)},
  movepin:id=>{stack.length=0;cur={v:'map',pick:id};render();scrollTo(0,0)},
- cancelpick:()=>{cur.pick=null;render()},
+ cancelpick:()=>{cur.pick=null;cur.pickPl=null;render()},
+ unpickpl:()=>{cur.pickPl=null;updateMap()},
+ joinpl:async(id,el)=>{const a=A(cur.pick),p=allPlaces().find(x=>x.key===el.dataset.k);if(!a||!p)return;a.ll=[...p.ll];a.placeId=p.key;a.place=p.name;await put('artworks',a);cur.pick=null;cur.pickPl=null;cur.pl=p.key;render();toast(`Added to ${p.name}.`)},
  closescan:closeScanner,
  editart:id=>{const a=A(id);if(!a||a.creatorId!==S.me)return;sheet(`<h2 class="t1">Edit artwork</h2><p class="sm muted">Only you, as the creator, can change these.</p><form data-form="editart" data-id="${a.id}">
   <label class="lab" style="display:block" for="ea1">Title</label><input class="inp" id="ea1" name="title" maxlength="60" value="${esc(a.title)}">
