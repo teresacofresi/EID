@@ -12,10 +12,10 @@ On phones, the bottom bar is **Map · My works · (scan) · Market · Account**.
 
 | Screen | What works |
 | --- | --- |
-| **My works** | Your artworks, a search bar, a preview of your team chats, the demo checklist, and **+ Start a new artwork**. The bell shows join requests, approvals and votes. |
+| **My works** | Your artworks, a search bar, a preview of your team chats, and **+ Start a new artwork**. The bell shows join requests, approvals and votes. |
 | **Map** | A real map of New York City. Each pin is a **location** with a letter and a badge showing how many artworks are there. Tap a pin to open a side panel listing them. On laptops, the list beside the map is grouped by location. |
 | **New artwork** | Fills in your location from the phone (with permission), or joins a nearby existing location. Suggests tags from the title and details. |
-| **Details** | Latest photo, collaborators, description, tags, Google Maps link, **Show on map**, **Request to Join**, and **Move pin** for the creator. |
+| **Details** | Latest photo, collaborators, description, tags, Google Maps link, **Show on map** and **Request to Join**. Team members get **Start a session** and, below it, **Request to sell** (no session needed). Only the artwork's creator sees **Edit title & details** and **Move pin**. |
 | **Start / End a Session** | Live timer, notes that post to the team chat, then a camera viewfinder to photograph the artwork. |
 | **History** | Every version, newest to original, with who painted it, how long and their notes. **Play** runs them as a time-lapse. |
 | **Team Chat** | Messages, plus **Request to sell**. Everyone must approve the sale, and the team votes on how to split the money: **by time painted**, **equal shares**, or **custom percentages** (discussed in the chat). Anyone can propose a different split; the first proposal with a majority wins. Each proposal shows a pie chart. |
@@ -45,7 +45,7 @@ The other locations are **A** Tompkins Square Park (2 artworks), **B** Bryant Pa
 
 **Printable QR codes** are in `demo/demo-qr-codes.pdf`: page 1 has all three, and pages 2 to 4 have one large code each. Each code opens `https://teresacofresi.github.io/EID/?canvas=DEMO-n`, with the in-app scanner or the iPhone Camera app.
 
-**Visitor workflow:** find Cooper Square on the map → scan the QR code → **Request to Join** (demo artworks approve automatically after about 4 seconds; the approval appears in the bell) → **Start a session** → **END** and photograph the artwork → see the history. On Demo 3, a visitor can also vote to sell and on the split. The sample teammates vote along automatically, so the sale can be completed and bought.
+**Visitor workflow:** find 41 Cooper Square on the map → scan the QR code → **Request to Join** (demo artworks approve automatically after about 4 seconds, with no on-screen note saying so; the approval appears in the bell) → **Start a session** → **END** and photograph the artwork → see the history. On Demo 3, a visitor can also vote to sell and on the split. The sample teammates vote along automatically, so the sale can be completed and bought.
 
 **Starting memberships:** new nicknames and guests start as members of **A1** (Garden of Shared Hands) and **C** (Riverwalk Chalk Pavilion). The demo artworks always need a request and approval.
 
